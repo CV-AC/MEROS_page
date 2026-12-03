@@ -946,7 +946,7 @@
               </tbody>
             </table>
           </div>
-          <p class="table-note">Scale-and-shift aligned relative depth metrics (Table 7). Speedup is encoder latency over Exact FlashAttention-2 on NVIDIA H200. Official SpargeAttn fails at these token counts. On <strong>all 454 ETH3D images</strong> (MoGe-3 ViT-G, Table S15), MEROS $r=8$ holds AbsRel at <strong>3.66%</strong> vs. 3.63% Exact (<strong>6.75<span class="mul">&times;</span> faster</strong>, RMSE <strong>0.492 m</strong>), whereas i-clustered drops to 8.79% and Expedit (default) runs out of memory.</p>
+          <p class="table-note">Scale-and-shift aligned relative depth metrics (Table 7). Speedup is encoder latency over Exact FlashAttention-2 on NVIDIA H200. Official SpargeAttn fails at these token counts. On <strong>all 454 ETH3D images</strong> (MoGe-3 ViT-G, Table 17), MEROS $r=8$ holds AbsRel at <strong>3.66%</strong> vs. 3.63% Exact (<strong>6.75<span class="mul">&times;</span> faster</strong>, RMSE <strong>0.492 m</strong>), whereas i-clustered drops to 8.79% and Expedit (default) runs out of memory.</p>
         </div>
 
         <!-- TAB 4: Native-Resolution Image Matting -->
@@ -1194,7 +1194,7 @@
                 </tbody>
               </table>
             </div>
-            <p class="table-note">Table 7 (scale-and-shift aligned relative depth at native resolution; bold = best apart from Exact). Encoder speedup is measured over Exact FlashAttention-2 on one NVIDIA H200. Full 454-image ETH3D evaluation on MoGe-3 ViT-G (Table S15): Exact 3.63% / 0.493 m vs. MEROS $r=2$ <strong>3.64%</strong> (2.39<span class="mul">&times;</span>), $r=4$ <strong>3.64%</strong> / <strong>0.492 m</strong> (4.26<span class="mul">&times;</span>), $r=8$ 3.66% / <strong>0.492 m</strong> (<strong>6.75<span class="mul">&times;</span></strong>), while i-clustered drops to 8.79% and default Expedit runs out of memory.</p>
+            <p class="table-note">Table 7 (scale-and-shift aligned relative depth at native resolution; bold = best apart from Exact). Encoder speedup is measured over Exact FlashAttention-2 on one NVIDIA H200. Full 454-image ETH3D evaluation on MoGe-3 ViT-G (Table 17): Exact 3.63% / 0.493 m vs. MEROS $r=2$ <strong>3.64%</strong> (2.39<span class="mul">&times;</span>), $r=4$ <strong>3.64%</strong> / <strong>0.492 m</strong> (4.26<span class="mul">&times;</span>), $r=8$ 3.66% / <strong>0.492 m</strong> (<strong>6.75<span class="mul">&times;</span></strong>), while i-clustered drops to 8.79% and default Expedit runs out of memory.</p>
           </div>
         </div>
 

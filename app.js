@@ -391,7 +391,7 @@
       oomAtS: 0.35,
       oomSub: "Quadratic 262k×262k attention exceeds 180 GB VRAM",
       speedupVsFa2: "19.1×",
-      cos: "0.993",
+      cos: "> 0.995",
       defaultPace: 1.0
     },
     "69k": {
@@ -2221,7 +2221,7 @@
     });
   });
 
-  // All 14 Frozen ViT Backbones (Table 7 / tab:supp_backbones verbatim from main.tex)
+  // All 14 Frozen ViT Backbones (Table 9 / tab:supp_backbones verbatim from main.tex)
   const BACKBONES = [
     { name: "DINOv2-B",   patch: 14, fa2: { "1K":[1.50,1.60,1.65], "2K":[3.47,4.57,5.37], "4K":[5.07,8.24,12.3], "8K":[5.65,11.0,20.2] }, fa4: { "1K":[1.10,1.17,1.21], "2K":[1.49,1.97,2.31], "4K":[1.88,3.06,4.56], "8K":[1.98,3.86,7.07] } },
     { name: "DINOv2-L",   patch: 14, fa2: { "1K":[1.67,1.82,1.89], "2K":[3.52,4.73,5.62], "4K":[5.11,8.32,12.4], "8K":[5.67,11.2,20.1] }, fa4: { "1K":[1.08,1.18,1.23], "2K":[1.48,1.99,2.36], "4K":[1.88,3.06,4.58], "8K":[2.00,3.94,7.09] } },
@@ -2303,7 +2303,7 @@
 
   renderBackboneBars();
 
-  // Semantic Segmentation 17 settings (Table 4 verbatim from main.tex)
+  // Semantic Segmentation 17 settings (Table 3 verbatim from main.tex)
   const SEG_ROWS = [
     ["UAVid", "DINOv3-B", "T 2048", "59.13", "−0.41", "1.30×", "−0.70", "1.62×", "−3.84", "0.73×", "−0.09", "−0.17", "−0.33", "3.79×", "4.75×", "5.35×"],
     ["UAVid", "MAE-B", "T 2048", "35.43", "−0.61", "1.54×", "−12.29", "2.00×", "−0.49", "0.70×", "+0.02", "+0.02", "+0.00", "2.84×", "3.49×", "3.87×"],
@@ -2378,7 +2378,7 @@
   });
   renderSegTable("all");
 
-  // VLM TTFT Breakdown (Table S13 / tab:supp_vlm_time verbatim from main.tex)
+  // VLM TTFT Breakdown (Table 23 / tab:supp_vlm_time verbatim from main.tex)
   const VLM_TTFT = [
     { name: "Exact FlashAttention-2", enc: 10.83, pre: 1.76, total: 12.60, speed: "1.00×", hi: false, pruned: false },
     { name: "SparseVLM (post-enc)", enc: 10.83, pre: 0.46, total: 11.30, speed: "1.11×", hi: false, pruned: true },
