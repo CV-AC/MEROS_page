@@ -52,8 +52,7 @@
       </nav>
 
       <div class="nav-actions">
-        <!-- TODO: Replace href="#" with your arXiv / Paper PDF URL -->
-        <a href="#" class="nav-pill nav-pill--accent" data-placeholder="Paper link coming soon (replace href in index.html)">Paper</a>
+        <a href="https://arxiv.org/abs/2611.40234" class="nav-pill nav-pill--accent" target="_blank" rel="noopener noreferrer">Paper</a>
         <a href="https://github.com/CV-AC/MEROS" class="nav-pill" target="_blank" rel="noopener noreferrer">Code</a>
       </div>
     </div>
@@ -111,10 +110,9 @@
             </div>
           </div>
 
-          <!-- Action Links (Paper + Code Placeholder + Interactive Anchors) -->
+          <!-- Action Links (Paper + Code + Interactive Anchors) -->
           <div class="action-bar">
-            <!-- TODO: Replace href="#" with your arXiv / PDF URL when available -->
-            <a href="#" class="btn btn-primary" id="paper-link-btn" data-placeholder="Paper (arXiv) link coming soon (update href in index.html)">
+            <a href="https://arxiv.org/abs/2611.40234" class="btn btn-primary" id="paper-link-btn" target="_blank" rel="noopener noreferrer">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
               <span>Paper</span>
               <span class="btn-soon-tag">arXiv</span>
@@ -1377,11 +1375,14 @@
             <span>BibTeX</span>
             <button class="copy-btn copy-btn--light" id="copyBibtexBtn">Copy BibTeX</button>
           </div>
-          <pre class="bibtex-pre" id="bibtexText">@article{yu2026meros,
-  title   = {MEROS: The More a ViT Sees, the Less Precise It Needs to Attend},
-  author  = {Yu, Hao and Xue, Feng and Wei, Hui and Zhao, Guoying},
-  journal = {arXiv preprint},
-  year    = {2026}
+          <pre class="bibtex-pre" id="bibtexText">@misc{yu2026merosvitseesprecise,
+      title={MEROS: The More a ViT Sees, the Less Precise It Needs to Attend}, 
+      author={Hao Yu and Feng Xue and Hui Wei and Guoying Zhao},
+      year={2026},
+      eprint={2611.40234},
+      archivePrefix={arXiv},
+      primaryClass={cs.CV},
+      url={https://arxiv.org/abs/2611.40234}, 
 }</pre>
         </div>
       </div>
