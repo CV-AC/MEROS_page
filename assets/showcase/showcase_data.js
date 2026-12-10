@@ -4,7 +4,7 @@ window.MEROS_SHOWCASE = {
     {
       "id": "features",
       "label": "Dense Features",
-      "sub": "DINOv3-L / v2-L / B",
+      "sub": "DINOv3-B/L & DINOv2-L",
       "cases": [
         "dinov3_b__seattle_night__iso_vanilla_2k",
         "dinov3_l__scaffold__iso_vanilla_1k",
@@ -17,7 +17,7 @@ window.MEROS_SHOWCASE = {
     {
       "id": "sam",
       "label": "SAM",
-      "sub": "Prompted & AMG",
+      "sub": "Prompted & Auto-Mask",
       "cases": [
         "sam_vit_h__uhrsd_003365__iso_encoder_2k",
         "sam_vit_h__dis_bench__iso_encoder_2k",
@@ -63,7 +63,7 @@ window.MEROS_SHOWCASE = {
     "dinov3_l__scaffold__iso_vanilla_1k": {
       "id": "dinov3_l__scaffold__iso_vanilla_1k",
       "track": "features",
-      "pill": "DINOv3-L · Scaffolding (vs. Vanilla)",
+      "pill": "DINOv3-L · Scaffolding (vs. Vanilla Attention)",
       "backbone": "DINOv3-L",
       "gpu": "NVIDIA H200",
       "lTitle": "Vanilla Attention · 1536×1024",
@@ -74,14 +74,14 @@ window.MEROS_SHOWCASE = {
       "resSub": "1536×1024 → 4608×3072",
       "timeVal": "221 ms → 186 ms",
       "timeSub": "MEROS 1.19× faster on NVIDIA H200 (BF16)",
-      "qualLabel": "High-Res Fidelity vs. Exact",
-      "qualVal": "cos 0.991",
-      "qualSub": "Patch cosine vs. Exact FA2 @ 4608×3072",
-      "refLabel": "Same-Res Exact FA2 @ 4608×3072",
+      "qualLabel": "High-Resolution Fidelity vs. Exact Attention",
+      "qualVal": "0.991 cosine",
+      "qualSub": "Patch cosine similarity vs. FlashAttention-2 at 4608×3072",
+      "refLabel": "Same-Resolution Exact FlashAttention-2 @ 4608×3072",
       "refVal": "5.98× faster",
-      "refSub": "1.11 s FA2 → 186 ms MEROS · Vanilla OOM",
+      "refSub": "1.11 s FlashAttention-2 → 186 ms MEROS · Vanilla Attention OOM",
       "inputUrl": "assets/showcase/dinov3_l__scaffold__iso_vanilla_1k/input.jpg",
-      "inputCaption": "Statue under scaffolding: DINOv3-L (1536×1024 Vanilla attention vs. 4608×3072 MEROS): Original input photograph (NVIDIA H200, BF16). 9.0× more pixels in 16% less time than Vanilla attention (221 ms vs. 186 ms, NVIDIA H200, batch 1, BF16).",
+      "inputCaption": "Statue under scaffolding: DINOv3-L (1536×1024 Vanilla Attention vs. 4608×3072 MEROS): Original input photograph (NVIDIA H200, BF16). 9.0× more pixels in 16% less time than Vanilla Attention (221 ms vs. 186 ms, NVIDIA H200, batch 1, BF16).",
       "isSquare": false,
       "views": [
         {
@@ -143,17 +143,17 @@ window.MEROS_SHOWCASE = {
       ],
       "thumb": "assets/showcase/dinov3_l__scaffold__iso_vanilla_1k/thumb.jpg",
       "shortTitle": "Scaffolding",
-      "shortMeta": "DINOv3-L · vs. Vanilla",
+      "shortMeta": "DINOv3-L · Vanilla Attention",
       "chip": "9.0× px",
       "defaultView": "main"
     },
     "dinov3_l__seattle_night__iso_fa2_4k": {
       "id": "dinov3_l__seattle_night__iso_fa2_4k",
       "track": "features",
-      "pill": "DINOv3-L · Space Needle (vs. FA2)",
+      "pill": "DINOv3-L · Space Needle (vs. FlashAttention-2)",
       "backbone": "DINOv3-L",
       "gpu": "NVIDIA H200",
-      "lTitle": "Exact FlashAttention-2 (FA2) · 3840×2560",
+      "lTitle": "Exact FlashAttention-2 · 3840×2560",
       "lSub": "569 ms · 9.8 MP",
       "rTitle": "MEROS r=8 · 6144×4096",
       "rSub": "455 ms · 2.56× pixels",
@@ -161,14 +161,14 @@ window.MEROS_SHOWCASE = {
       "resSub": "3840×2560 → 6144×4096",
       "timeVal": "569 ms → 455 ms",
       "timeSub": "MEROS 1.25× faster on NVIDIA H200 (BF16)",
-      "qualLabel": "High-Res Fidelity vs. Exact",
-      "qualVal": "cos 0.993",
-      "qualSub": "Patch cosine vs. Exact FA2 @ 6144×4096",
-      "refLabel": "Same-Res Exact FA2 @ 6144×4096",
+      "qualLabel": "High-Resolution Fidelity vs. Exact Attention",
+      "qualVal": "0.993 cosine",
+      "qualSub": "Patch cosine similarity vs. FlashAttention-2 at 6144×4096",
+      "refLabel": "Same-Resolution Exact FlashAttention-2 @ 6144×4096",
       "refVal": "7.13× faster",
-      "refSub": "3.24 s FA2 → 455 ms MEROS · Vanilla OOM",
+      "refSub": "3.24 s FlashAttention-2 → 455 ms MEROS · Vanilla Attention OOM",
       "inputUrl": "assets/showcase/dinov3_l__seattle_night__iso_fa2_4k/input.jpg",
-      "inputCaption": "Space Needle at night: DINOv3-L (3840×2560 Exact FA2 vs. 6144×4096 MEROS): Original input photograph (NVIDIA H200, BF16). 2.6× more pixels in 20% less time than Exact FA2 (569 ms vs. 455 ms, NVIDIA H200, batch 1, BF16).",
+      "inputCaption": "Space Needle at night: DINOv3-L (3840×2560 Exact FlashAttention-2 vs. 6144×4096 MEROS): Original input photograph (NVIDIA H200, BF16). 2.6× more pixels in 20% less time than Exact FlashAttention-2 (569 ms vs. 455 ms, NVIDIA H200, batch 1, BF16).",
       "isSquare": false,
       "views": [
         {
@@ -230,14 +230,14 @@ window.MEROS_SHOWCASE = {
       ],
       "thumb": "assets/showcase/dinov3_l__seattle_night__iso_fa2_4k/thumb.jpg",
       "shortTitle": "Space Needle 6K",
-      "shortMeta": "DINOv3-L · vs. FA2",
+      "shortMeta": "DINOv3-L · FlashAttention-2",
       "chip": "2.6× px",
       "defaultView": "sim2"
     },
     "dinov3_l__seattle_night__iso_vanilla_2k": {
       "id": "dinov3_l__seattle_night__iso_vanilla_2k",
       "track": "features",
-      "pill": "DINOv3-L · Space Needle (vs. Vanilla)",
+      "pill": "DINOv3-L · Space Needle (vs. Vanilla Attention)",
       "backbone": "DINOv3-L",
       "gpu": "NVIDIA H200",
       "lTitle": "Vanilla Attention · 2304×1536",
@@ -248,14 +248,14 @@ window.MEROS_SHOWCASE = {
       "resSub": "2304×1536 → 6912×4608",
       "timeVal": "929 ms → 682 ms",
       "timeSub": "MEROS 1.36× faster on NVIDIA H200 (BF16)",
-      "qualLabel": "High-Res Fidelity vs. Exact",
-      "qualVal": "cos 0.991",
-      "qualSub": "Patch cosine vs. Exact FA2 @ 6912×4608",
-      "refLabel": "Same-Res Exact FA2 @ 6912×4608",
+      "qualLabel": "High-Resolution Fidelity vs. Exact Attention",
+      "qualVal": "0.991 cosine",
+      "qualSub": "Patch cosine similarity vs. FlashAttention-2 at 6912×4608",
+      "refLabel": "Same-Resolution Exact FlashAttention-2 @ 6912×4608",
       "refVal": "7.51× faster",
-      "refSub": "5.12 s FA2 → 682 ms MEROS · Vanilla OOM",
+      "refSub": "5.12 s FlashAttention-2 → 682 ms MEROS · Vanilla Attention OOM",
       "inputUrl": "assets/showcase/dinov3_l__seattle_night__iso_vanilla_2k/input.jpg",
-      "inputCaption": "Space Needle at night: DINOv3-L (2304×1536 Vanilla attention vs. 6912×4608 MEROS): Original input photograph (NVIDIA H200, BF16). 9.0× more pixels in 27% less time than Vanilla attention (929 ms vs. 682 ms, NVIDIA H200, batch 1, BF16).",
+      "inputCaption": "Space Needle at night: DINOv3-L (2304×1536 Vanilla Attention vs. 6912×4608 MEROS): Original input photograph (NVIDIA H200, BF16). 9.0× more pixels in 27% less time than Vanilla Attention (929 ms vs. 682 ms, NVIDIA H200, batch 1, BF16).",
       "isSquare": false,
       "views": [
         {
@@ -317,14 +317,14 @@ window.MEROS_SHOWCASE = {
       ],
       "thumb": "assets/showcase/dinov3_l__seattle_night__iso_vanilla_2k/thumb.jpg",
       "shortTitle": "Space Needle 6.9K",
-      "shortMeta": "DINOv3-L · vs. Vanilla",
+      "shortMeta": "DINOv3-L · Vanilla Attention",
       "chip": "9.0× px",
       "defaultView": "sim2"
     },
     "dinov3_l__div8k_plant__iso_vanilla_1k": {
       "id": "dinov3_l__div8k_plant__iso_vanilla_1k",
       "track": "features",
-      "pill": "DINOv3-L · Industrial Plant (vs. Vanilla)",
+      "pill": "DINOv3-L · Industrial Plant (vs. Vanilla Attention)",
       "backbone": "DINOv3-L",
       "gpu": "NVIDIA H200",
       "lTitle": "Vanilla Attention · 1024×1024",
@@ -335,14 +335,14 @@ window.MEROS_SHOWCASE = {
       "resSub": "1024×1024 → 2816×2816",
       "timeVal": "96.2 ms → 82.4 ms",
       "timeSub": "MEROS 1.17× faster on NVIDIA H200 (BF16)",
-      "qualLabel": "High-Res Fidelity vs. Exact",
-      "qualVal": "cos 0.993",
-      "qualSub": "Patch cosine vs. Exact FA2 @ 2816×2816",
-      "refLabel": "Same-Res Exact FA2 @ 2816×2816",
+      "qualLabel": "High-Resolution Fidelity vs. Exact Attention",
+      "qualVal": "0.993 cosine",
+      "qualSub": "Patch cosine similarity vs. FlashAttention-2 at 2816×2816",
+      "refLabel": "Same-Resolution Exact FlashAttention-2 @ 2816×2816",
       "refVal": "4.70× faster",
-      "refSub": "388 ms FA2 → 82.4 ms MEROS · Vanilla OOM",
+      "refSub": "388 ms FlashAttention-2 → 82.4 ms MEROS · Vanilla Attention OOM",
       "inputUrl": "assets/showcase/dinov3_l__div8k_plant__iso_vanilla_1k/input.jpg",
-      "inputCaption": "Industrial plant (DIV8K): DINOv3-L (1024×1024 Vanilla attention vs. 2816×2816 MEROS): Original input photograph (NVIDIA H200, BF16). 7.6× more pixels in 14% less time than Vanilla attention (96 ms vs. 82 ms, NVIDIA H200, batch 1, BF16).",
+      "inputCaption": "Industrial plant (DIV8K): DINOv3-L (1024×1024 Vanilla Attention vs. 2816×2816 MEROS): Original input photograph (NVIDIA H200, BF16). 7.6× more pixels in 14% less time than Vanilla Attention (96 ms vs. 82 ms, NVIDIA H200, batch 1, BF16).",
       "isSquare": true,
       "views": [
         {
@@ -404,17 +404,17 @@ window.MEROS_SHOWCASE = {
       ],
       "thumb": "assets/showcase/dinov3_l__div8k_plant__iso_vanilla_1k/thumb.jpg",
       "shortTitle": "Industrial Plant",
-      "shortMeta": "DINOv3-L · vs. Vanilla",
+      "shortMeta": "DINOv3-L · Vanilla Attention",
       "chip": "7.6× px",
       "defaultView": "sim2"
     },
     "dinov2_l__scaffold__iso_fa2_2k": {
       "id": "dinov2_l__scaffold__iso_fa2_2k",
       "track": "features",
-      "pill": "DINOv2-L · Scaffolding (vs. FA2)",
+      "pill": "DINOv2-L · Scaffolding (vs. FlashAttention-2)",
       "backbone": "DINOv2-L (registers)",
       "gpu": "NVIDIA H200",
-      "lTitle": "Exact FlashAttention-2 (FA2) · 2688×1792",
+      "lTitle": "Exact FlashAttention-2 · 2688×1792",
       "lSub": "227 ms · 4.8 MP",
       "rTitle": "MEROS r=8 · 4032×2688",
       "rSub": "182 ms · 2.25× pixels",
@@ -422,14 +422,14 @@ window.MEROS_SHOWCASE = {
       "resSub": "2688×1792 → 4032×2688",
       "timeVal": "227 ms → 182 ms",
       "timeSub": "MEROS 1.25× faster on NVIDIA H200 (BF16)",
-      "qualLabel": "High-Res Fidelity vs. Exact",
-      "qualVal": "cos 0.991",
-      "qualSub": "Patch cosine vs. Exact FA2 @ 4032×2688",
-      "refLabel": "Same-Res Exact FA2 @ 4032×2688",
+      "qualLabel": "High-Resolution Fidelity vs. Exact Attention",
+      "qualVal": "0.991 cosine",
+      "qualSub": "Patch cosine similarity vs. FlashAttention-2 at 4032×2688",
+      "refLabel": "Same-Resolution Exact FlashAttention-2 @ 4032×2688",
       "refVal": "5.73× faster",
-      "refSub": "1.04 s FA2 → 182 ms MEROS · Vanilla OOM",
+      "refSub": "1.04 s FlashAttention-2 → 182 ms MEROS · Vanilla Attention OOM",
       "inputUrl": "assets/showcase/dinov2_l__scaffold__iso_fa2_2k/input.jpg",
-      "inputCaption": "Statue under scaffolding: DINOv2-L (registers) (2688×1792 Exact FA2 vs. 4032×2688 MEROS): Original input photograph (NVIDIA H200, BF16). 2.2× more pixels in 20% less time than Exact FA2 (227 ms vs. 182 ms, NVIDIA H200, batch 1, BF16).",
+      "inputCaption": "Statue under scaffolding: DINOv2-L (registers) (2688×1792 Exact FlashAttention-2 vs. 4032×2688 MEROS): Original input photograph (NVIDIA H200, BF16). 2.2× more pixels in 20% less time than Exact FlashAttention-2 (227 ms vs. 182 ms, NVIDIA H200, batch 1, BF16).",
       "isSquare": false,
       "views": [
         {
@@ -450,7 +450,7 @@ window.MEROS_SHOWCASE = {
         },
         {
           "id": "umap",
-          "label": "DINOv3 UMAP",
+          "label": "Feature UMAP",
           "left": "assets/showcase/dinov2_l__scaffold__iso_fa2_2k/umap_left.jpg",
           "right": "assets/showcase/dinov2_l__scaffold__iso_fa2_2k/umap_right.jpg",
           "isZoom": false,
@@ -490,15 +490,15 @@ window.MEROS_SHOWCASE = {
         }
       ],
       "thumb": "assets/showcase/dinov2_l__scaffold__iso_fa2_2k/thumb.jpg",
-      "shortTitle": "Scaffolding 4.6K",
-      "shortMeta": "DINOv2-L · vs. FA2",
+      "shortTitle": "Scaffolding 4K",
+      "shortMeta": "DINOv2-L · FlashAttention-2",
       "chip": "2.3× px",
       "defaultView": "main"
     },
     "dinov3_b__seattle_night__iso_vanilla_2k": {
       "id": "dinov3_b__seattle_night__iso_vanilla_2k",
       "track": "features",
-      "pill": "DINOv3-B · 7.7K Skyline (vs. Vanilla)",
+      "pill": "DINOv3-B · 7.7K Skyline (vs. Vanilla Attention)",
       "backbone": "DINOv3-B",
       "gpu": "NVIDIA H200",
       "lTitle": "Vanilla Attention · 2304×1536",
@@ -509,14 +509,14 @@ window.MEROS_SHOWCASE = {
       "resSub": "2304×1536 → 7680×5120",
       "timeVal": "355 ms → 353 ms",
       "timeSub": "MEROS matches latency on NVIDIA H200 (BF16)",
-      "qualLabel": "High-Res Fidelity vs. Exact",
-      "qualVal": "cos 0.995",
-      "qualSub": "Patch cosine vs. Exact FA2 @ 7680×5120",
-      "refLabel": "Same-Res Exact FA2 @ 7680×5120",
+      "qualLabel": "High-Resolution Fidelity vs. Exact Attention",
+      "qualVal": "0.995 cosine",
+      "qualSub": "Patch cosine similarity vs. FlashAttention-2 at 7680×5120",
+      "refLabel": "Same-Resolution Exact FlashAttention-2 @ 7680×5120",
       "refVal": "8.09× faster",
-      "refSub": "2.85 s FA2 → 353 ms MEROS · Vanilla OOM",
+      "refSub": "2.85 s FlashAttention-2 → 353 ms MEROS · Vanilla Attention OOM",
       "inputUrl": "assets/showcase/dinov3_b__seattle_night__iso_vanilla_2k/input.jpg",
-      "inputCaption": "Space Needle at night: DINOv3-B (2304×1536 Vanilla attention vs. 7680×5120 MEROS): Original input photograph (NVIDIA H200, BF16). 11.1× more pixels in 1% less time than Vanilla attention (355 ms vs. 353 ms, NVIDIA H200, batch 1, BF16).",
+      "inputCaption": "Space Needle at night: DINOv3-B (2304×1536 Vanilla Attention vs. 7680×5120 MEROS): Original input photograph (NVIDIA H200, BF16). 11.1× more pixels in 1% less time than Vanilla Attention (355 ms vs. 353 ms, NVIDIA H200, batch 1, BF16).",
       "isSquare": false,
       "views": [
         {
@@ -578,7 +578,7 @@ window.MEROS_SHOWCASE = {
       ],
       "thumb": "assets/showcase/dinov3_b__seattle_night__iso_vanilla_2k/thumb.jpg",
       "shortTitle": "7.7K Skyline",
-      "shortMeta": "DINOv3-B · vs. Vanilla",
+      "shortMeta": "DINOv3-B · Vanilla Attention",
       "chip": "11.1× px",
       "defaultView": "main"
     },
@@ -599,11 +599,11 @@ window.MEROS_SHOWCASE = {
       "qualLabel": "Boundary IoU Gain",
       "qualVal": "0.633 → 0.897",
       "qualSub": "+0.264 Boundary IoU at equal/lower time",
-      "refLabel": "Same-Res SAM @ 2816×2816",
+      "refLabel": "Same-Resolution SAM @ 2816×2816",
       "refVal": "2.89× faster",
       "refSub": "730 ms Exact → 253 ms MEROS · 99.8% mask IoU",
       "inputUrl": "assets/showcase/sam_vit_h__uhrsd_003365__iso_encoder_2k/input.jpg",
-      "inputCaption": "Box-prompted SAM ViT-H, thin-structure object (UHRSD): Exact 2048 px vs. MEROS 2816 px: Original input photograph (NVIDIA H200, BF16). Same box prompt (GT bounding box). Image-encoder latency only, NVIDIA H200, batch 1, BF16 encoder. MEROS encodes 1.89× more pixels in 253 ms vs. 254 ms; boundary IoU 0.633 → 0.897, IoU 0.666 → 0.977 at the original resolution.",
+      "inputCaption": "Box-prompted SAM ViT-H, thin-structure object (UHRSD): Exact 2048 px vs. MEROS 2816 px: Original input photograph (NVIDIA H200, BF16). Same box prompt (ground-truth bounding box). Image-encoder latency only, NVIDIA H200, batch 1, BF16 encoder. MEROS encodes 1.89× more pixels in 253 ms vs. 254 ms; boundary IoU 0.633 → 0.897, IoU 0.666 → 0.977 at the original resolution.",
       "isSquare": false,
       "views": [
         {
@@ -616,7 +616,7 @@ window.MEROS_SHOWCASE = {
         },
         {
           "id": "alt",
-          "label": "Error vs. GT",
+          "label": "Error vs. Ground Truth",
           "left": "assets/showcase/sam_vit_h__uhrsd_003365__iso_encoder_2k/alt_left.jpg",
           "right": "assets/showcase/sam_vit_h__uhrsd_003365__iso_encoder_2k/alt_right.jpg",
           "isZoom": false,
@@ -624,11 +624,11 @@ window.MEROS_SHOWCASE = {
         },
         {
           "id": "boundary",
-          "label": "Boundary vs. GT",
+          "label": "Boundary vs. Ground Truth",
           "left": "assets/showcase/sam_vit_h__uhrsd_003365__iso_encoder_2k/boundary_left.png",
           "right": "assets/showcase/sam_vit_h__uhrsd_003365__iso_encoder_2k/boundary_right.png",
           "isZoom": false,
-          "desc": "Contour comparison against ground-truth object boundaries (cyan = GT, magenta = predicted) exposing thin spoke & lattice precision."
+          "desc": "Contour comparison against ground-truth object boundaries (cyan = ground truth, magenta = predicted) exposing thin spoke & lattice precision."
         },
         {
           "id": "zoom1",
@@ -670,11 +670,11 @@ window.MEROS_SHOWCASE = {
       "qualLabel": "Boundary IoU Gain",
       "qualVal": "0.742 → 0.915",
       "qualSub": "+0.172 Boundary IoU at equal/lower time",
-      "refLabel": "Same-Res SAM @ 2816×2816",
+      "refLabel": "Same-Resolution SAM @ 2816×2816",
       "refVal": "2.89× faster",
       "refSub": "730 ms Exact → 253 ms MEROS · 99.2% mask IoU",
       "inputUrl": "assets/showcase/sam_vit_h__dis_bench__iso_encoder_2k/input.jpg",
-      "inputCaption": "Box-prompted SAM ViT-H, thin-structure object (DIS-VD): Exact 2048 px vs. MEROS 2816 px: Original input photograph (NVIDIA H200, BF16). Same box prompt (GT bounding box). Image-encoder latency only, NVIDIA H200, batch 1, BF16 encoder. MEROS encodes 1.89× more pixels in 253 ms vs. 254 ms; boundary IoU 0.742 → 0.915, IoU 0.778 → 0.916 at the original resolution.",
+      "inputCaption": "Box-prompted SAM ViT-H, thin-structure object (DIS-VD): Exact 2048 px vs. MEROS 2816 px: Original input photograph (NVIDIA H200, BF16). Same box prompt (ground-truth bounding box). Image-encoder latency only, NVIDIA H200, batch 1, BF16 encoder. MEROS encodes 1.89× more pixels in 253 ms vs. 254 ms; boundary IoU 0.742 → 0.915, IoU 0.778 → 0.916 at the original resolution.",
       "isSquare": false,
       "views": [
         {
@@ -687,7 +687,7 @@ window.MEROS_SHOWCASE = {
         },
         {
           "id": "alt",
-          "label": "Error vs. GT",
+          "label": "Error vs. Ground Truth",
           "left": "assets/showcase/sam_vit_h__dis_bench__iso_encoder_2k/alt_left.jpg",
           "right": "assets/showcase/sam_vit_h__dis_bench__iso_encoder_2k/alt_right.jpg",
           "isZoom": false,
@@ -695,11 +695,11 @@ window.MEROS_SHOWCASE = {
         },
         {
           "id": "boundary",
-          "label": "Boundary vs. GT",
+          "label": "Boundary vs. Ground Truth",
           "left": "assets/showcase/sam_vit_h__dis_bench__iso_encoder_2k/boundary_left.png",
           "right": "assets/showcase/sam_vit_h__dis_bench__iso_encoder_2k/boundary_right.png",
           "isZoom": false,
-          "desc": "Contour comparison against ground truth (cyan = GT, magenta = predicted) showing fine wrought-iron scrollwork and lattice boundaries."
+          "desc": "Contour comparison against ground truth (cyan = ground truth, magenta = predicted) showing fine wrought-iron scrollwork and lattice boundaries."
         },
         {
           "id": "zoom1",
@@ -741,11 +741,11 @@ window.MEROS_SHOWCASE = {
       "qualLabel": "Boundary IoU Gain",
       "qualVal": "0.704 → 0.817",
       "qualSub": "+0.113 Boundary IoU at equal/lower time",
-      "refLabel": "Same-Res SAM @ 4096×4096",
-      "refVal": "Official OOM",
-      "refSub": "Official Exact OOM (141 GB) · Chunked 2.86 s → 814 ms (3.52×)",
+      "refLabel": "Same-Resolution SAM @ 4096×4096",
+      "refVal": "Official SAM OOM",
+      "refSub": "Official SAM OOM (141 GB) · Chunked 2.86 s → 814 ms (3.52×)",
       "inputUrl": "assets/showcase/sam_vit_h__dis_bicycle__iso_encoder_4k/input.jpg",
-      "inputCaption": "Box-prompted SAM ViT-H, thin-structure object (DIS-VD): Exact 3072 px vs. MEROS 4096 px: Original input photograph (NVIDIA H200, BF16). Same box prompt (GT bounding box). Image-encoder latency only, NVIDIA H200, batch 1, BF16 encoder. MEROS encodes 1.78× more pixels in 814 ms vs. 964 ms; boundary IoU 0.704 → 0.817, IoU 0.799 → 0.915 at the original resolution.",
+      "inputCaption": "Box-prompted SAM ViT-H, thin-structure object (DIS-VD): Exact 3072 px vs. MEROS 4096 px: Original input photograph (NVIDIA H200, BF16). Same box prompt (ground-truth bounding box). Image-encoder latency only, NVIDIA H200, batch 1, BF16 encoder. MEROS encodes 1.78× more pixels in 814 ms vs. 964 ms; boundary IoU 0.704 → 0.817, IoU 0.799 → 0.915 at the original resolution.",
       "isSquare": false,
       "views": [
         {
@@ -758,7 +758,7 @@ window.MEROS_SHOWCASE = {
         },
         {
           "id": "alt",
-          "label": "Error vs. GT",
+          "label": "Error vs. Ground Truth",
           "left": "assets/showcase/sam_vit_h__dis_bicycle__iso_encoder_4k/alt_left.jpg",
           "right": "assets/showcase/sam_vit_h__dis_bicycle__iso_encoder_4k/alt_right.jpg",
           "isZoom": false,
@@ -766,11 +766,11 @@ window.MEROS_SHOWCASE = {
         },
         {
           "id": "boundary",
-          "label": "Boundary vs. GT",
+          "label": "Boundary vs. Ground Truth",
           "left": "assets/showcase/sam_vit_h__dis_bicycle__iso_encoder_4k/boundary_left.png",
           "right": "assets/showcase/sam_vit_h__dis_bicycle__iso_encoder_4k/boundary_right.png",
           "isZoom": false,
-          "desc": "Contour comparison against ground truth (cyan = GT, magenta = predicted) highlighting thin spoke and lattice precision."
+          "desc": "Contour comparison against ground truth (cyan = ground truth, magenta = predicted) highlighting thin spoke and lattice precision."
         },
         {
           "id": "zoom1",
@@ -812,11 +812,11 @@ window.MEROS_SHOWCASE = {
       "qualLabel": "Boundary IoU Gain",
       "qualVal": "0.748 → 0.861",
       "qualSub": "+0.113 Boundary IoU at equal/lower time",
-      "refLabel": "Same-Res SAM @ 4096×4096",
-      "refVal": "Official OOM",
-      "refSub": "Official Exact OOM (141 GB) · Chunked 2.86 s → 814 ms (3.52×)",
+      "refLabel": "Same-Resolution SAM @ 4096×4096",
+      "refVal": "Official SAM OOM",
+      "refSub": "Official SAM OOM (141 GB) · Chunked 2.86 s → 814 ms (3.52×)",
       "inputUrl": "assets/showcase/sam_vit_h__dis_sculpture__iso_encoder_4k/input.jpg",
-      "inputCaption": "Box-prompted SAM ViT-H, thin-structure object (DIS-VD): Exact 3072 px vs. MEROS 4096 px: Original input photograph (NVIDIA H200, BF16). Same box prompt (GT bounding box). Image-encoder latency only, NVIDIA H200, batch 1, BF16 encoder. MEROS encodes 1.78× more pixels in 814 ms vs. 964 ms; boundary IoU 0.748 → 0.861, IoU 0.765 → 0.861 at the original resolution.",
+      "inputCaption": "Box-prompted SAM ViT-H, thin-structure object (DIS-VD): Exact 3072 px vs. MEROS 4096 px: Original input photograph (NVIDIA H200, BF16). Same box prompt (ground-truth bounding box). Image-encoder latency only, NVIDIA H200, batch 1, BF16 encoder. MEROS encodes 1.78× more pixels in 814 ms vs. 964 ms; boundary IoU 0.748 → 0.861, IoU 0.765 → 0.861 at the original resolution.",
       "isSquare": false,
       "views": [
         {
@@ -829,7 +829,7 @@ window.MEROS_SHOWCASE = {
         },
         {
           "id": "alt",
-          "label": "Error vs. GT",
+          "label": "Error vs. Ground Truth",
           "left": "assets/showcase/sam_vit_h__dis_sculpture__iso_encoder_4k/alt_left.jpg",
           "right": "assets/showcase/sam_vit_h__dis_sculpture__iso_encoder_4k/alt_right.jpg",
           "isZoom": false,
@@ -837,11 +837,11 @@ window.MEROS_SHOWCASE = {
         },
         {
           "id": "boundary",
-          "label": "Boundary vs. GT",
+          "label": "Boundary vs. Ground Truth",
           "left": "assets/showcase/sam_vit_h__dis_sculpture__iso_encoder_4k/boundary_left.png",
           "right": "assets/showcase/sam_vit_h__dis_sculpture__iso_encoder_4k/boundary_right.png",
           "isZoom": false,
-          "desc": "Contour comparison against ground truth (cyan = GT, magenta = predicted) showing thin sculptural edges and interior cutouts."
+          "desc": "Contour comparison against ground truth (cyan = ground truth, magenta = predicted) showing thin sculptural edges and interior cutouts."
         },
         {
           "id": "zoom1",
@@ -869,7 +869,7 @@ window.MEROS_SHOWCASE = {
     "sam_vit_l__seattle_night__amg_iso_budget": {
       "id": "sam_vit_l__seattle_night__amg_iso_budget",
       "track": "sam",
-      "pill": "SAM ViT-L AMG · Seattle (4.1× Masks)",
+      "pill": "SAM ViT-L Auto-Mask · Seattle (4.1× Masks)",
       "backbone": "SAM ViT-L",
       "gpu": "NVIDIA H200",
       "lTitle": "Exact SAM (5 crops) · 5 crops @ 2048 px",
@@ -880,14 +880,14 @@ window.MEROS_SHOWCASE = {
       "resSub": "5 crops @ 2048 px → 21 crops @ 1536 px",
       "timeVal": "1.06 s → 874 ms",
       "timeSub": "MEROS 1.22× faster on NVIDIA H200 (BF16)",
-      "qualLabel": "Objects Segmented (AMG)",
+      "qualLabel": "Objects Segmented (Auto-Mask)",
       "qualVal": "585 → 2,374",
       "qualSub": "4.1× more masks in less encoder time",
-      "refLabel": "Same-Res SAM @ 2048 px",
+      "refLabel": "Same-Resolution SAM @ 2048 px",
       "refVal": "2.44× faster",
       "refSub": "212 ms → 87 ms per 2K crop",
       "inputUrl": "assets/showcase/sam_vit_l__seattle_night__amg_iso_budget/input.jpg",
-      "inputCaption": "SAM ViT-L segment-everything, same encoder budget: Exact 5 crops vs. MEROS 21 crops: Original input photograph (NVIDIA H200, BF16). Equal image-encoder budget (NVIDIA H200, batch 1, BF16 encoder): Exact runs the official AMG crop pyramid 1+4 at 2048 px (1061 ms of encoder time), MEROS 1+4+16 at 1536 px (874 ms). iso_latency_ratio = total Exact / total MEROS encoder time; pixel_gain = total encoded pixels (crops x S^2) ratio. Masks: 585 → 2374. Decoder / post-processing time is not part of the budget. Same AMG thresholds both sides; colours follow mask rank by area (same rule both sides).",
+      "inputCaption": "SAM ViT-L Automatic Mask Generation (AMG), equal image-encoder budget on NVIDIA H200 (BF16, batch 1): Exact attention runs the official 1+4 crop pyramid at 2048 px (1,061 ms encoder time, 585 masks), while MEROS r=8 runs a 1+4+16 crop pyramid at 1536 px (874 ms encoder time, 2,374 masks, 2.36× more encoded pixels). Decoder and post-processing times are outside the encoder budget; identical AMG thresholds and area-ranked colors are used on both sides.",
       "isSquare": false,
       "views": [
         {
@@ -904,7 +904,7 @@ window.MEROS_SHOWCASE = {
           "left": "assets/showcase/sam_vit_l__seattle_night__amg_iso_budget/alt_left.png",
           "right": "assets/showcase/sam_vit_l__seattle_night__amg_iso_budget/alt_right.png",
           "isZoom": false,
-          "desc": "Pixel-level mask error map against ground truth."
+          "desc": "Color-coded instance mask label map ranked by area on both sides."
         },
         {
           "id": "boundary",
@@ -912,7 +912,7 @@ window.MEROS_SHOWCASE = {
           "left": "assets/showcase/sam_vit_l__seattle_night__amg_iso_budget/boundary_left.png",
           "right": "assets/showcase/sam_vit_l__seattle_night__amg_iso_budget/boundary_right.png",
           "isZoom": false,
-          "desc": "All automatically discovered mask contours (SAM AMG) under an equal time budget: 4× more fine objects resolved."
+          "desc": "All automatically discovered mask contours (SAM Automatic Mask Generation) under an equal encoder time budget: 4.1× more fine objects resolved."
         },
         {
           "id": "zoom1",
@@ -932,8 +932,8 @@ window.MEROS_SHOWCASE = {
         }
       ],
       "thumb": "assets/showcase/sam_vit_l__seattle_night__amg_iso_budget/thumb.jpg",
-      "shortTitle": "Seattle AMG",
-      "shortMeta": "SAM ViT-L · AMG",
+      "shortTitle": "Seattle Auto-Mask",
+      "shortMeta": "SAM ViT-L · Auto-Mask",
       "chip": "4.1× masks",
       "defaultView": "main"
     },
@@ -954,16 +954,16 @@ window.MEROS_SHOWCASE = {
       "qualLabel": "Alpha Matte Error (SAD ↓)",
       "qualVal": "167.8 → 113.9",
       "qualSub": "−53.8 SAD (32% lower error)",
-      "refLabel": "Same-Res Exact @ 5120×3840",
-      "refVal": "Exact OOM",
-      "refSub": "Official Exact OOM on 141 GB H200 · MEROS runs in 571 ms (19.6 GB)",
+      "refLabel": "Same-Resolution Exact @ 5120×3840",
+      "refVal": "Original ViTMatte-B OOM",
+      "refSub": "Original ViTMatte-B OOM on 141 GB NVIDIA H200 · MEROS runs in 571 ms (19.6 GB)",
       "inputUrl": "assets/showcase/vitmatte_b__spider_web/input.jpg",
       "inputCaption": "Spider web: ViTMatte-B (3072×2304 exact vs. 5120×3840 MEROS): Original input photograph (NVIDIA H200, BF16). 2.8× more pixels at equal or lower latency (581 vs. 571 ms); SAD 167.76 → 113.93.",
       "isSquare": false,
       "views": [
         {
           "id": "main",
-          "label": "Zoom: Error vs. GT (darker = better)",
+          "label": "Zoom: Error vs. Ground Truth (darker = better)",
           "left": "assets/showcase/vitmatte_b__spider_web/zoom_err_left.jpg",
           "right": "assets/showcase/vitmatte_b__spider_web/zoom_err_right.jpg",
           "isZoom": true,
@@ -971,7 +971,7 @@ window.MEROS_SHOWCASE = {
         },
         {
           "id": "alt",
-          "label": "Full Error vs. GT",
+          "label": "Full Error vs. Ground Truth",
           "left": "assets/showcase/vitmatte_b__spider_web/alt_left.jpg",
           "right": "assets/showcase/vitmatte_b__spider_web/alt_right.jpg",
           "isZoom": false,
@@ -1006,7 +1006,7 @@ window.MEROS_SHOWCASE = {
       "pill": "Depth Anything V2-L · Industrial Plant (2.25× px)",
       "backbone": "Depth Anything V2-L",
       "gpu": "NVIDIA H200",
-      "lTitle": "Exact FlashAttention-2 (FA2) · 2240×2240",
+      "lTitle": "Exact FlashAttention-2 · 2240×2240",
       "lSub": "277 ms · 5.0 MP",
       "rTitle": "MEROS r=8 · 3360×3360",
       "rSub": "251 ms · 2.25× pixels",
@@ -1017,11 +1017,11 @@ window.MEROS_SHOWCASE = {
       "qualLabel": "Effective Resolution Gain",
       "qualVal": "2.25× pixels",
       "qualSub": "5.0 MP → 11.3 MP",
-      "refLabel": "Same-Res Exact FA2 @ 3360×3360",
+      "refLabel": "Same-Resolution Exact FlashAttention-2 @ 3360×3360",
       "refVal": "4.70× faster",
-      "refSub": "1.18 s FA2 → 251 ms MEROS · Vanilla OOM",
+      "refSub": "1.18 s FlashAttention-2 → 251 ms MEROS · Vanilla Attention OOM",
       "inputUrl": "assets/showcase/depth_anything_v2_l__div8k_plant/input.jpg",
-      "inputCaption": "Industrial plant: Depth Anything V2-L (2240×2240 Exact FA2 vs. 3360×3360 MEROS): Original input photograph (NVIDIA H200, BF16). 2.2× more pixels at equal or lower latency (277 vs. 251 ms).",
+      "inputCaption": "Industrial plant: Depth Anything V2-L (2240×2240 Exact FlashAttention-2 vs. 3360×3360 MEROS): Original input photograph (NVIDIA H200, BF16). 2.2× more pixels at equal or lower latency (277 vs. 251 ms).",
       "isSquare": false,
       "views": [
         {
@@ -1085,7 +1085,7 @@ window.MEROS_SHOWCASE = {
       "pill": "Depth Anything V2-L · Scaffolding (1.21× faster)",
       "backbone": "Depth Anything V2-L",
       "gpu": "NVIDIA H200",
-      "lTitle": "Exact FlashAttention-2 (FA2) · 2016×1344",
+      "lTitle": "Exact FlashAttention-2 · 2016×1344",
       "lSub": "99.8 ms · 2.7 MP",
       "rTitle": "MEROS r=8 · 2688×1792",
       "rSub": "82.5 ms · 1.78× pixels",
@@ -1096,11 +1096,11 @@ window.MEROS_SHOWCASE = {
       "qualLabel": "Effective Resolution Gain",
       "qualVal": "1.78× pixels",
       "qualSub": "2.7 MP → 4.8 MP",
-      "refLabel": "Same-Res Exact FA2 @ 2688×1792",
+      "refLabel": "Same-Resolution Exact FlashAttention-2 @ 2688×1792",
       "refVal": "3.09× faster",
-      "refSub": "255 ms FA2 → 82.5 ms MEROS",
+      "refSub": "255 ms FlashAttention-2 → 82.5 ms MEROS",
       "inputUrl": "assets/showcase/depth_anything_v2_l__scaffold/input.jpg",
-      "inputCaption": "Statue under scaffolding: Depth Anything V2-L (2016×1344 Exact FA2 vs. 2688×1792 MEROS): Original input photograph (NVIDIA H200, BF16). 1.8× more pixels at equal or lower latency (100 vs. 83 ms).",
+      "inputCaption": "Statue under scaffolding: Depth Anything V2-L (2016×1344 Exact FlashAttention-2 vs. 2688×1792 MEROS): Original input photograph (NVIDIA H200, BF16). 1.8× more pixels at equal or lower latency (100 vs. 83 ms).",
       "isSquare": false,
       "views": [
         {
@@ -1164,7 +1164,7 @@ window.MEROS_SHOWCASE = {
       "pill": "Depth Anything V2-L · Space Needle (4K)",
       "backbone": "Depth Anything V2-L",
       "gpu": "NVIDIA H200",
-      "lTitle": "Exact FlashAttention-2 (FA2) · 2688×1792",
+      "lTitle": "Exact FlashAttention-2 · 2688×1792",
       "lSub": "253 ms · 4.8 MP",
       "rTitle": "MEROS r=8 · 4032×2688",
       "rSub": "233 ms · 2.25× pixels",
@@ -1175,11 +1175,11 @@ window.MEROS_SHOWCASE = {
       "qualLabel": "Effective Resolution Gain",
       "qualVal": "2.25× pixels",
       "qualSub": "4.8 MP → 10.8 MP",
-      "refLabel": "Same-Res Exact FA2 @ 4032×2688",
+      "refLabel": "Same-Resolution Exact FlashAttention-2 @ 4032×2688",
       "refVal": "4.69× faster",
-      "refSub": "1.09 s FA2 → 233 ms MEROS · Vanilla OOM",
+      "refSub": "1.09 s FlashAttention-2 → 233 ms MEROS · Vanilla Attention OOM",
       "inputUrl": "assets/showcase/depth_anything_v2_l__seattle_night/input.jpg",
-      "inputCaption": "Space Needle at night: Depth Anything V2-L (2688×1792 Exact FA2 vs. 4032×2688 MEROS): Original input photograph (NVIDIA H200, BF16). 2.2× more pixels at equal or lower latency (253 vs. 233 ms).",
+      "inputCaption": "Space Needle at night: Depth Anything V2-L (2688×1792 Exact FlashAttention-2 vs. 4032×2688 MEROS): Original input photograph (NVIDIA H200, BF16). 2.2× more pixels at equal or lower latency (253 vs. 233 ms).",
       "isSquare": false,
       "views": [
         {
@@ -1240,10 +1240,10 @@ window.MEROS_SHOWCASE = {
     "dinov3_b__uavid__seq18_000800__iso_fa2": {
       "id": "dinov3_b__uavid__seq18_000800__iso_fa2",
       "track": "seg",
-      "pill": "UAVid Highway · vs. FA2 (+5.0 mIoU)",
+      "pill": "UAVid Highway · vs. FlashAttention-2 (+5.0 mIoU)",
       "backbone": "DINOv3-B",
       "gpu": "NVIDIA H200",
-      "lTitle": "Exact FlashAttention-2 (FA2) · 3328×2048",
+      "lTitle": "Exact FlashAttention-2 · 3328×2048",
       "lSub": "112 ms · mIoU 55.3",
       "rTitle": "MEROS r=8 · 3840×2160",
       "rSub": "78.0 ms · mIoU 60.3 (+5.0)",
@@ -1254,11 +1254,11 @@ window.MEROS_SHOWCASE = {
       "qualLabel": "4K Semantic mIoU Gain",
       "qualVal": "55.3 → 60.3",
       "qualSub": "+5.03 mIoU · 1.22× pixels",
-      "refLabel": "Same-Res Exact FA2 @ 3840×2160",
+      "refLabel": "Same-Resolution Exact FlashAttention-2 @ 3840×2160",
       "refVal": "3.81× faster",
-      "refSub": "297 ms FA2 → 78.0 ms MEROS · Vanilla 2.91 s",
+      "refSub": "297 ms FlashAttention-2 → 78.0 ms MEROS · Vanilla Attention 2.91 s",
       "inputUrl": "assets/showcase/dinov3_b__uavid__seq18_000800__iso_fa2/input.jpg",
-      "inputCaption": "UAVid aerial seq18_000800: DINOv3-B segmentation (3328×1872 Exact FA2 vs. native 3840×2160 MEROS): Original input photograph (NVIDIA H200, BF16). 1.3× more photo pixels, 1.44× the speed of Exact FA2; mIoU 55.3 → 60.3; car IoU (static / moving) 59.3 / 72.2 → 60.4 / 71.0.",
+      "inputCaption": "UAVid aerial seq18_000800: DINOv3-B segmentation (3328×1872 Exact FlashAttention-2 vs. native 3840×2160 MEROS): Original input photograph (NVIDIA H200, BF16). 1.3× more photo pixels, 1.44× the speed of Exact FlashAttention-2; mIoU 55.3 → 60.3; car IoU (static / moving) 59.3 / 72.2 → 60.4 / 71.0.",
       "isSquare": false,
       "views": [
         {
@@ -1279,7 +1279,7 @@ window.MEROS_SHOWCASE = {
         },
         {
           "id": "alt",
-          "label": "Error vs. GT",
+          "label": "Error vs. Ground Truth",
           "left": "assets/showcase/dinov3_b__uavid__seq18_000800__iso_fa2/alt_left.jpg",
           "right": "assets/showcase/dinov3_b__uavid__seq18_000800__iso_fa2/alt_right.jpg",
           "isZoom": false,
@@ -1304,14 +1304,14 @@ window.MEROS_SHOWCASE = {
       ],
       "thumb": "assets/showcase/dinov3_b__uavid__seq18_000800__iso_fa2/thumb.jpg",
       "shortTitle": "UAVid Highway",
-      "shortMeta": "DINOv3-B · vs. FA2",
+      "shortMeta": "DINOv3-B · FlashAttention-2",
       "chip": "+5.0 mIoU",
       "defaultView": "main"
     },
     "dinov3_b__uavid__seq18_000100__iso_vanilla": {
       "id": "dinov3_b__uavid__seq18_000100__iso_vanilla",
       "track": "seg",
-      "pill": "UAVid Avenue · Vanilla (+4.2)",
+      "pill": "UAVid Avenue · Vanilla Attention (+4.2)",
       "backbone": "DINOv3-B",
       "gpu": "NVIDIA H200",
       "lTitle": "Vanilla Attention · 1536×1024",
@@ -1325,11 +1325,11 @@ window.MEROS_SHOWCASE = {
       "qualLabel": "4K Semantic mIoU Gain",
       "qualVal": "54.5 → 58.6",
       "qualSub": "+4.15 mIoU · 5.27× pixels",
-      "refLabel": "Same-Res Exact FA2 @ 3840×2160",
+      "refLabel": "Same-Resolution Exact FlashAttention-2 @ 3840×2160",
       "refVal": "3.81× faster",
-      "refSub": "297 ms FA2 → 78.0 ms MEROS · Vanilla 2.91 s",
+      "refSub": "297 ms FlashAttention-2 → 78.0 ms MEROS · Vanilla Attention 2.91 s",
       "inputUrl": "assets/showcase/dinov3_b__uavid__seq18_000100__iso_vanilla/input.jpg",
-      "inputCaption": "UAVid aerial seq18_000100: DINOv3-B segmentation (1536×864 Vanilla attention vs. native 3840×2160 MEROS): Original input photograph (NVIDIA H200, BF16). 6.2× more photo pixels, 1.11× the speed of Vanilla attention; mIoU 54.5 → 58.6; car IoU (static / moving) 38.6 / 45.6 → 47.2 / 60.2.",
+      "inputCaption": "UAVid aerial seq18_000100: DINOv3-B segmentation (1536×864 Vanilla Attention vs. native 3840×2160 MEROS): Original input photograph (NVIDIA H200, BF16). 6.2× more photo pixels, 1.11× the speed of Vanilla Attention; mIoU 54.5 → 58.6; car IoU (static / moving) 38.6 / 45.6 → 47.2 / 60.2.",
       "isSquare": false,
       "views": [
         {
@@ -1350,7 +1350,7 @@ window.MEROS_SHOWCASE = {
         },
         {
           "id": "alt",
-          "label": "Error vs. GT",
+          "label": "Error vs. Ground Truth",
           "left": "assets/showcase/dinov3_b__uavid__seq18_000100__iso_vanilla/alt_left.jpg",
           "right": "assets/showcase/dinov3_b__uavid__seq18_000100__iso_vanilla/alt_right.jpg",
           "isZoom": false,
@@ -1375,17 +1375,17 @@ window.MEROS_SHOWCASE = {
       ],
       "thumb": "assets/showcase/dinov3_b__uavid__seq18_000100__iso_vanilla/thumb.jpg",
       "shortTitle": "UAVid Avenue",
-      "shortMeta": "DINOv3-B · vs. Vanilla",
+      "shortMeta": "DINOv3-B · Vanilla Attention",
       "chip": "+4.2 mIoU",
       "defaultView": "main"
     },
     "dinov3_b__uavid__seq18_000100__iso_fa2": {
       "id": "dinov3_b__uavid__seq18_000100__iso_fa2",
       "track": "seg",
-      "pill": "UAVid Avenue · FA2 (+4.2)",
+      "pill": "UAVid Avenue · FlashAttention-2 (+4.2)",
       "backbone": "DINOv3-B",
       "gpu": "NVIDIA H200",
-      "lTitle": "Exact FlashAttention-2 (FA2) · 3328×2048",
+      "lTitle": "Exact FlashAttention-2 · 3328×2048",
       "lSub": "112 ms · mIoU 54.4",
       "rTitle": "MEROS r=8 · 3840×2160",
       "rSub": "78.0 ms · mIoU 58.6 (+4.2)",
@@ -1396,11 +1396,11 @@ window.MEROS_SHOWCASE = {
       "qualLabel": "4K Semantic mIoU Gain",
       "qualVal": "54.4 → 58.6",
       "qualSub": "+4.22 mIoU · 1.22× pixels",
-      "refLabel": "Same-Res Exact FA2 @ 3840×2160",
+      "refLabel": "Same-Resolution Exact FlashAttention-2 @ 3840×2160",
       "refVal": "3.81× faster",
-      "refSub": "297 ms FA2 → 78.0 ms MEROS · Vanilla 2.91 s",
+      "refSub": "297 ms FlashAttention-2 → 78.0 ms MEROS · Vanilla Attention 2.91 s",
       "inputUrl": "assets/showcase/dinov3_b__uavid__seq18_000100__iso_fa2/input.jpg",
-      "inputCaption": "UAVid aerial seq18_000100: DINOv3-B segmentation (3328×1872 Exact FA2 vs. native 3840×2160 MEROS): Original input photograph (NVIDIA H200, BF16). 1.3× more photo pixels, 1.44× the speed of Exact FA2; mIoU 54.4 → 58.6; car IoU (static / moving) 45.2 / 56.3 → 47.2 / 60.2.",
+      "inputCaption": "UAVid aerial seq18_000100: DINOv3-B segmentation (3328×1872 Exact FlashAttention-2 vs. native 3840×2160 MEROS): Original input photograph (NVIDIA H200, BF16). 1.3× more photo pixels, 1.44× the speed of Exact FlashAttention-2; mIoU 54.4 → 58.6; car IoU (static / moving) 45.2 / 56.3 → 47.2 / 60.2.",
       "isSquare": false,
       "views": [
         {
@@ -1421,7 +1421,7 @@ window.MEROS_SHOWCASE = {
         },
         {
           "id": "alt",
-          "label": "Error vs. GT",
+          "label": "Error vs. Ground Truth",
           "left": "assets/showcase/dinov3_b__uavid__seq18_000100__iso_fa2/alt_left.jpg",
           "right": "assets/showcase/dinov3_b__uavid__seq18_000100__iso_fa2/alt_right.jpg",
           "isZoom": false,
@@ -1446,14 +1446,14 @@ window.MEROS_SHOWCASE = {
       ],
       "thumb": "assets/showcase/dinov3_b__uavid__seq18_000100__iso_fa2/thumb.jpg",
       "shortTitle": "UAVid Avenue",
-      "shortMeta": "DINOv3-B · vs. FA2",
+      "shortMeta": "DINOv3-B · FlashAttention-2",
       "chip": "+4.2 mIoU",
       "defaultView": "main"
     },
     "dinov3_b__uavid__seq16_000000__iso_vanilla": {
       "id": "dinov3_b__uavid__seq16_000000__iso_vanilla",
       "track": "seg",
-      "pill": "UAVid Plaza · Vanilla (+2.9)",
+      "pill": "UAVid Plaza · Vanilla Attention (+2.9)",
       "backbone": "DINOv3-B",
       "gpu": "NVIDIA H200",
       "lTitle": "Vanilla Attention · 1536×1024",
@@ -1467,11 +1467,11 @@ window.MEROS_SHOWCASE = {
       "qualLabel": "4K Semantic mIoU Gain",
       "qualVal": "50.9 → 53.8",
       "qualSub": "+2.92 mIoU · 5.27× pixels",
-      "refLabel": "Same-Res Exact FA2 @ 3840×2160",
+      "refLabel": "Same-Resolution Exact FlashAttention-2 @ 3840×2160",
       "refVal": "3.81× faster",
-      "refSub": "297 ms FA2 → 78.0 ms MEROS · Vanilla 2.91 s",
+      "refSub": "297 ms FlashAttention-2 → 78.0 ms MEROS · Vanilla Attention 2.91 s",
       "inputUrl": "assets/showcase/dinov3_b__uavid__seq16_000000__iso_vanilla/input.jpg",
-      "inputCaption": "UAVid aerial seq16_000000: DINOv3-B segmentation (1536×864 Vanilla attention vs. native 3840×2160 MEROS): Original input photograph (NVIDIA H200, BF16). 6.2× more photo pixels, 1.11× the speed of Vanilla attention; mIoU 50.9 → 53.8; car IoU (static / moving) 48.0 / 15.9 → 50.9 / 22.9.",
+      "inputCaption": "UAVid aerial seq16_000000: DINOv3-B segmentation (1536×864 Vanilla Attention vs. native 3840×2160 MEROS): Original input photograph (NVIDIA H200, BF16). 6.2× more photo pixels, 1.11× the speed of Vanilla Attention; mIoU 50.9 → 53.8; car IoU (static / moving) 48.0 / 15.9 → 50.9 / 22.9.",
       "isSquare": false,
       "views": [
         {
@@ -1492,7 +1492,7 @@ window.MEROS_SHOWCASE = {
         },
         {
           "id": "alt",
-          "label": "Error vs. GT",
+          "label": "Error vs. Ground Truth",
           "left": "assets/showcase/dinov3_b__uavid__seq16_000000__iso_vanilla/alt_left.jpg",
           "right": "assets/showcase/dinov3_b__uavid__seq16_000000__iso_vanilla/alt_right.jpg",
           "isZoom": false,
@@ -1517,7 +1517,7 @@ window.MEROS_SHOWCASE = {
       ],
       "thumb": "assets/showcase/dinov3_b__uavid__seq16_000000__iso_vanilla/thumb.jpg",
       "shortTitle": "UAVid Plaza",
-      "shortMeta": "DINOv3-B · vs. Vanilla",
+      "shortMeta": "DINOv3-B · Vanilla Attention",
       "chip": "+2.9 mIoU",
       "defaultView": "main"
     },
@@ -1538,7 +1538,7 @@ window.MEROS_SHOWCASE = {
       "qualLabel": "Alpha Matte Error (SAD ↓)",
       "qualVal": "428.2 → 87.4",
       "qualSub": "−340.8 SAD (4.9× lower error · sharp glass & splash)",
-      "refLabel": "Same-Res Exact ViTMatte-B",
+      "refLabel": "Same-Resolution Exact ViTMatte-B",
       "refVal": "2.29× faster",
       "refSub": "174 ms Exact (SAD 85.8) → 75.7 ms MEROS (SAD 87.4)",
       "inputUrl": "assets/showcase/vitmatte_b__beer_splash/input.jpg",
@@ -1597,7 +1597,7 @@ window.MEROS_SHOWCASE = {
       "qualLabel": "Alpha Matte Error (SAD ↓)",
       "qualVal": "45.8 → 28.5",
       "qualSub": "−17.4 SAD (every diamond lattice hole kept open)",
-      "refLabel": "Same-Res Exact ViTMatte-B",
+      "refLabel": "Same-Resolution Exact ViTMatte-B",
       "refVal": "2.31× faster",
       "refSub": "175 ms Exact (SAD 28.5) → 75.7 ms MEROS (SAD 28.5)",
       "inputUrl": "assets/showcase/vitmatte_b__wicker_chair/input.jpg",
@@ -1619,7 +1619,7 @@ window.MEROS_SHOWCASE = {
           "left": "assets/showcase/vitmatte_b__wicker_chair/main_left.jpg",
           "right": "assets/showcase/vitmatte_b__wicker_chair/main_right.jpg",
           "isZoom": false,
-          "desc": "Alternative baseline or full-frame alpha view at native resolution."
+          "desc": "Full-frame native-resolution alpha matte comparison against trained MEMatte-B."
         }
       ],
       "thumb": "assets/showcase/vitmatte_b__wicker_chair/thumb.jpg",
@@ -1645,11 +1645,11 @@ window.MEROS_SHOWCASE = {
       "qualLabel": "Boundary IoU Gain",
       "qualVal": "0.527 → 0.804",
       "qualSub": "+0.277 Boundary IoU (IoU 0.699 → 0.966)",
-      "refLabel": "Same-Res SAM @ 2816×2816",
+      "refLabel": "Same-Resolution SAM @ 2816×2816",
       "refVal": "2.89× faster",
       "refSub": "730 ms Exact → 253 ms MEROS · 99.6% mask IoU",
       "inputUrl": "assets/showcase/sam_vit_h__uhrsd_002111__iso_encoder_2k/input.jpg",
-      "inputCaption": "Box-prompted SAM ViT-H, wildlife group (UHRSD): Exact 2048 px vs. MEROS 2816 px: Original input photograph (NVIDIA H200, BF16). Same GT bounding box prompt. MEROS encodes 1.89× more pixels in 253 ms vs. 254 ms, recovering both bear cubs (Boundary IoU 0.527 → 0.804, mask IoU 0.699 → 0.966).",
+      "inputCaption": "Box-prompted SAM ViT-H, wildlife group (UHRSD): Exact 2048 px vs. MEROS 2816 px: Original input photograph (NVIDIA H200, BF16). Same ground-truth bounding box prompt. MEROS encodes 1.89× more pixels in 253 ms vs. 254 ms, recovering both bear cubs (Boundary IoU 0.527 → 0.804, mask IoU 0.699 → 0.966).",
       "isSquare": false,
       "views": [
         {
@@ -1662,7 +1662,7 @@ window.MEROS_SHOWCASE = {
         },
         {
           "id": "alt",
-          "label": "Error vs. GT",
+          "label": "Error vs. Ground Truth",
           "left": "assets/showcase/sam_vit_h__uhrsd_002111__iso_encoder_2k/alt_left.jpg",
           "right": "assets/showcase/sam_vit_h__uhrsd_002111__iso_encoder_2k/alt_right.jpg",
           "isZoom": false,
@@ -1670,11 +1670,11 @@ window.MEROS_SHOWCASE = {
         },
         {
           "id": "boundary",
-          "label": "Boundary vs. GT",
+          "label": "Boundary vs. Ground Truth",
           "left": "assets/showcase/sam_vit_h__uhrsd_002111__iso_encoder_2k/boundary_left.png",
           "right": "assets/showcase/sam_vit_h__uhrsd_002111__iso_encoder_2k/boundary_right.png",
           "isZoom": false,
-          "desc": "Contour comparison against ground truth (cyan = GT, magenta = predicted, white = overlap)."
+          "desc": "Contour comparison against ground truth (cyan = ground truth, magenta = predicted, white = overlap)."
         },
         {
           "id": "zoom1",
@@ -1710,7 +1710,7 @@ window.MEROS_SHOWCASE = {
       "viewId": "sim2",
       "left": "assets/showcase/dinov3_l__seattle_night__iso_vanilla_2k/sim2_left.jpg",
       "right": "assets/showcase/dinov3_l__seattle_night__iso_vanilla_2k/sim2_right.jpg",
-      "leftLabel": "Vanilla 2.3K",
+      "leftLabel": "Vanilla Attention 2.3K",
       "rightLabel": "MEROS 6.9K"
     },
     {
@@ -1722,7 +1722,7 @@ window.MEROS_SHOWCASE = {
       "viewId": "sim2",
       "left": "assets/showcase/dinov3_l__div8k_plant__iso_vanilla_1k/sim2_left.jpg",
       "right": "assets/showcase/dinov3_l__div8k_plant__iso_vanilla_1k/sim2_right.jpg",
-      "leftLabel": "Vanilla 1.0K",
+      "leftLabel": "Vanilla Attention 1.0K",
       "rightLabel": "MEROS 2.8K"
     },
     {
@@ -1734,7 +1734,7 @@ window.MEROS_SHOWCASE = {
       "viewId": "kmeans",
       "left": "assets/showcase/dinov3_b__seattle_night__iso_vanilla_2k/kmeans_left.png",
       "right": "assets/showcase/dinov3_b__seattle_night__iso_vanilla_2k/kmeans_right.png",
-      "leftLabel": "Vanilla 2.3K",
+      "leftLabel": "Vanilla Attention 2.3K",
       "rightLabel": "MEROS 7.7K"
     }
   ]

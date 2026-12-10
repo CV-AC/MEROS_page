@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <link rel="icon" href="data:," />
   <title>MEROS: The More a ViT Sees, the Less Precise It Needs to Attend</title>
-  <meta name="description" content="MEROS accelerates frozen high-resolution Vision Transformers up to 24.8x over Exact FlashAttention-2 (FA2) without training by keeping local tiles and global tokens exact while sampling the far field with reflected Horvitz–Thompson pairs." />
+  <meta name="description" content="MEROS accelerates frozen high-resolution Vision Transformers up to 24.8x over exact FlashAttention-2 without training by keeping local 16x16 patch tiles and global tokens exact while sampling distant tokens with reflected Horvitz–Thompson pairs." />
 
   <!-- Fonts: Newsreader (Editorial Display), Inter (Precision UI), JetBrains Mono (Telemetry & Code) -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -22,7 +22,7 @@
       document.documentElement.classList.add("has-reveal");
     }
   </script>
-  <link rel="stylesheet" href="styles.css?v=20261210g" />
+  <link rel="stylesheet" href="styles.css?v=20261211a" />
 </head>
 <body>
   <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
@@ -145,22 +145,22 @@
           <div class="metric-card" style="--card-accent: var(--meros);">
             <div class="metric-value">24.8<span class="mul-suf">&times;</span><span class="metric-unit">faster</span></div>
             <div class="metric-label">8K Attention Speedup</div>
-            <div class="metric-sub">Over Exact FlashAttention-2 at 8K on B300 (<span class="nowrap">8.4<span class="mul-suf">&times;</span></span> vs. FA4); <span class="nowrap">20.2<span class="mul-suf">&times;</span></span> whole-ViT.</div>
+            <div class="metric-sub">Over FlashAttention-2 on NVIDIA B300 (<span class="nowrap">8.4<span class="mul-suf">&times;</span></span> vs. FlashAttention-4); <span class="nowrap">20.2<span class="mul-suf">&times;</span></span> whole ViT.</div>
           </div>
           <div class="metric-card" style="--card-accent: var(--local);">
             <div class="metric-value"><span class="metric-approx">&approx; Exact</span><span class="metric-unit">accuracy</span></div>
             <div class="metric-label">Near-Lossless Across 6 Tasks</div>
-            <div class="metric-sub">0.07 median mIoU gap (r = 2); matches exact 6K depth, matting, 3D, and VLMs.</div>
+            <div class="metric-sub">0.07 median mIoU gap (r = 2); matches 6K depth, matting, 3D point maps, &amp; 8K VLMs.</div>
           </div>
           <div class="metric-card" style="--card-accent: var(--global);">
             <div class="metric-value">0.5<span class="mul-suf">&times;</span><span class="metric-unit">error</span></div>
             <div class="metric-label">Per 2<span class="mul-suf">&times;</span> Side Length</div>
-            <div class="metric-sub">Unbiased reflected-pair sampling cuts attention error in half per <span class="nowrap">2<span class="mul-suf">&times;</span></span> width.</div>
+            <div class="metric-sub">Unbiased reflected-pair sampling cuts attention error in half per <span class="nowrap">2<span class="mul-suf">&times;</span></span> image width.</div>
           </div>
           <div class="metric-card" style="--card-accent: #475569;">
             <div class="metric-value">0<span class="metric-unit">training</span></div>
             <div class="metric-label">Drop-In Replacement</div>
-            <div class="metric-sub">Replaces frozen ViT attention in place with native RoPE, biases, and masks.</div>
+            <div class="metric-sub">Replaces frozen ViT self-attention with native RoPE, position biases, and masks.</div>
           </div>
         </div>
 
@@ -188,9 +188,9 @@
 
             <div class="hero-speed-toolbar">
               <div class="dark-mini-pills" id="heroSpeedBaseBtns" role="tablist" aria-label="Hero speedup baseline">
-                <button class="dark-mini-btn active" data-hbase="fa2" role="tab">vs. FA2</button>
-                <button class="dark-mini-btn" data-hbase="vanilla" role="tab">vs. Vanilla</button>
-                <button class="dark-mini-btn" data-hbase="fa4" role="tab">vs. FA4</button>
+                <button class="dark-mini-btn active" data-hbase="fa2" role="tab">FlashAttention-2</button>
+                <button class="dark-mini-btn" data-hbase="vanilla" role="tab">Vanilla Attention</button>
+                <button class="dark-mini-btn" data-hbase="fa4" role="tab">FlashAttention-4</button>
               </div>
               <div class="dark-mini-pills" id="heroSpeedBudgetBtns" role="tablist" aria-label="Hero MEROS budget">
                 <button class="dark-mini-btn active" data-hr="8" role="tab">r = 8</button>
@@ -199,7 +199,7 @@
               </div>
             </div>
 
-            <svg id="heroSpeedSvg" viewBox="0 0 540 312" role="img" aria-label="Operator speedup rising from 4.0x at 1K to 24.8x at 8K over FlashAttention-2, up to 145x over Vanilla Attention before Vanilla OOMs at 4K, and up to 8.44x over FlashAttention-4"></svg>
+            <svg id="heroSpeedSvg" viewBox="0 0 540 312" role="img" aria-label="Operator speedup rising from 4.0x at 1K to 24.8x at 8K over FlashAttention-2, up to 145x over Vanilla Attention before Vanilla Attention runs out of memory (OOM) at 4K, and up to 8.44x over FlashAttention-4"></svg>
           </div>
 
           <div class="hero-tldr-stack">
@@ -207,14 +207,14 @@
               <div class="tldr-tag tldr-tag--blue">Core Observation</div>
               <h3>Diffuse Far-Field Mass</h3>
               <p>
-                In high-resolution Vision Transformers, attention peaks inside each query's local <span class="nowrap">16<span class="mul">&times;</span>16</span> tile (1.6% of keys at 2048&nbsp;px), while <strong>72&ndash;90%</strong> of total probability mass spreads diffusely across distant tokens. Top-1/8 pruning misses 5&ndash;16% of far-field mass and centroid pooling misses 17&ndash;25%, requiring <strong>unbiased far-field key sampling</strong> to stay exact.
+                In high-resolution Vision Transformers, attention peaks inside each query's local <span class="nowrap">16<span class="mul">&times;</span>16</span> patch tile (1.6% of keys at 2048&nbsp;px), while <strong>72&ndash;90%</strong> of total probability mass spreads diffusely across distant tokens. Top-1/8 key pruning misses 5&ndash;16% of distant mass and centroid pooling misses 17&ndash;25%, requiring <strong>unbiased far-field sampling</strong>.
               </p>
             </div>
             <div class="tldr-card tldr-card--accent">
               <div class="tldr-tag tldr-tag--meros">Scaling Advantage</div>
-              <h3>Faster &amp; Closer to Exact at High Res</h3>
+              <h3>Faster &amp; Closer to Exact Attention at High Resolution</h3>
               <p>
-                MEROS evaluates each local <span class="nowrap">16<span class="mul">&times;</span>16</span> tile and all global tokens exactly, while keeping $8/r$ opposite key pairs per distant <span class="nowrap">4<span class="mul">&times;</span>4</span> cell via one $+\log r$ logit bias. Pairs cancel linear gradients and independent cell errors average out: doubling width halves error (<strong>0.180 &rarr; 0.027</strong>) while scaling speedup to <strong>24.8<span class="mul-suf">&times;</span></strong> over Exact FlashAttention-2.
+                MEROS computes each local <span class="nowrap">16<span class="mul">&times;</span>16</span> patch tile and global tokens ([CLS], registers) exactly, keeping $8/r$ opposite key pairs per distant <span class="nowrap">4<span class="mul">&times;</span>4</span> cell via a $+\log r$ logit bias. Pairs cancel linear gradients so doubling image width halves error (<strong>0.180 at 1K &rarr; 0.027 at 8K</strong>) at up to <strong>24.8<span class="mul-suf">&times;</span></strong> speedup.
               </p>
             </div>
           </div>
@@ -226,10 +226,10 @@
     <section class="section section--alt section--race" id="race">
       <div class="container">
         <div class="section-header">
-          <div class="section-kicker">Wall-Clock Inference Race &middot; Frozen DINOv3-L (BF16, Batch&nbsp;1)</div>
+          <div class="section-kicker">Wall-Clock Inference Race &middot; Frozen DINOv3-L &middot; NVIDIA B300 &amp; H200 (BF16, Batch&nbsp;1)</div>
           <h2 class="section-title">MEROS Attention: <span class="title-muted">Same Features, Fraction of the Wait</span></h2>
           <p class="section-lead">
-            Watch frozen <strong>DINOv3-L</strong> extract dense features at real measured latencies on one GPU. At 8K, <strong class="nowrap">MEROS ($r=8$)</strong> finishes in 0.96&nbsp;s vs. 18.43&nbsp;s for Exact FlashAttention-2 with &gt;0.995 cosine fidelity, while Vanilla hits OOM.
+            Watch frozen <strong>DINOv3-L</strong> extract dense features at real measured latencies on one GPU. At 8K, <strong class="nowrap">MEROS ($r=8$)</strong> finishes in 0.96&nbsp;s vs. 18.43&nbsp;s for Exact FlashAttention-2 with &gt;0.995 feature cosine similarity, while Vanilla Attention runs out of memory (OOM).
           </p>
         </div>
 
@@ -268,7 +268,7 @@
                   <img src="assets/showcase/dinov3_l__seattle_night__iso_vanilla_2k/main_right.jpg" alt="MEROS r=8 DINOv3-L dense feature map" />
                 </div>
                 <div class="race-scanline race-scanline--meros" id="raceScanMeros"></div>
-                <span class="race-vp-badge race-vp-badge--meros" id="raceBadgeMeros">19.1<span class="mul">&times;</span> faster than FA2</span>
+                <span class="race-vp-badge race-vp-badge--meros" id="raceBadgeMeros">19.1<span class="mul">&times;</span> faster than FlashAttention-2</span>
               </div>
               <div class="race-prog-wrap">
                 <div class="race-prog-track"><div class="race-prog-fill race-prog-fill--meros" id="raceBarMeros"></div></div>
@@ -294,7 +294,7 @@
                   <img src="assets/showcase/dinov3_l__seattle_night__iso_vanilla_2k/main_right.jpg" alt="FlashAttention-2 DINOv3-L dense feature map" />
                 </div>
                 <div class="race-scanline race-scanline--fa2" id="raceScanFa2"></div>
-                <span class="race-vp-badge race-vp-badge--fa2" id="raceBadgeFa2">Near-exact map &middot; 19.1<span class="mul-suf">&times;</span> slower</span>
+                <span class="race-vp-badge race-vp-badge--fa2" id="raceBadgeFa2">Exact features &middot; 19.1<span class="mul-suf">&times;</span> slower</span>
               </div>
               <div class="race-prog-wrap">
                 <div class="race-prog-track"><div class="race-prog-fill race-prog-fill--fa2" id="raceBarFa2"></div></div>
@@ -310,7 +310,7 @@
               <div class="race-card-head">
                 <div>
                   <div class="race-method">Vanilla Attention</div>
-                  <div class="race-meta" id="raceMetaVan">Explicit $QK^\top$ &middot; 262k tokens</div>
+                  <div class="race-meta" id="raceMetaVan">Explicit $QK^\top$ matrix &middot; 262k tokens</div>
                 </div>
                 <span class="race-status" id="raceStatVan">Allocating</span>
               </div>
@@ -322,7 +322,7 @@
                 <div class="race-scanline race-scanline--van" id="raceScanVan"></div>
                 <div class="race-oom-overlay" id="raceOomOverlay">
                   <span class="race-oom-tag">CUDA Out of Memory</span>
-                  <span class="race-oom-sub" id="raceOomSub">Quadratic $N\times N$ matrix exceeds GPU VRAM</span>
+                  <span class="race-oom-sub" id="raceOomSub">Quadratic $N\times N$ attention matrix exceeds GPU VRAM</span>
                 </div>
                 <span class="race-vp-badge race-vp-badge--van" id="raceBadgeVan">48.2<span class="mul">&times;</span> slower</span>
               </div>
@@ -330,7 +330,7 @@
                 <div class="race-prog-track"><div class="race-prog-fill race-prog-fill--van" id="raceBarVan"></div></div>
                 <div class="race-prog-foot">
                   <span class="race-time" id="raceTimeVan">0.00 s</span>
-                  <span class="race-note" id="raceNoteVan">OOM at allocation</span>
+                  <span class="race-note" id="raceNoteVan">Out of memory at allocation</span>
                 </div>
               </div>
             </div>
@@ -345,16 +345,17 @@
     </section>
 
     <!-- ===================== EQUAL-TIME-BUDGET MULTI-TASK DRAG-TO-COMPARE ===================== -->
-    <section class="section section--dark section--showcase" id="seattle">
+    <section class="section section--showcase" id="seattle">
       <div class="container">
         <div class="section-header">
           <div class="section-kicker">Iso-Latency (Equal Time Budget) &middot; 5 Vision Tasks &middot; Matched Measurements (NVIDIA H200)</div>
           <h2 class="section-title">Same Time Budget, <span class="title-muted">Higher Native Resolution</span></h2>
           <p class="section-lead">
-            Every pair reports exact measured latencies on NVIDIA H200 (BF16, Batch&nbsp;1). Across 22 multi-task comparisons spanning DINOv3, DINOv2, SAM, ViTMatte, and Depth Anything V2, <strong>MEROS ($r=8$)</strong> matches latency with <strong>up to <span class="nowrap">11.1<span class="mul">&times;</span></span> more pixels</strong>.
+            Every pair reports exact measured latencies on NVIDIA H200 (BF16, Batch&nbsp;1). Across 22 multi-task comparisons spanning DINOv3, DINOv2, Segment Anything (SAM), ViTMatte, and Depth Anything V2, <strong>MEROS ($r=8$)</strong> matches or lowers latency while processing <strong>up to <span class="nowrap">11.1<span class="mul">&times;</span></span> more pixels</strong>.
           </p>
         </div>
 
+        <div class="showcase-theater section--dark" id="showcaseTheater">
         <div class="showcase-controls">
           <div class="showcase-track-row" id="showcaseTrackTabs" role="tablist" aria-label="Vision task track selector"></div>
           <div class="showcase-thumb-grid" id="showcaseCaseTabs" role="tablist" aria-label="Case and backbone selector"></div>
@@ -438,7 +439,7 @@
               <div class="loupe-half loupe-half--left" id="seattleLoupeLeft"></div>
               <div class="loupe-half loupe-half--right" id="seattleLoupeRight"></div>
               <div class="loupe-split"></div>
-              <div class="loupe-tags"><span>Base</span><span>MEROS</span></div>
+              <div class="loupe-tags"><span>Baseline</span><span>MEROS</span></div>
             </div>
             <span class="compare-hint">&larr; Drag or use arrow keys &rarr;</span>
           </div>
@@ -456,14 +457,14 @@
             <div class="telemetry-sub" id="telTimeSub">MEROS matches latency on NVIDIA H200 (BF16)</div>
           </div>
           <div class="telemetry-cell">
-            <div class="telemetry-label" id="telQualLabel">High-Res Fidelity vs. Exact</div>
+            <div class="telemetry-label" id="telQualLabel">High-Resolution Fidelity vs. Exact</div>
             <div class="telemetry-val" id="telQual">cos 0.995</div>
-            <div class="telemetry-sub" id="telQualSub">Patch cosine vs. Exact FA2 @ 7680&times;5120</div>
+            <div class="telemetry-sub" id="telQualSub">Patch cosine vs. Exact FlashAttention-2 @ 7680&times;5120</div>
           </div>
           <div class="telemetry-cell">
-            <div class="telemetry-label" id="telRefLabel">Same-Res Exact FA2 @ 7680&times;5120</div>
+            <div class="telemetry-label" id="telRefLabel">Same-Resolution FlashAttention-2 @ 7680&times;5120</div>
             <div class="telemetry-val" id="telRef">8.09<span class="mul">&times;</span> faster</div>
-            <div class="telemetry-sub" id="telRefSub">2.85 s FA2 &rarr; 353 ms MEROS &middot; Vanilla OOM</div>
+            <div class="telemetry-sub" id="telRefSub">2.85 s FlashAttention-2 &rarr; 353 ms MEROS &middot; Vanilla Attention OOM</div>
           </div>
         </div>
 
@@ -475,17 +476,18 @@
           </div>
           <div class="fg-triptych-grid" id="showcaseHighlights"></div>
         </div>
+        </div>
       </div>
     </section>
 
     <!-- ===================== INTERACTIVE REAL-FEATURE & WEIGHT LAB ===================== -->
-    <section class="section" id="lab">
+    <section class="section section--alt" id="lab">
       <div class="container">
         <div class="section-header">
           <div class="section-kicker">Interactive Real-Feature &amp; Weight Explainer</div>
           <h2 class="section-title">Explore MEROS Sampling, Weights <span class="title-muted">&amp; Real DINOv3&nbsp;Features</span></h2>
           <p class="section-lead">
-            Left: real 2K DINOv3-B Layer&nbsp;11 attention and UMAP features (click any query dot or distant $4\times 4$ cell). Right: live Layer&nbsp;6 scaling readouts across 1K&ndash;8K showing why the <strong>$\times r$ ($+\log r$) weight</strong> stays unbiased.
+            Left: real 2K (2048&times;2048) DINOv3-B Layer&nbsp;11 attention and UMAP features (click any query dot or distant $4\times 4$ patch cell). Right: live Layer&nbsp;6 scaling readouts across 1K&ndash;8K showing why the <strong>$\times r$ Horvitz&ndash;Thompson weight ($+\log r$ logit bias)</strong> stays unbiased.
           </p>
         </div>
 
@@ -495,9 +497,9 @@
             <div class="lab-mode-bar">
               <div class="pill-group" id="labBackdropBtns" role="tablist" aria-label="Canvas visualization mode">
                 <button class="pill-btn active" data-mode="feature" role="tab">Real Features</button>
-                <button class="pill-btn" data-mode="attention" role="tab">Photo + Attn</button>
+                <button class="pill-btn" data-mode="attention" role="tab">Photo + Attention</button>
                 <button class="pill-btn" data-mode="error" role="tab">Error (1&minus;cos)</button>
-                <button class="pill-btn" data-mode="schematic" role="tab">3&times;3 Cell Zoom</button>
+                <button class="pill-btn" data-mode="schematic" role="tab">3&times;3 Tile Grid</button>
               </div>
               <button class="pill-btn" id="labReseedBtn" style="border:1px solid var(--border);background:var(--bg);font-size:12px;padding:6px 11px;">
                 New Draw &#x21bb;
@@ -505,8 +507,8 @@
             </div>
 
             <div class="lab-legend">
-              <span class="legend-item"><span class="legend-swatch legend-swatch--local"></span>Exact Tile $\mathcal{L}_i$ ($\times 1$)</span>
-              <span class="legend-item"><span class="legend-swatch legend-swatch--far"></span>Far Pairs $\mathcal{F}_i$ (<span id="labLegendWeight">&times;8</span>)</span>
+              <span class="legend-item"><span class="legend-swatch legend-swatch--local"></span>Exact Local Tile $\mathcal{L}_i$ ($\times 1$)</span>
+              <span class="legend-item"><span class="legend-swatch legend-swatch--far"></span>Far-Field Pairs $\mathcal{F}_i$ (<span id="labLegendWeight">&times;8</span>)</span>
               <span class="legend-item"><span class="legend-swatch legend-swatch--cell"></span>Inspected $4\times 4$ Cell</span>
             </div>
 
@@ -518,12 +520,12 @@
             <div class="cell-inspector">
               <div class="cell-mini-wrap">
                 <canvas id="cellInspectorCanvas" width="192" height="192" aria-label="Zoomed 4x4 far cell weights"></canvas>
-                <div class="cell-mini-cap" id="cellMiniCap">Cell (13, 11) &middot; 1 pair &times;8</div>
+                <div class="cell-mini-cap" id="cellMiniCap">4&times;4 Cell (13, 11) &middot; 1 pair (&times;8)</div>
               </div>
               <div class="mass-compare">
                 <div class="mass-head">
-                  <span id="massQueryLabel">Live DINOv3-B L11 Far-Mass Recovery (Cow Ear)</span>
-                  <span class="weight-pill" id="massWeightPill">Far Weight: &times;8 (+2.079)</span>
+                  <span id="massQueryLabel">Live DINOv3-B Layer 11 Far-Field Mass Recovery (Cow Ear)</span>
+                  <span class="weight-pill" id="massWeightPill">Far-Field Weight: &times;8 (+2.079)</span>
                 </div>
                 <div class="mass-bar-row">
                   <span class="mass-bar-lbl">Exact Far Mass</span>
@@ -536,7 +538,7 @@
                   <span class="mass-bar-num" id="massNumEst">95.6%</span>
                 </div>
                 <div class="mass-foot" id="massFootNote">
-                  Live draw recovers <strong>99.7%</strong> of exact far mass across 1,008 distant cells (unbiased mean 100%). On this 2K cow photo, $r=8$ median error is <strong>1&minus;cos = 0.0058</strong> vs. <strong>0.0987</strong> without the &times;8 far weight.
+                  Live draw recovers <strong>99.7%</strong> of exact far-field attention mass across 1,008 distant $4\times 4$ cells (unbiased mean 100%). On this 2K cow photo, $r=8$ median cosine distance is <strong>1&minus;cos = 0.0058</strong> vs. <strong>0.0987</strong> without the &times;8 far-field weight.
                 </div>
               </div>
             </div>
@@ -546,11 +548,11 @@
           <div class="lab-panel-card">
             <div class="lab-control-block">
               <div class="lab-control-label">
-                <span>1. Far-Field Budget ($r$)</span>
+                <span>1. Far-Field Sampling Factor ($r$)</span>
                 <span class="val-pill" id="labBudgetTag">1 pair / cell (12.5%)</span>
               </div>
               <div class="lab-btn-row" id="labBudgetBtns">
-                <button class="lab-opt" data-r="1">Exact (r=1)</button>
+                <button class="lab-opt" data-r="1">Exact (r = 1)</button>
                 <button class="lab-opt" data-r="2">r = 2</button>
                 <button class="lab-opt" data-r="4">r = 4</button>
                 <button class="lab-opt lab-opt--meros active" data-r="8">r = 8</button>
@@ -571,12 +573,12 @@
             <div class="lab-control-block">
               <div class="lab-control-label">
                 <span>3. Sampling Geometry</span>
-                <span class="val-pill" id="labGeomTag">Cancels affine trends</span>
+                <span class="val-pill" id="labGeomTag">Cancels linear gradients</span>
               </div>
               <div class="lab-btn-row lab-btn-row--3" id="labGeomBtns">
                 <button class="lab-opt lab-opt--meros active" data-geom="meros">Reflected Pairs</button>
                 <button class="lab-opt" data-geom="random">Simple Random</button>
-                <button class="lab-opt" data-geom="window">Local Only</button>
+                <button class="lab-opt" data-geom="window">Local Tile Only</button>
               </div>
             </div>
 
@@ -601,33 +603,33 @@
                 <div class="lab-stat-s" id="labKeysReduce">7.78<span class="mul">&times;</span> fewer than 65,541</div>
               </div>
               <div class="lab-stat">
-                <div class="lab-stat-k">Far Key Weight / Logit Shift</div>
+                <div class="lab-stat-k">Far-Field Key Weight / Logit Shift</div>
                 <div class="lab-stat-v lab-stat-v--meros" id="labLogitBias">&times;8 (+2.079)</div>
-                <div class="lab-stat-s" id="labWeightSub">Unbiased Horvitz–Thompson weight</div>
+                <div class="lab-stat-s" id="labWeightSub">Unbiased Horvitz&ndash;Thompson weight</div>
               </div>
               <div class="lab-stat">
-                <div class="lab-stat-k">Operator Speedup vs. Exact FA2</div>
+                <div class="lab-stat-k">Operator Speedup vs. FlashAttention-2</div>
                 <div class="lab-stat-v lab-stat-v--meros" id="labSpeedup">21.0<span class="mul">&times;</span></div>
-                <div class="lab-stat-s" id="labSpeedupSub">DINOv3-B L6 on B300 (7.1<span class="mul">&times;</span> vs. FA4)</div>
+                <div class="lab-stat-s" id="labSpeedupSub">DINOv3-B Layer 6 on NVIDIA B300 (7.1<span class="mul">&times;</span> vs. FlashAttention-4)</div>
               </div>
               <div class="lab-stat">
-                <div class="lab-stat-k">Relative Error to FP32 Exact</div>
+                <div class="lab-stat-k">Relative Error vs. FP32 Exact Attention</div>
                 <div class="lab-stat-v" id="labError">0.052</div>
-                <div class="lab-stat-s" id="labErrorSub">Measured on DIV8K (halves per 2<span class="mul">&times;</span> side)</div>
+                <div class="lab-stat-s" id="labErrorSub">Measured on DIV8K (halves per 2<span class="mul">&times;</span> image width)</div>
               </div>
             </div>
 
             <!-- Live SVG Error Scaling Curve -->
             <div class="lab-chart-box">
               <div class="lab-chart-title">
-                <span>Measured Operator Error Halves per Side Doubling</span>
-                <small>DINOv3-B layer 6 &middot; DIV8K</small>
+                <span>Measured Relative Attention Error Halves per Width Doubling</span>
+                <small>DINOv3-B Layer 6 &middot; DIV8K</small>
               </div>
               <svg id="labScalingSvg" viewBox="0 0 420 144" role="img" aria-label="Relative attention error across 1K, 2K, 4K, 6K, and 8K resolutions"></svg>
             </div>
 
             <div class="lab-explainer" id="labExplainer">
-              <strong>Reflected pairs + Horvitz&ndash;Thompson weight &times;8:</strong> Each of the 4,080 far 4&times;4 cells keeps <strong>1</strong> opposite pair via a $+\log 8 = +2.079$ bias, cancelling linear gradients while the exact 256-key tile anchors the normalization.
+              <strong>Reflected pairs + Horvitz&ndash;Thompson weight &times;8:</strong> Each of the 4,080 distant 4&times;4 patch cells keeps <strong>1</strong> opposite pair weighted by &times;8 via a $+\log 8 = +2.079$ logit bias, cancelling linear gradients while the exact 16&times;16 (256-key) local tile anchors the normalization.
             </div>
           </div>
         </div>
@@ -635,13 +637,13 @@
     </section>
 
     <!-- ===================== METHOD & THEORETICAL GUARANTEES ===================== -->
-    <section class="section section--alt" id="method">
+    <section class="section" id="method">
       <div class="container">
         <div class="section-header">
           <div class="section-kicker">Method &amp; Theory</div>
           <h2 class="section-title">MEROS Attention: <span class="title-muted">Unbiased Attention Estimation in One Dense&nbsp;Pass</span></h2>
           <p class="section-lead">
-            MEROS partitions keys into exact local tiles ($\mathcal{L}_i$), exact global tokens ($\mathcal{G}$), and center-reflected far-cell samples ($\mathcal{F}_i$) weighted by $r$, running in one dense softmax kernel with all output tokens intact and zero retraining.
+            MEROS partitions keys into exact $16\times 16$ local tiles ($\mathcal{L}_i$), exact global tokens ($\mathcal{G}$), and center-reflected distant $4\times 4$ cell samples ($\mathcal{F}_i$) weighted by $r$, running in one dense softmax kernel with all output tokens intact and zero retraining.
           </p>
         </div>
 
@@ -649,19 +651,19 @@
           <div class="pillar-card pillar-card--local">
             <h3>Exact Local &amp; Global Anchor</h3>
             <p>
-              Computes each $16\times 16$ local tile $\mathcal{L}_i$ and all global tokens $\mathcal{G}$ exactly, flooring the softmax denominator against worst-case sampling noise and variance.
+              Computes each $16\times 16$-patch local tile $\mathcal{L}_i$ and all global tokens $\mathcal{G}$ exactly, flooring the softmax denominator to bound worst-case sampling error.
             </p>
           </div>
           <div class="pillar-card pillar-card--far">
             <h3>Reflected-Pair Sampling ($\times\,r$)</h3>
             <p>
-              Draws $8/r$ opposite key pairs per distant $4\times 4$ cell weighted by $r$, cancelling linear spatial gradients across every nested budget $r\in\{8,4,2\}$.
+              Draws $8/r$ opposite key pairs per distant $4\times 4$-patch cell weighted by $r$, cancelling linear spatial gradients across every nested sampling factor $r\in\{8,4,2\}$.
             </p>
           </div>
           <div class="pillar-card pillar-card--global">
             <h3>Static Dense GPU Kernel</h3>
             <p>
-              All 256 tile queries share one static key list with native RoPE, biases, and masks, exceeding <strong>FlashAttention-4</strong> utilization on NVIDIA B300.
+              All 256 tile queries share one static key list with native RoPE, relative position biases, and attention masks, exceeding <strong>FlashAttention-4</strong> tensor-core utilization on NVIDIA B300.
             </p>
           </div>
         </div>
@@ -672,13 +674,13 @@
             <h3>MEROS Architecture &amp; Far-Field Anatomy</h3>
             <span class="figure-card-tag">Click figure to enlarge</span>
           </div>
-          <div class="zoomable-wrap" data-lightbox="assets/figures/method.png" data-caption="Overview of MEROS: (1) Stratified center-reflected pair sampling in every 4×4 cell with nested budgets r=8, 4, 2. (2) One unified softmax over the exact local tile, exact global tokens, and +log(r) shifted far-field samples. (3) One dense attention pass per tile. (a–d) Diffuse far mass, unbiased weight r, linear-trend cancellation, and error halving as resolution scales.">
+          <div class="zoomable-wrap" data-lightbox="assets/figures/method.png" data-caption="Overview of MEROS: (1) Stratified center-reflected pair sampling in every 4×4 patch cell with nested factors r=8, 4, 2. (2) One unified softmax over the exact local tile, exact global tokens, and +log(r) shifted far-field samples. (3) One dense attention pass per tile. (a–d) Diffuse far-field attention mass, unbiased weight r, linear-gradient cancellation, and error halving as resolution scales.">
             <img src="assets/figures/method.png" alt="Overview diagram of MEROS attention mechanism, reflected pair sampling, and unified softmax" />
             <span class="zoom-badge">Click to zoom</span>
           </div>
           <p class="figure-caption">
             <strong>One unified dense softmax with zero learned parameters.</strong>
-            (1)&nbsp;Every distant $4\times 4$ cell draws nested opposite pairs for $r\in\{8,4,2\}$. (2)&nbsp;Each $16\times 16$ query tile runs one dense pass over exact local/global keys and $+\log r$-shifted far keys (own tile masked $-\infty$). (a&ndash;d)&nbsp;Far mass, weight $r$, cancellation, and error halving.
+            (1)&nbsp;Every distant $4\times 4$ cell draws nested opposite pairs for $r\in\{8,4,2\}$. (2)&nbsp;Each $16\times 16$ query tile runs one dense pass over exact local/global keys and $+\log r$-shifted far-field keys (masking its own tile to $-\infty$ to avoid double-counting). (a&ndash;d)&nbsp;Diffuse far-field mass, weight $r$, linear cancellation, and error halving.
           </p>
         </div>
 
@@ -690,7 +692,7 @@
               $$\hat{\mathbf{o}}_i = \frac{\mathbf{A}_{\mathcal{L}_i} + \mathbf{A}_{\mathcal{G}} + \hat{\mathbf{A}}_{\mathcal{F}_i}}{Z_{\mathcal{L}_i} + Z_{\mathcal{G}} + \hat{Z}_{\mathcal{F}_i}}$$
             </div>
             <p class="eq-note">
-              Since $r\,e^{s}=e^{s+\log r}$, far-key weighting becomes a constant $+\log r$ logit bias in SDPA with zero learned parameters, matching exact attention at $r=1$.
+              Since $r\,e^{s}=e^{s+\log r}$, far-field key weighting becomes a constant $+\log r$ logit bias in scaled dot-product attention (SDPA) with zero learned parameters, matching exact attention at $r=1$.
             </p>
           </div>
           <div class="eq-card">
@@ -699,7 +701,7 @@
               $$\sqrt{\mathbb{E}\|\hat{\mathbf{o}}-\mathbf{o}\|^2} \;\le\; 2\sqrt{2}\,\pi_{\mathcal{F}}\,D\,\sqrt{\frac{r}{n_{\mathrm{eff}}}}$$
             </div>
             <p class="eq-note">
-              Here $\pi_{\mathcal{F}}$ is far-field mass, $D$ is value spread, and $n_{\mathrm{eff}}$ is the effective far-cell count. Doubling image width quadruples $n_{\mathrm{eff}}$ and <strong>halves the RMS error bound</strong>.
+              Here $\pi_{\mathcal{F}}$ is far-field attention mass, $D$ is value-vector spread, and $n_{\mathrm{eff}}$ is the effective far-cell count. Doubling image width quadruples $n_{\mathrm{eff}}$ and <strong>halves the root-mean-square (RMS) error bound</strong>.
             </p>
           </div>
           <div class="eq-card">
@@ -708,34 +710,19 @@
               $$\mathrm{MSE}_{\mathrm{pair}} = \tfrac{15}{7}V^+, \qquad \|\hat{\mathbf{o}}-\mathbf{o}\| \le \frac{\|\mathbf{U}\|}{\pi_{\mathrm{ex}}}$$
             </div>
             <p class="eq-note">
-              Opposite pairs cancel odd trends $V^-$ per cell (leaving even curvature $V^+$), while exact local and global mass $\pi_{\mathrm{ex}}$ bounds the residual $\mathbf{U}$ on every draw.
+              Opposite pairs cancel linear odd-symmetric variation $V^-$ per cell (leaving even-symmetric curvature $V^+$), while exact local and global attention mass $\pi_{\mathrm{ex}}$ bounds the residual $\mathbf{U}$ on every draw.
             </p>
           </div>
         </div>
 
-        <!-- Stacked Full-Width Theory & Hardware Evidence -->
+        <!-- Full-Width Hardware Evidence -->
         <div class="stacked-evidence">
           <div class="figure-card" style="margin-bottom:0;">
             <div class="figure-card-head">
-              <h3>Empirical Verification on 7,000 Query&ndash;Head Pairs</h3>
-              <span class="figure-card-tag">DINOv3-B &middot; MAE-L &middot; DINOv2-L</span>
-            </div>
-            <div class="zoomable-wrap" data-lightbox="assets/figures/theory_check.png" data-caption="Empirical verification across 7,000 random query–head pairs from DINOv3-B, MAE-L, and DINOv2-L with registers: (a) RMS bound holds across every draw, (b) exact variance matches measurement, (c) reflected pairs lower MSE over simple random sampling, (d) n_eff grows linearly with |C|, (e) bias stays negligible, (f) error scales as sqrt(r−1), (g–h) far mass grows and error halves per doubling.">
-              <img src="assets/figures/theory_check.png" alt="Eight-panel verification of MEROS theoretical bounds on pretrained ViTs" />
-              <span class="zoom-badge">Click to zoom</span>
-            </div>
-            <p class="figure-caption">
-              <strong>Empirical verification across 7,000 query&ndash;head pairs on frozen DINOv3-B, MAE-L, and DINOv2-L:</strong>
-              every random draw stays within the theoretical RMS error bound, measured variance matches our closed-form formula, reflected pairs outperform uniform sampling, and output error shrinks <strong>0.52&ndash;0.53<span class="mul-suf">&times;</span></strong> per doubling.
-            </p>
-          </div>
-
-          <div class="figure-card" style="margin-bottom:0;">
-            <div class="figure-card-head">
               <h3>Exceeds FlashAttention-4 Hardware Efficiency on NVIDIA&nbsp;B300</h3>
-              <span class="figure-card-tag">Nsight Compute &middot; Exceeds FlashAttention-4</span>
+              <span class="figure-card-tag">NVIDIA Nsight Compute &middot; Exceeds FlashAttention-4</span>
             </div>
-            <div class="zoomable-wrap" data-lightbox="assets/figures/kernel_profile.png" data-caption="NVIDIA Nsight hardware profile on B300 (DINOv3-B layer 6): (a) MEROS CuTe kernel exceeds FlashAttention-4 dense BF16 tensor-core utilization; (b) patch-query kernel accounts for 84–99% of GPU time; (c) warp stall breakdown matches FlashAttention-4 (bound by softmax exponentials and pipeline waits, with 90–98% L2 hit rate and 252–256 FLOP/byte intensity).">
+            <div class="zoomable-wrap" data-lightbox="assets/figures/kernel_profile.png" data-caption="NVIDIA Nsight Compute hardware profile on NVIDIA B300 (DINOv3-B Layer 6): (a) MEROS CuTe kernel exceeds FlashAttention-4 dense BF16 tensor-core utilization; (b) patch-query kernel accounts for 84–99% of GPU time; (c) warp stall breakdown matches FlashAttention-4 (bound by softmax exponentials and pipeline waits, with 90–98% L2 hit rate and 252–256 FLOP/byte intensity).">
               <img src="assets/figures/kernel_profile.png" alt="Nsight Compute hardware profile on NVIDIA B300 comparing MEROS and FlashAttention-4" />
               <span class="zoom-badge">Click to zoom</span>
             </div>
@@ -744,7 +731,7 @@
             </p>
             <div class="callout-banner callout-banner--meros" style="margin:12px 0 0;padding:11px 15px;">
               <div>
-                <strong>Batched throughput scaling:</strong> At batch 16 ($2048^2$ tiles on NVIDIA B300), frozen DINOv3-B with MEROS $r=8$ processes <strong>135 tiles/sec</strong> vs. <strong>25.0 tiles/sec</strong> for Exact FlashAttention-2, achieving a <strong>5.40<span class="mul-suf">&times;</span> end-to-end whole-backbone speedup</strong> while keeping peak memory well below exact attention.
+                <strong>Batched throughput scaling:</strong> At batch 16 ($2048\times 2048$ image crops on NVIDIA B300), frozen DINOv3-B with MEROS $r=8$ processes <strong>135 images/sec</strong> vs. <strong>25.0 images/sec</strong> for Exact FlashAttention-2, achieving a <strong>5.40<span class="mul-suf">&times;</span> whole-backbone speedup</strong> while keeping peak memory well below exact attention.
               </div>
             </div>
           </div>
@@ -753,21 +740,21 @@
     </section>
 
     <!-- ===================== INTERACTIVE BENCHMARK EXPLORER ===================== -->
-    <section class="section" id="results">
+    <section class="section section--alt" id="results">
       <div class="container">
         <div class="section-header">
           <div class="section-kicker">Empirical Evaluation</div>
           <h2 class="section-title">MEROS Is Faster &amp; More Faithful <span class="title-muted">Across 14&nbsp;ViTs &amp; 6&nbsp;Tasks</span></h2>
           <p class="section-lead">
-            Across all benchmarks, MEROS replaces global self-attention in frozen checkpoints without retraining or calibration; each table specifies the exact baseline (FA2 or FA4) and measurement scope (operator vs. backbone).
+            Across all benchmarks, MEROS replaces global self-attention in frozen checkpoints without retraining or calibration; each table specifies the exact baseline (FlashAttention-2 [FA2], FlashAttention-4 [FA4], or query-chunked exact attention) and scope (attention operator vs. whole backbone).
           </p>
         </div>
 
         <div class="bench-tabs" role="tablist" aria-label="Benchmark domains" id="benchTabs">
           <button class="bench-tab active" data-tab="speed" role="tab" aria-selected="true">14 ViTs &amp; Speed&ndash;Accuracy</button>
           <button class="bench-tab" data-tab="seg" role="tab" aria-selected="false">Semantic Segmentation</button>
-          <button class="bench-tab" data-tab="depth" role="tab" aria-selected="false">6K Depth &amp; 3D</button>
-          <button class="bench-tab" data-tab="matting" role="tab" aria-selected="false">Native-Res Matting</button>
+          <button class="bench-tab" data-tab="depth" role="tab" aria-selected="false">6K Depth &amp; 3D Point Maps</button>
+          <button class="bench-tab" data-tab="matting" role="tab" aria-selected="false">Native-Resolution Matting</button>
           <button class="bench-tab" data-tab="vlm" role="tab" aria-selected="false">8K VLMs (HR-Bench)</button>
           <button class="bench-tab" data-tab="dis" role="tab" aria-selected="false">DIS5K &amp; Ablations</button>
         </div>
@@ -782,8 +769,8 @@
               </div>
               <div class="chart-controls-wrap">
                 <div class="pill-group" id="bbBaseToggle">
-                  <button class="pill-btn active" data-base="fa2">vs. Exact FA2</button>
-                  <button class="pill-btn" data-base="fa4">vs. FA4</button>
+                  <button class="pill-btn active" data-base="fa2">vs. FlashAttention-2</button>
+                  <button class="pill-btn" data-base="fa4">vs. FlashAttention-4</button>
                 </div>
                 <div class="pill-group" id="bbResToggle">
                   <button class="pill-btn" data-res="1K">1K</button>
@@ -802,7 +789,7 @@
           </div>
 
           <div class="figure-card">
-            <div class="zoomable-wrap" data-lightbox="assets/figures/speed_pareto.png" data-caption="Comparison with 11 training-free acceleration methods on DINOv3-B. The shaded region is slower and less accurate than MEROS, which dominates 26/28 baseline variants at 2K and 24/25 at 4K, achieving 4.0–24.8× operator speedup over Exact FlashAttention-2 (FA2) while halving error per width doubling.">
+            <div class="zoomable-wrap" data-lightbox="assets/figures/speed_pareto.png" data-caption="Comparison with 11 training-free acceleration methods on DINOv3-B. The shaded region is slower and less accurate than MEROS, which dominates 26/28 baseline variants at 2K and 24/25 at 4K, achieving 4.0–24.8× operator speedup over Exact FlashAttention-2 while halving error per image width doubling.">
               <img src="assets/figures/speed_pareto.png" alt="Speed-accuracy Pareto frontier comparing MEROS against 11 training-free attention baselines" />
               <span class="zoom-badge">Click to zoom</span>
             </div>
@@ -816,18 +803,18 @@
             <table class="data-table data-table--compact">
               <thead>
                 <tr>
-                  <th rowspan="2">Method (DINOv3-B, B300)</th>
-                  <th colspan="4">Operator Rel. Error &darr;</th>
-                  <th colspan="4">Operator Speedup vs. Exact FA2 &uarr;</th>
+                  <th rowspan="2">Method (DINOv3-B, NVIDIA B300)</th>
+                  <th colspan="4">Operator Relative Error &darr;</th>
+                  <th colspan="4">Operator Speedup vs. FA2 &uarr;</th>
                   <th colspan="2">Backbone vs. FA2 &uarr;</th>
-                  <th rowspan="2">8K Mem &darr;</th>
+                  <th rowspan="2">8K Peak Memory &darr;</th>
                   <th colspan="2">mIoU &uarr;</th>
                 </tr>
                 <tr>
                   <th>1K</th><th>2K</th><th>4K</th><th>8K</th>
                   <th>1K</th><th>2K</th><th>4K</th><th>8K</th>
                   <th>4K</th><th>8K</th>
-                  <th>UAVid</th><th>City</th>
+                  <th>UAVid</th><th>Cityscapes</th>
                 </tr>
               </thead>
               <tbody>
@@ -859,7 +846,7 @@
               <button class="pill-btn" data-ds="DeepGlobe">DeepGlobe 2.5K</button>
               <button class="pill-btn" data-ds="URUR">URUR 5K</button>
             </div>
-            <span style="font-size:13px;color:var(--ink-3);">Whole $5120^2$ URUR image: <strong>1,119&nbsp;ms Exact FA2 &rarr; 80&nbsp;ms MEROS r=8 (14.0<span class="mul">&times;</span> faster)</strong> with &minus;0.17 mIoU (native)</span>
+            <span style="font-size:13px;color:var(--ink-3);">Whole $5120\times 5120$ URUR image (native resolution): <strong>1,119&nbsp;ms Exact FlashAttention-2 &rarr; 80&nbsp;ms MEROS r=8 (14.0<span class="mul">&times;</span> faster, &minus;0.17 mIoU)</strong></span>
           </div>
 
           <div class="table-wrap">
@@ -874,12 +861,12 @@
                   <th colspan="2">NATTEN</th>
                   <th colspan="2">ClusterAttn</th>
                   <th colspan="3">MEROS &Delta;mIoU &uarr;</th>
-                  <th colspan="3">MEROS Backbone vs. FA2 &uarr;</th>
+                  <th colspan="3">MEROS Backbone Speedup vs. FA2 &uarr;</th>
                 </tr>
                 <tr>
-                  <th>&Delta;mIoU</th><th>Speed</th>
-                  <th>&Delta;mIoU</th><th>Speed</th>
-                  <th>&Delta;mIoU</th><th>Speed</th>
+                  <th>&Delta;mIoU</th><th>Speedup</th>
+                  <th>&Delta;mIoU</th><th>Speedup</th>
+                  <th>&Delta;mIoU</th><th>Speedup</th>
                   <th>r=2</th><th>r=4</th><th>r=8</th>
                   <th>r=2</th><th>r=4</th><th>r=8</th>
                 </tr>
@@ -887,12 +874,12 @@
               <tbody id="segTableBody"></tbody>
             </table>
           </div>
-          <p class="table-note">Inputs: sliding tiles (T), padded canvas (C), or native whole image (N). Speed is whole-backbone speedup over Exact FA2 on B300; MEROS averages three seeds.</p>
+          <p class="table-note">Inputs: sliding tiles (T), padded canvas (C), or native whole image (N). Speedup is whole-backbone speedup over exact FlashAttention-2 on NVIDIA B300; MEROS averages three random seeds.</p>
 
           <div class="callout-banner">
             <div>
-              <strong>Comparison with Token Merging (UAVid, $2048^2$ tiles):</strong>
-              On frozen MAE-L (Exact FlashAttention-2: 49.11 mIoU, 87.1&nbsp;ms), PiToMe drops to <strong>38.94 mIoU (&minus;10.2)</strong> in 215&nbsp;ms and ToMe needs 711&nbsp;ms to preserve accuracy. MEROS $r=8$ holds <strong>48.97 mIoU</strong> in <strong>20.5&nbsp;ms</strong> (1.24&nbsp;GB), running <strong>10.5<span class="mul">&times;</span> faster than PiToMe</strong> and <strong>4.25<span class="mul">&times;</span> faster than Exact FA2</strong>.
+              <strong>Comparison with Token Merging (UAVid, $2048\times 2048$ px tiles):</strong>
+              On frozen MAE-L (Exact FlashAttention-2: 49.11 mIoU, 87.1&nbsp;ms), PiToMe drops to <strong>38.94 mIoU (&minus;10.2)</strong> in 215&nbsp;ms and ToMe needs 711&nbsp;ms to preserve accuracy. MEROS $r=8$ holds <strong>48.97 mIoU</strong> in <strong>20.5&nbsp;ms</strong> (1.24&nbsp;GB peak memory), running <strong>10.5<span class="mul">&times;</span> faster than PiToMe</strong> and <strong>4.25<span class="mul">&times;</span> faster than Exact FlashAttention-2</strong>.
             </div>
           </div>
         </div>
@@ -901,7 +888,7 @@
         <div class="bench-panel" id="panel-depth" role="tabpanel">
           <div class="callout-banner callout-banner--meros">
             <div>
-              <strong>Faster and sharper than clustering or pruning on 6K geometry:</strong> On 6K ETH3D (129k tokens), i-clustered runs 2.4&ndash;2.8<span class="mul-suf">&times;</span> slower with 5.76% (MoGe-3) and 8.64% (Depth Anything V2-L, DAv2-L) AbsRel, and Expedit OOMs. MEROS $r=8$ holds <strong>3.29%</strong> and <strong>4.67%</strong> AbsRel at <strong>6.75&ndash;7.33<span class="mul-suf">&times;</span></strong> encoder speedup over Exact FA2.
+              <strong>Faster and sharper than clustering or pruning on 6K geometry:</strong> On 6K ETH3D (129k tokens), i-clustered runs 2.4&ndash;2.8<span class="mul-suf">&times;</span> slower than MEROS with 5.76% (MoGe-3) and 8.64% (Depth Anything V2-L) absolute relative error (AbsRel), while Expedit runs out of memory (OOM). MEROS $r=8$ holds <strong>3.29%</strong> and <strong>4.67%</strong> AbsRel at <strong>6.75&ndash;7.33<span class="mul-suf">&times;</span></strong> encoder speedup over exact FlashAttention-2.
             </div>
           </div>
 
@@ -909,9 +896,9 @@
             <table class="data-table">
               <thead>
                 <tr>
-                  <th rowspan="2">Method (Native Resolution, H200)</th>
-                  <th colspan="4">Middlebury (30k tokens, 23 imgs)</th>
-                  <th colspan="4">ETH3D (129k tokens, 10 imgs)</th>
+                  <th rowspan="2">Method (Native Resolution, NVIDIA H200)</th>
+                  <th colspan="4">Middlebury (30k tokens, 23 images)</th>
+                  <th colspan="4">ETH3D (129k tokens, 10 images)</th>
                 </tr>
                 <tr>
                   <th>AbsRel (%) &darr;</th><th>RMSE (m) &darr;</th><th>&delta;<sub>1</sub> (%) &uarr;</th><th>Encoder vs. FA2 &uarr;</th>
@@ -941,14 +928,14 @@
               </tbody>
             </table>
           </div>
-          <p class="table-note">Scale-and-shift aligned relative depth metrics (encoder speedup vs. Exact FlashAttention-2 on NVIDIA H200; official SpargeAttn fails at these token counts). On all <strong>454 ETH3D</strong> images (MoGe-3 ViT-G), MEROS $r=8$ holds <strong>3.66%</strong> AbsRel vs. 3.63% Exact (<strong>6.75<span class="mul-suf">&times;</span></strong> faster, RMSE <strong>0.492&nbsp;m</strong>), while i-clustered degrades to 8.79% and Expedit OOMs.</p>
+          <p class="table-note">Scale-and-shift aligned relative depth metrics (AbsRel: absolute relative error; RMSE: root-mean-square error in meters; $\delta_1$: pixels within $1.25\times$ of ground truth; encoder speedup vs. exact FlashAttention-2 on NVIDIA H200; official SpargeAttn fails at these token counts). On all <strong>454 ETH3D</strong> images (MoGe-3 ViT-G), MEROS $r=8$ holds <strong>3.66%</strong> AbsRel vs. 3.63% for exact FlashAttention-2 (<strong>6.75<span class="mul-suf">&times;</span></strong> faster, RMSE <strong>0.492&nbsp;m</strong>), while i-clustered degrades to 8.79% and Expedit runs out of memory (OOM).</p>
         </div>
 
         <!-- TAB 4: Native-Resolution Image Matting -->
         <div class="bench-panel" id="panel-matting" role="tabpanel">
           <div class="callout-banner callout-banner--meros">
             <div>
-              <strong>Training-free MEROS beats trained MEMatte-B without OOM:</strong> Original ViTMatte-B runs out of memory on 36/100 PPM-100 and 38/50 Transparent-460 images even on a 288&nbsp;GB B300. Keeping ViTMatte's relative position bias natively, MEROS stays under 23&nbsp;GB at <strong>3.78<span class="mul-suf">&times;</span></strong> backbone speedup and leads every metric.
+              <strong>Training-free MEROS beats trained MEMatte-B without running out of memory (OOM):</strong> Original ViTMatte-B runs out of memory on 36 of 100 PPM-100 and 38 of 50 Transparent-460 images even on a 288&nbsp;GB NVIDIA B300. Keeping ViTMatte's relative position bias natively, MEROS stays under 23&nbsp;GB peak memory on PPM-100 at <strong>3.78<span class="mul-suf">&times;</span></strong> whole-backbone speedup over query-chunked exact attention and leads every metric.
             </div>
           </div>
 
@@ -956,30 +943,30 @@
             <table class="data-table data-table--compact">
               <thead>
                 <tr>
-                  <th rowspan="2">Method (ViTMatte-B, Native Res)</th>
+                  <th rowspan="2">Method (ViTMatte-B, Native Resolution)</th>
                   <th colspan="6">PPM-100 (avg. 2875&times;2997 px)</th>
                   <th colspan="6">AIM-500 (avg. 1260&times;1397 px)</th>
                 </tr>
                 <tr>
-                  <th>SAD &darr;</th><th>MSE &darr;</th><th>Grad &darr;</th><th>Conn &darr;</th><th>vs. Exact &uarr;</th><th>Mem &darr;</th>
-                  <th>SAD &darr;</th><th>MSE &darr;</th><th>Grad &darr;</th><th>Conn &darr;</th><th>vs. Exact &uarr;</th><th>Mem &darr;</th>
+                  <th>SAD &darr;</th><th>MSE &darr;</th><th>Grad &darr;</th><th>Conn &darr;</th><th>Speedup &uarr;</th><th>Memory &darr;</th>
+                  <th>SAD &darr;</th><th>MSE &darr;</th><th>Grad &darr;</th><th>Conn &darr;</th><th>Speedup &uarr;</th><th>Memory &darr;</th>
                 </tr>
               </thead>
               <tbody>
                 <tr><td>ViTMatte-B, original</td><td colspan="5" class="num-oom">Out of memory on 36 / 100 images</td><td>260 GB</td><td>14.4</td><td>11.69</td><td>11.1</td><td>13.7</td><td>0.90<span class="mul-suf">&times;</span></td><td>16.0 GB</td></tr>
-                <tr><td>ViTMatte-B, Exact (chunked)</td><td>35.3</td><td>13.92</td><td>36.5</td><td>32.3</td><td>1.00<span class="mul-suf">&times;</span></td><td>22.3 GB</td><td>14.4</td><td>11.69</td><td>11.1</td><td>13.7</td><td>1.00<span class="mul-suf">&times;</span></td><td>3.7 GB</td></tr>
+                <tr><td>ViTMatte-B, Exact Attention (chunked)</td><td>35.3</td><td>13.92</td><td>36.5</td><td>32.3</td><td>1.00<span class="mul-suf">&times;</span></td><td>22.3 GB</td><td>14.4</td><td>11.69</td><td>11.1</td><td>13.7</td><td>1.00<span class="mul-suf">&times;</span></td><td>3.7 GB</td></tr>
                 <tr><td>MEMatte-B<sup>&dagger;</sup> (trained router)</td><td>37.1</td><td>15.80</td><td>41.6</td><td>35.0</td><td>2.96<span class="mul-suf">&times;</span></td><td>33.3 GB</td><td>16.7</td><td>15.60</td><td>13.9</td><td>16.0</td><td>1.12<span class="mul-suf">&times;</span></td><td><strong>3.6 GB</strong></td></tr>
                 <tr><td>PiToMe (keep 0.5)</td><td>35.5</td><td>13.96</td><td>37.1</td><td>32.9</td><td>1.27<span class="mul-suf">&times;</span></td><td>95.9 GB</td><td>14.5</td><td>11.77</td><td>11.3</td><td>13.9</td><td>1.11<span class="mul-suf">&times;</span></td><td>7.2 GB</td></tr>
-                <tr><td>PISA (no pos. bias)</td><td>37.8</td><td>15.06</td><td>37.6</td><td>34.9</td><td>3.06<span class="mul-suf">&times;</span></td><td>26.9 GB</td><td>14.8</td><td>12.28</td><td>11.3</td><td>14.0</td><td>1.79<span class="mul-suf">&times;</span></td><td>3.7 GB</td></tr>
-                <tr><td>SpargeAttn (no pos. bias)</td><td>37.4</td><td>14.72</td><td>37.2</td><td>34.4</td><td>3.11<span class="mul-suf">&times;</span></td><td>28.3 GB</td><td>14.8</td><td>12.17</td><td>11.3</td><td>14.1</td><td>1.83<span class="mul-suf">&times;</span></td><td>3.7 GB</td></tr>
-                <tr><td>ClusterAttn (no pos. bias)</td><td>38.0</td><td>15.20</td><td>37.8</td><td>35.2</td><td>2.96<span class="mul-suf">&times;</span></td><td>27.3 GB</td><td>14.8</td><td>12.35</td><td>11.4</td><td>14.1</td><td>0.68<span class="mul-suf">&times;</span></td><td>3.8 GB</td></tr>
-                <tr class="row-meros"><td>MEROS r=2 (keeps pos. bias)</td><td class="num-best">35.2</td><td class="num-best">13.85</td><td class="num-best">36.4</td><td class="num-best">32.2</td><td>2.23<span class="mul-suf">&times;</span></td><td>22.7 GB</td><td class="num-best">14.2</td><td class="num-best">11.52</td><td class="num-best">11.1</td><td class="num-best">13.6</td><td>1.98<span class="mul-suf">&times;</span></td><td>3.7 GB</td></tr>
-                <tr class="row-meros"><td>MEROS r=4 (keeps pos. bias)</td><td>35.4</td><td>13.96</td><td>36.6</td><td>32.4</td><td>2.97<span class="mul-suf">&times;</span></td><td class="num-best">21.8 GB</td><td>14.5</td><td>11.82</td><td>11.2</td><td>13.7</td><td>2.14<span class="mul-suf">&times;</span></td><td>3.7 GB</td></tr>
-                <tr class="row-meros"><td>MEROS r=8 (keeps pos. bias)</td><td>35.5</td><td>14.00</td><td>36.7</td><td>32.6</td><td class="num-best">3.78<span class="mul-suf">&times;</span></td><td>22.7 GB</td><td>14.6</td><td>11.94</td><td>11.2</td><td>13.8</td><td class="num-best">2.63<span class="mul-suf">&times;</span></td><td>3.8 GB</td></tr>
+                <tr><td>PISA (no position bias)</td><td>37.8</td><td>15.06</td><td>37.6</td><td>34.9</td><td>3.06<span class="mul-suf">&times;</span></td><td>26.9 GB</td><td>14.8</td><td>12.28</td><td>11.3</td><td>14.0</td><td>1.79<span class="mul-suf">&times;</span></td><td>3.7 GB</td></tr>
+                <tr><td>SpargeAttn (no position bias)</td><td>37.4</td><td>14.72</td><td>37.2</td><td>34.4</td><td>3.11<span class="mul-suf">&times;</span></td><td>28.3 GB</td><td>14.8</td><td>12.17</td><td>11.3</td><td>14.1</td><td>1.83<span class="mul-suf">&times;</span></td><td>3.7 GB</td></tr>
+                <tr><td>ClusterAttn (no position bias)</td><td>38.0</td><td>15.20</td><td>37.8</td><td>35.2</td><td>2.96<span class="mul-suf">&times;</span></td><td>27.3 GB</td><td>14.8</td><td>12.35</td><td>11.4</td><td>14.1</td><td>0.68<span class="mul-suf">&times;</span></td><td>3.8 GB</td></tr>
+                <tr class="row-meros"><td>MEROS r=2 (keeps position bias)</td><td class="num-best">35.2</td><td class="num-best">13.85</td><td class="num-best">36.4</td><td class="num-best">32.2</td><td>2.23<span class="mul-suf">&times;</span></td><td>22.7 GB</td><td class="num-best">14.2</td><td class="num-best">11.52</td><td class="num-best">11.1</td><td class="num-best">13.6</td><td>1.98<span class="mul-suf">&times;</span></td><td>3.7 GB</td></tr>
+                <tr class="row-meros"><td>MEROS r=4 (keeps position bias)</td><td>35.4</td><td>13.96</td><td>36.6</td><td>32.4</td><td>2.97<span class="mul-suf">&times;</span></td><td class="num-best">21.8 GB</td><td>14.5</td><td>11.82</td><td>11.2</td><td>13.7</td><td>2.14<span class="mul-suf">&times;</span></td><td>3.7 GB</td></tr>
+                <tr class="row-meros"><td>MEROS r=8 (keeps position bias)</td><td>35.5</td><td>14.00</td><td>36.7</td><td>32.6</td><td class="num-best">3.78<span class="mul-suf">&times;</span></td><td>22.7 GB</td><td>14.6</td><td>11.94</td><td>11.2</td><td>13.8</td><td class="num-best">2.63<span class="mul-suf">&times;</span></td><td>3.8 GB</td></tr>
               </tbody>
             </table>
           </div>
-          <p class="table-note">MSE in $10^{-3}$; &dagger;requires training. Speedup is whole-backbone over chunked Exact on B300. Dropping relative position bias alone degrades Exact SAD from 35.3 to 38.0.</p>
+          <p class="table-note">SAD: sum of absolute differences; MSE in $10^{-3}$; Grad: gradient error; Conn: connectivity error; &dagger;requires training. Speedup is whole-backbone over query-chunked exact attention on NVIDIA B300. Dropping relative position bias alone degrades exact-attention SAD from 35.3 to 38.0.</p>
         </div>
 
         <!-- TAB 5: High-Resolution 8K VLMs (HR-Bench) -->
@@ -988,13 +975,13 @@
             <div class="chart-card-header">
               <div>
                 <h3>Where Time-to-First-Token (TTFT) Goes on 8K Images (Qwen3-VL-8B)</h3>
-                <p>The vision encoder takes <strong>10.83&nbsp;s of 12.60&nbsp;s (86%)</strong>, capping post-encoder pruning at 1.11<span class="mul">&times;</span>; MEROS cuts encoder time <strong>5.75<span class="mul">&times;</span></strong> and composes with SparseVLM.</p>
+                <p>The vision encoder takes <strong>10.83&nbsp;s of 12.60&nbsp;s (86%)</strong>, capping post-encoder visual token pruning at 1.11<span class="mul">&times;</span>; MEROS cuts vision-encoder time <strong>5.75<span class="mul">&times;</span></strong> (10.83&nbsp;s &rarr; 1.88&nbsp;s) and composes with SparseVLM.</p>
               </div>
               <div class="lab-legend" style="margin-bottom:0;">
-                <span class="legend-item"><span class="legend-swatch legend-swatch--local"></span>Vision Encoder (Exact FA2 / FA4)</span>
+                <span class="legend-item"><span class="legend-swatch legend-swatch--local"></span>Vision Encoder (FlashAttention-2 / FlashAttention-4)</span>
                 <span class="legend-item"><span class="legend-swatch legend-swatch--far"></span>MEROS Vision Encoder</span>
                 <span class="legend-item"><span class="legend-swatch" style="background:#64748b;"></span>LLM Prefill</span>
-                <span class="legend-item"><span class="legend-swatch legend-swatch--global"></span>Pruned Prefill</span>
+                <span class="legend-item"><span class="legend-swatch legend-swatch--global"></span>Pruned LLM Prefill</span>
               </div>
             </div>
             <div class="ttft-bars" id="vlmTtftBars"></div>
@@ -1018,29 +1005,29 @@
                 </tr>
               </thead>
               <tbody>
-                <tr><td>Exact FlashAttention-2 (FA2)</td><td>67.75</td><td>73.38</td><td>12.60s (1.00<span class="mul">&times;</span>)</td><td>65.12</td><td>69.62</td><td>7.99s (1.00<span class="mul">&times;</span>)</td><td>65.62</td><td>71.38</td><td>19.48s (1.00<span class="mul">&times;</span>)</td><td>55.25</td><td>58.38</td><td>3.26s (1.00<span class="mul">&times;</span>)</td></tr>
-                <tr><td>Exact FlashAttention-4 (FA4)</td><td>68.00</td><td>73.25</td><td>5.01s (2.51<span class="mul">&times;</span>)</td><td>65.50</td><td>69.25</td><td>3.89s (2.05<span class="mul">&times;</span>)</td><td>65.38</td><td>71.50</td><td>8.10s (2.41<span class="mul">&times;</span>)</td><td>54.75</td><td>58.00</td><td>0.38s (8.50<span class="mul">&times;</span>)</td></tr>
-                <tr><td>FastV (post-encoder)</td><td>68.12</td><td>73.50</td><td>11.52s (1.09<span class="mul">&times;</span>)</td><td>65.62</td><td>68.75</td><td>7.01s (1.14<span class="mul">&times;</span>)</td><td>65.75</td><td>72.38</td><td>17.43s (1.12<span class="mul">&times;</span>)</td><td>55.50</td><td>58.25</td><td>3.14s (1.04<span class="mul">&times;</span>)</td></tr>
-                <tr><td>SparseVLM (post-encoder)</td><td>68.25</td><td>73.88</td><td>11.30s (1.11<span class="mul">&times;</span>)</td><td>65.12</td><td><strong>69.62</strong></td><td>6.82s (1.17<span class="mul">&times;</span>)</td><td><strong>66.50</strong></td><td>71.88</td><td>17.01s (1.15<span class="mul">&times;</span>)</td><td>54.62</td><td>57.88</td><td>3.12s (1.04<span class="mul">&times;</span>)</td></tr>
-                <tr><td>Window attention (encoder)</td><td>63.87</td><td>68.38</td><td>3.81s (3.30<span class="mul">&times;</span>)</td><td>51.75</td><td>&ndash;</td><td>&ndash;</td><td>60.38</td><td>&ndash;</td><td>&ndash;</td><td>51.25</td><td>&ndash;</td><td>&ndash;</td></tr>
-                <tr class="row-meros"><td>MEROS r=2</td><td class="num-best">68.91</td><td>73.76</td><td>8.16s (1.54<span class="mul">&times;</span>)</td><td class="num-best">65.71</td><td>69.15</td><td>4.94s (1.62<span class="mul">&times;</span>)</td><td>65.92</td><td class="num-best">72.62</td><td>10.65s (1.83<span class="mul">&times;</span>)</td><td class="num-best">55.93</td><td class="num-best">58.71</td><td>0.46s (7.10<span class="mul">&times;</span>)</td></tr>
-                <tr class="row-meros"><td>MEROS r=8</td><td>67.85</td><td>72.32</td><td>3.66s (3.45<span class="mul">&times;</span>)</td><td>64.23</td><td>68.54</td><td>2.62s (3.05<span class="mul">&times;</span>)</td><td>64.58</td><td>70.38</td><td>5.47s (3.57<span class="mul">&times;</span>)</td><td>55.31</td><td>57.63</td><td>0.37s (8.75<span class="mul">&times;</span>)</td></tr>
-                <tr class="row-meros"><td>MEROS r=8 + SparseVLM</td><td>68.89</td><td class="num-best">73.89</td><td class="num-best">2.35s (5.36<span class="mul">&times;</span>)</td><td>65.67</td><td>68.63</td><td class="num-best">1.44s (5.54<span class="mul">&times;</span>)</td><td>65.71</td><td>71.91</td><td class="num-best">3.02s (6.45<span class="mul">&times;</span>)</td><td>55.57</td><td>57.81</td><td class="num-best">0.23s (14.2<span class="mul">&times;</span>)</td></tr>
+                <tr><td>Exact FlashAttention-2 (FA2)</td><td>67.75</td><td>73.38</td><td>12.60 s (1.00<span class="mul">&times;</span>)</td><td>65.12</td><td>69.62</td><td>7.99 s (1.00<span class="mul">&times;</span>)</td><td>65.62</td><td>71.38</td><td>19.48 s (1.00<span class="mul">&times;</span>)</td><td>55.25</td><td>58.38</td><td>3.26 s (1.00<span class="mul">&times;</span>)</td></tr>
+                <tr><td>Exact FlashAttention-4 (FA4)</td><td>68.00</td><td>73.25</td><td>5.01 s (2.51<span class="mul">&times;</span>)</td><td>65.50</td><td>69.25</td><td>3.89 s (2.05<span class="mul">&times;</span>)</td><td>65.38</td><td>71.50</td><td>8.10 s (2.41<span class="mul">&times;</span>)</td><td>54.75</td><td>58.00</td><td>0.38 s (8.50<span class="mul">&times;</span>)</td></tr>
+                <tr><td>FastV (post-encoder)</td><td>68.12</td><td>73.50</td><td>11.52 s (1.09<span class="mul">&times;</span>)</td><td>65.62</td><td>68.75</td><td>7.01 s (1.14<span class="mul">&times;</span>)</td><td>65.75</td><td>72.38</td><td>17.43 s (1.12<span class="mul">&times;</span>)</td><td>55.50</td><td>58.25</td><td>3.14 s (1.04<span class="mul">&times;</span>)</td></tr>
+                <tr><td>SparseVLM (post-encoder)</td><td>68.25</td><td>73.88</td><td>11.30 s (1.11<span class="mul">&times;</span>)</td><td>65.12</td><td><strong>69.62</strong></td><td>6.82 s (1.17<span class="mul">&times;</span>)</td><td><strong>66.50</strong></td><td>71.88</td><td>17.01 s (1.15<span class="mul">&times;</span>)</td><td>54.62</td><td>57.88</td><td>3.12 s (1.04<span class="mul">&times;</span>)</td></tr>
+                <tr><td>Window attention (encoder)</td><td>63.87</td><td>68.38</td><td>3.81 s (3.30<span class="mul">&times;</span>)</td><td>51.75</td><td>&ndash;</td><td>&ndash;</td><td>60.38</td><td>&ndash;</td><td>&ndash;</td><td>51.25</td><td>&ndash;</td><td>&ndash;</td></tr>
+                <tr class="row-meros"><td>MEROS r=2</td><td class="num-best">68.91</td><td>73.76</td><td>8.16 s (1.54<span class="mul">&times;</span>)</td><td class="num-best">65.71</td><td>69.15</td><td>4.94 s (1.62<span class="mul">&times;</span>)</td><td>65.92</td><td class="num-best">72.62</td><td>10.65 s (1.83<span class="mul">&times;</span>)</td><td class="num-best">55.93</td><td class="num-best">58.71</td><td>0.46 s (7.10<span class="mul">&times;</span>)</td></tr>
+                <tr class="row-meros"><td>MEROS r=8</td><td>67.85</td><td>72.32</td><td>3.66 s (3.45<span class="mul">&times;</span>)</td><td>64.23</td><td>68.54</td><td>2.62 s (3.05<span class="mul">&times;</span>)</td><td>64.58</td><td>70.38</td><td>5.47 s (3.57<span class="mul">&times;</span>)</td><td>55.31</td><td>57.63</td><td>0.37 s (8.75<span class="mul">&times;</span>)</td></tr>
+                <tr class="row-meros"><td>MEROS r=8 + SparseVLM</td><td>68.89</td><td class="num-best">73.89</td><td class="num-best">2.35 s (5.36<span class="mul">&times;</span>)</td><td>65.67</td><td>68.63</td><td class="num-best">1.44 s (5.54<span class="mul">&times;</span>)</td><td>65.71</td><td>71.91</td><td class="num-best">3.02 s (6.45<span class="mul">&times;</span>)</td><td>55.57</td><td>57.81</td><td class="num-best">0.23 s (14.2<span class="mul">&times;</span>)</td></tr>
               </tbody>
             </table>
           </div>
-          <p class="table-note">Official VLMEvalKit evaluation across 4K and 8K inputs (8K TTFT). Pairing MEROS $r=8$ in the vision encoder with SparseVLM in the LLM yields <strong>5.36&ndash;14.2<span class="mul-suf">&times;</span></strong> TTFT speedup over Exact FlashAttention-2 while matching or exceeding exact accuracy across all four VLMs; MEROS averages 3 seeds &times; 4 draws, and dashes mark omitted ablations.</p>
+          <p class="table-note">Official VLMEvalKit accuracy (%) across HR-Bench 4K and 8K inputs (8K Time-to-First-Token on NVIDIA B300). Pairing MEROS $r=8$ in the vision encoder with SparseVLM in the LLM yields <strong>5.36&ndash;14.2<span class="mul-suf">&times;</span></strong> TTFT speedup over exact FlashAttention-2 while matching or exceeding exact FlashAttention-2 accuracy across all four VLMs; MEROS averages 3 seeds &times; 4 draws, and dashes mark omitted ablations.</p>
         </div>
 
         <!-- TAB 6: DIS5K & Ablations -->
         <div class="bench-panel" id="panel-dis" role="tabpanel">
           <div class="gallery-grid-2">
             <div>
-              <h3 style="margin:0 0 10px;font-size:16px;">Dichotomous Segmentation (DIS-TE, 2,000 images)</h3>
+              <h3 style="margin:0 0 10px;font-size:16px;">Dichotomous Segmentation (DIS5K Test Set, 2,000 images)</h3>
               <div class="table-wrap">
                 <table class="data-table">
                   <thead>
-                    <tr><th>DINOv3-B Method</th><th>$F_\beta^{\max}$ &uarr;</th><th>$S_\alpha$ &uarr;</th><th>HCE$_\gamma$ &darr;</th><th>ms &darr;</th></tr>
+                    <tr><th>DINOv3-B Method</th><th>$F_\beta^{\max}$ &uarr;</th><th>$S_\alpha$ &uarr;</th><th>HCE$_\gamma$ &darr;</th><th>Latency (ms) &darr;</th></tr>
                   </thead>
                   <tbody>
                     <tr class="row-group"><td colspan="5">1024 px input</td></tr>
@@ -1056,7 +1043,7 @@
                   </tbody>
                 </table>
               </div>
-              <p class="table-note"><strong>Equal-latency gain:</strong> 2048&nbsp;px MEROS $r=8$ runs in <strong>8.1&nbsp;ms</strong> (5.3<span class="mul-suf">&times;</span> faster than 2048&nbsp;px Exact FA2; matching 1024&nbsp;px Exact FA2 at 7.2&nbsp;ms) with <strong>+0.028 $F_\beta^{\max}$</strong> on thin wires.</p>
+              <p class="table-note"><strong>Equal-latency gain:</strong> 2048&nbsp;px MEROS $r=8$ runs in <strong>8.1&nbsp;ms</strong> (5.3<span class="mul-suf">&times;</span> faster than 2048&nbsp;px Exact FlashAttention-2; matching 1024&nbsp;px Exact FlashAttention-2 at 7.2&nbsp;ms) with <strong>+0.028 higher $F_\beta^{\max}$</strong> across DIS-TE fine structures ($S_\alpha$: structure measure; $\mathrm{HCE}_\gamma$: human correction effort).</p>
             </div>
 
             <div>
@@ -1064,18 +1051,18 @@
               <div class="table-wrap">
                 <table class="data-table">
                   <thead>
-                    <tr><th>Variant (one change)</th><th>UAVid Err &darr;</th><th>City Err &darr;</th><th>Agree (%) &uarr;</th><th>City &Delta;mIoU &uarr;</th></tr>
+                    <tr><th>Variant (one change)</th><th>UAVid Rel. Error &darr;</th><th>Cityscapes Rel. Error &darr;</th><th>Pixel Agreement (%) &uarr;</th><th>Cityscapes &Delta;mIoU &uarr;</th></tr>
                   </thead>
                   <tbody>
                     <tr><td>Local tile sampled</td><td>.253</td><td>.411</td><td>95.1</td><td>&minus;12.64</td></tr>
-                    <tr><td>No HT weight $r$</td><td>.439</td><td>.476</td><td>96.1</td><td>&minus;7.61</td></tr>
-                    <tr><td>Fixed grid</td><td>.169</td><td>.201</td><td>98.3</td><td>&minus;2.11</td></tr>
+                    <tr><td>No Horvitz&ndash;Thompson weight $r$</td><td>.439</td><td>.476</td><td>96.1</td><td>&minus;7.61</td></tr>
+                    <tr><td>Fixed deterministic grid</td><td>.169</td><td>.201</td><td>98.3</td><td>&minus;2.11</td></tr>
                     <tr><td>$8\times 8$ local tile</td><td>.171</td><td>.216</td><td>98.4</td><td>&minus;1.91</td></tr>
                     <tr class="row-meros"><td>Full MEROS (r=8)</td><td class="num-best">.141</td><td class="num-best">.162</td><td class="num-best">98.9</td><td class="num-best">&minus;1.11</td></tr>
                   </tbody>
                 </table>
               </div>
-              <p class="table-note">Err is relative feature error vs. Exact FA2; Agree is Cityscapes pixel agreement. Sampling local keys drops 12.64 mIoU, omitting $+\log r$ nearly triples error; full MEROS hits <strong>98.9%</strong>.</p>
+              <p class="table-note">Rel. Error is relative feature error vs. exact FlashAttention-2; Pixel Agreement is Cityscapes mask agreement. Sampling local keys drops Cityscapes mIoU by 12.64 points and omitting the $+\log r$ logit bias nearly triples relative error; full MEROS reaches <strong>98.9%</strong> agreement.</p>
             </div>
           </div>
         </div>
@@ -1083,13 +1070,13 @@
     </section>
 
     <!-- ===================== INTERACTIVE MULTI-TASK VISUAL GALLERY ===================== -->
-    <section class="section section--alt" id="gallery">
+    <section class="section" id="gallery">
       <div class="container">
         <div class="section-header">
           <div class="section-kicker">Qualitative Inspection</div>
           <h2 class="section-title">MEROS Attention <span class="title-muted">Preserves Native-Resolution Fidelity</span></h2>
           <p class="section-lead">
-            Inspect native-resolution outputs comparing MEROS $r=8$ directly against Exact FlashAttention-2 and baselines across 6K monocular depth, 1:1 native matting crops, oblique 3D point clouds, dense segmentation, and 8K VLMs.
+            Inspect native-resolution outputs comparing MEROS $r=8$ directly against exact FlashAttention-2 and baselines across 6K monocular depth, 1:1 native-pixel alpha matting crops, oblique 3D point clouds, dense segmentation, and 8K vision-language models (VLMs).
           </p>
         </div>
 
@@ -1097,7 +1084,7 @@
           <button class="bench-tab active" data-gtab="depth" role="tab" aria-selected="true">6K &amp; 3K Depth Slider</button>
           <button class="bench-tab" data-gtab="matting" role="tab" aria-selected="false">1:1 Native Matting Slider</button>
           <button class="bench-tab" data-gtab="clouds" role="tab" aria-selected="false">3D Point Clouds</button>
-          <button class="bench-tab" data-gtab="plates" role="tab" aria-selected="false">Seg, DIS5K &amp; 8K VLM Plates</button>
+          <button class="bench-tab" data-gtab="plates" role="tab" aria-selected="false">Segmentation, DIS5K &amp; 8K VLMs</button>
         </div>
 
         <!-- Gallery Tab A: Live 6K & 3K Depth Slider -->
@@ -1107,12 +1094,12 @@
               <div class="pill-group" id="depthSceneBtns">
                 <button class="pill-btn active" data-dscene="eth5_moge">ETH3D Pipes (MoGe-3)</button>
                 <button class="pill-btn" data-dscene="eth8_moge">ETH3D Corridor (MoGe-3)</button>
-                <button class="pill-btn" data-dscene="eth5_dav2">ETH3D Pipes (DAv2-L)</button>
-                <button class="pill-btn" data-dscene="mid13_dav2">Playtable 3K (DAv2-L)</button>
+                <button class="pill-btn" data-dscene="eth5_dav2">ETH3D Pipes (Depth Anything V2-L)</button>
+                <button class="pill-btn" data-dscene="mid13_dav2">Playtable 3K (Depth Anything V2-L)</button>
               </div>
               <div class="pill-group" id="depthLeftBtns">
                 <button class="pill-btn active" data-dleft="iclust">vs. i-clustered</button>
-                <button class="pill-btn" data-dleft="exact">vs. Exact FA2</button>
+                <button class="pill-btn" data-dleft="exact">vs. FlashAttention-2</button>
                 <button class="pill-btn" data-dleft="rgb">vs. RGB Input</button>
               </div>
             </div>
@@ -1124,11 +1111,11 @@
               </div>
               <div class="compare-badge compare-badge--left" id="depthBadgeLeft">
                 <span class="cb-title">i-clustered &middot; Native 6K</span>
-                <span class="cb-sub">AbsRel 5.09% &middot; 4.91 s (2.8<span class="mul">&times;</span> vs. FA2)</span>
+                <span class="cb-sub">AbsRel 5.09% &middot; 4.91 s (2.8<span class="mul">&times;</span> vs. FlashAttention-2)</span>
               </div>
               <div class="compare-badge compare-badge--right" id="depthBadgeRight">
                 <span class="cb-title">MEROS r=8 &middot; Native 6K</span>
-                <span class="cb-sub">AbsRel 3.46% &middot; 2.03 s (6.8<span class="mul">&times;</span> vs. FA2)</span>
+                <span class="cb-sub">AbsRel 3.46% &middot; 2.03 s (6.8<span class="mul">&times;</span> vs. FlashAttention-2)</span>
               </div>
               <div class="compare-divider">
                 <div class="compare-handle" aria-hidden="true">
@@ -1140,105 +1127,109 @@
 
             <div class="gallery-meta-bar">
               <div id="depthMetaText">
-                <strong>ETH3D Pipes (6048&times;4032, 129k tokens, MoGe-3 ViT-G):</strong> i-clustered runs 2.4<span class="mul-suf">&times;</span> slower than MEROS (4.91&nbsp;s vs. 2.03&nbsp;s) and washes out ceiling ducts and thin wall pipes (AbsRel 5.09%). MEROS r=8 reproduces Exact FA2 geometry (3.44% in 13.71&nbsp;s) at <strong>3.46% AbsRel</strong> in 2.03&nbsp;s on NVIDIA H200.
+                <strong>ETH3D Pipes (6048&times;4032, 129k tokens, MoGe-3 ViT-G):</strong> i-clustered runs 2.4<span class="mul-suf">&times;</span> slower than MEROS (4.91&nbsp;s vs. 2.03&nbsp;s) and washes out ceiling ducts and thin wall pipes (AbsRel 5.09%). MEROS r=8 reproduces Exact FlashAttention-2 geometry (3.44% AbsRel in 13.71&nbsp;s) at <strong>3.46% AbsRel</strong> in 2.03&nbsp;s on NVIDIA H200.
               </div>
-              <span class="meta-pill" id="depthMetaPill">6.8<span class="mul-suf">&times;</span> vs. Exact FA2 &middot; 2.4<span class="mul-suf">&times;</span> faster than i-clustered</span>
+              <span class="meta-pill" id="depthMetaPill">6.8<span class="mul-suf">&times;</span> faster than FlashAttention-2 &middot; 2.4<span class="mul-suf">&times;</span> faster than i-clustered</span>
             </div>
           </div>
 
           <div class="callout-banner callout-banner--meros" style="margin-top:18px;margin-bottom:0;">
             <div>
-              <strong>Full 454-image ETH3D evaluation (MoGe-3 ViT-G, NVIDIA H200):</strong> Exact FlashAttention-2 scores 3.63% AbsRel / 0.493&nbsp;m RMSE vs. MEROS $r=2$ <strong>3.64%</strong> (2.39<span class="mul-suf">&times;</span>), $r=4$ <strong>3.64%</strong> / <strong>0.492&nbsp;m</strong> (4.26<span class="mul-suf">&times;</span>), and $r=8$ <strong>3.66%</strong> / <strong>0.492&nbsp;m</strong> (<strong>6.75<span class="mul-suf">&times;</span></strong>); i-clustered degrades to 8.79% and Expedit OOMs. Full table in <a href="#results">Benchmarks &uarr;</a>.
+              <strong>Full 454-image ETH3D evaluation (MoGe-3 ViT-G, NVIDIA H200):</strong> Exact FlashAttention-2 scores 3.63% AbsRel / 0.493&nbsp;m RMSE vs. MEROS $r=2$ <strong>3.64%</strong> (2.39<span class="mul-suf">&times;</span> faster), $r=4$ <strong>3.64%</strong> / <strong>0.492&nbsp;m</strong> (4.26<span class="mul-suf">&times;</span> faster), and $r=8$ <strong>3.66%</strong> / <strong>0.492&nbsp;m</strong> (<strong>6.75<span class="mul-suf">&times;</span> faster</strong>); i-clustered degrades to 8.79% AbsRel and Expedit runs out of memory (OOM). Full table in <a href="#results">Benchmarks &uarr;</a>.
             </div>
           </div>
         </div>
 
         <!-- Gallery Tab B: Live 1:1 Native-Pixel Image Matting Slider -->
         <div class="bench-panel" id="gpanel-matting" role="tabpanel">
-          <div class="controls-bar controls-bar--centered" style="max-width:680px;">
-            <div class="pill-group" id="matSceneBtns">
-              <button class="pill-btn active" data-mscene="web">Spiderweb 6000&times;4000 (1:1)</button>
-              <button class="pill-btn" data-mscene="hair">Portrait Hair 4843&times;3229 (1:1)</button>
-            </div>
-            <div class="pill-group" id="matLeftBtns">
-              <button class="pill-btn active" data-mleft="exact_down2048">vs. Exact &darr;2048</button>
-              <button class="pill-btn" data-mleft="exact_sdpa">vs. Exact Chunked</button>
-              <button class="pill-btn" data-mleft="mematte_b">vs. MEMatte-B</button>
-            </div>
-          </div>
-
-          <div class="compare-stage compare-stage--square" id="matCompare" tabindex="0" aria-label="Interactive 1:1 native-pixel image matting slider">
-            <img class="compare-img-base" id="matImgRight" src="assets/sliders/matting/web_meros_r8.jpg" alt="MEROS r=8 native resolution alpha matte 1:1 crop" />
-            <div class="compare-overlay">
-              <img id="matImgLeft" src="assets/sliders/matting/web_exact_down2048.jpg" alt="Baseline alpha matte 1:1 crop" />
-            </div>
-            <div class="compare-badge compare-badge--left" id="matBadgeLeft">
-              <span class="cb-title">Exact @ &darr;2048 px</span>
-              <span class="cb-sub">0.18 s &middot; |SAD| to Exact: 346.9</span>
-            </div>
-            <div class="compare-badge compare-badge--right" id="matBadgeRight">
-              <span class="cb-title">MEROS r=8 &middot; Native 6K</span>
-              <span class="cb-sub">1.54 s (5.0<span class="mul-suf">&times;</span> vs. chunked) &middot; |SAD|: 4.6</span>
-            </div>
-            <div class="compare-divider">
-              <div class="compare-handle" aria-hidden="true">
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 17 4 12 9 7"/><polyline points="15 7 20 12 15 17"/></svg>
+          <div class="gallery-slider-card" style="margin-bottom:20px;">
+            <div class="gallery-slider-head">
+              <div class="pill-group" id="matSceneBtns">
+                <button class="pill-btn active" data-mscene="web">Spiderweb 6000&times;4000 (1:1)</button>
+                <button class="pill-btn" data-mscene="hair">Portrait Hair 4843&times;3229 (1:1)</button>
+              </div>
+              <div class="pill-group" id="matLeftBtns">
+                <button class="pill-btn active" data-mleft="exact_down2048">vs. Exact Downscaled 2048 px</button>
+                <button class="pill-btn" data-mleft="exact_sdpa">vs. Chunked Exact Attention</button>
+                <button class="pill-btn" data-mleft="mematte_b">vs. MEMatte-B</button>
               </div>
             </div>
-            <span class="compare-hint">&larr; True 1:1 native 1024&times;1024 pixel crop &rarr;</span>
-          </div>
 
-          <div class="gallery-meta-bar gallery-meta-bar--square">
-            <div id="matMetaText">
-              <strong>Transparent-460 Spiderweb (6000&times;4000, ViTMatte-B):</strong> Original ViTMatte-B hits OOM on a 288&nbsp;GB B300; downscaling to 2048&nbsp;px blurs fine silk threads (|SAD| to Exact = 346.9). MEROS r=8 runs natively in <strong>1.54&nbsp;s</strong> vs. 7.72&nbsp;s chunked exact (<strong>5.0<span class="mul-suf">&times;</span></strong>), within <strong>4.6 SAD</strong> of exact attention.
+            <div class="compare-stage compare-stage--square" id="matCompare" tabindex="0" aria-label="Interactive 1:1 native-pixel image matting slider">
+              <img class="compare-img-base" id="matImgRight" src="assets/sliders/matting/web_meros_r8.jpg" alt="MEROS r=8 native resolution alpha matte 1:1 crop" />
+              <div class="compare-overlay">
+                <img id="matImgLeft" src="assets/sliders/matting/web_exact_down2048.jpg" alt="Baseline alpha matte 1:1 crop" />
+              </div>
+              <div class="compare-badge compare-badge--left" id="matBadgeLeft">
+                <span class="cb-title">Exact Attention (Downscaled 2048 px)</span>
+                <span class="cb-sub">0.18 s &middot; SAD vs. Exact: 346.9</span>
+              </div>
+              <div class="compare-badge compare-badge--right" id="matBadgeRight">
+                <span class="cb-title">MEROS r=8 &middot; Native 6K</span>
+                <span class="cb-sub">1.54 s (5.0<span class="mul-suf">&times;</span> faster) &middot; SAD 4.6</span>
+              </div>
+              <div class="compare-divider">
+                <div class="compare-handle" aria-hidden="true">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 17 4 12 9 7"/><polyline points="15 7 20 12 15 17"/></svg>
+                </div>
+              </div>
+              <span class="compare-hint">&larr; True 1:1 native 1024&times;1024 pixel crop &rarr;</span>
             </div>
-            <span class="meta-pill" id="matMetaPill">5.0<span class="mul-suf">&times;</span> vs. Chunked Exact &middot; Zero OOM</span>
+
+            <div class="gallery-meta-bar">
+              <div id="matMetaText">
+                <strong>Transparent-460 Spiderweb (6000&times;4000, ViTMatte-B):</strong> Original ViTMatte-B runs out of memory (OOM) on a 288&nbsp;GB NVIDIA B300; downscaling to 2048&nbsp;px blurs fine silk threads (SAD vs. exact attention = 346.9). MEROS r=8 runs natively in <strong>1.54&nbsp;s</strong> vs. 7.72&nbsp;s for query-chunked exact attention (<strong>5.0<span class="mul-suf">&times;</span> faster</strong>), within <strong>4.6 SAD</strong> of exact attention.
+              </div>
+              <span class="meta-pill" id="matMetaPill">5.0<span class="mul-suf">&times;</span> faster than Chunked Exact &middot; Zero OOM</span>
+            </div>
           </div>
 
           <div class="figure-card" style="margin-bottom:0;">
-            <div class="zoomable-wrap" data-lightbox="assets/figures/gal_matting_t460.png" data-caption="Transparent-460 native-resolution matting gallery (ViTMatte-B): Dragonfly wings (5.6× speedup over chunked exact, 3.42 s → 0.61 s), Water splash (4.6×, 4.69 s → 1.01 s), Dew spiderweb (5.1×, 5.94 s → 1.17 s), and Fine cobweb (5.0×, 7.72 s → 1.54 s). Original ViTMatte-B OOMs on 38/50 images on B300; MEROS stays under 29 GB.">
+            <div class="zoomable-wrap" data-lightbox="assets/figures/gal_matting_t460.png" data-caption="Transparent-460 native-resolution matting gallery (ViTMatte-B): Dragonfly wings (5.6× speedup over chunked exact attention, 3.42 s → 0.61 s), Water splash (4.6×, 4.69 s → 1.01 s), Dew spiderweb (5.1×, 5.94 s → 1.17 s), and Fine cobweb (5.0×, 7.72 s → 1.54 s). Original ViTMatte-B runs out of memory (OOM) on 38 of 50 images on NVIDIA B300; MEROS stays under 29 GB peak memory.">
               <img src="assets/figures/gal_matting_t460.png" alt="Transparent-460 native resolution matting gallery showing dragonfly wings, water splash, and spiderwebs" />
-              <span class="zoom-badge">Click to zoom full T460 gallery</span>
+              <span class="zoom-badge">Click to zoom full Transparent-460 gallery</span>
             </div>
             <p class="figure-caption">
-              <strong>Transparent-460 native-resolution gallery (ViTMatte-B):</strong> Original ViTMatte-B runs out of memory on 38 of 50 images on B300, whereas MEROS $r=8$ stays under 29&nbsp;GB and runs <strong>4.6&ndash;5.6<span class="mul-suf">&times;</span> faster</strong> than query-chunked exact attention (Dragonfly wings 3.42&nbsp;s &rarr; 0.61&nbsp;s; Dew web 5.94&nbsp;s &rarr; 1.17&nbsp;s).
+              <strong>Transparent-460 native-resolution gallery (ViTMatte-B):</strong> Original ViTMatte-B runs out of memory (OOM) on 38 of 50 images on NVIDIA B300, whereas MEROS $r=8$ stays under 29&nbsp;GB peak memory and runs <strong>4.6&ndash;5.6<span class="mul-suf">&times;</span> faster</strong> than query-chunked exact attention (Dragonfly wings 3.42&nbsp;s &rarr; 0.61&nbsp;s; Dew web 5.94&nbsp;s &rarr; 1.17&nbsp;s).
             </p>
           </div>
         </div>
 
         <!-- Gallery Tab C: 3D Point Clouds -->
         <div class="bench-panel" id="gpanel-clouds" role="tabpanel">
-          <div class="controls-bar controls-bar--centered">
-            <span style="font-size:14px;font-weight:600;color:var(--ink);">MoGe-3 ViT-G Oblique 3D Point Cloud Reconstruction (ETH3D 6K Pipes)</span>
-            <div class="pill-group" id="cloudLeftBtns">
-              <button class="pill-btn active" data-cleft="exact">Exact FA2 (13.71 s)</button>
-              <button class="pill-btn" data-cleft="local">Local-Only (No Far Field)</button>
-            </div>
-          </div>
-
-          <div class="compare-stage" id="cloudCompare" tabindex="0" style="background:#ffffff;" aria-label="Interactive 3D point cloud comparison slider">
-            <img class="compare-img-base" id="cloudImgRight" src="assets/sliders/clouds/pipes_meros.webp" alt="MEROS r=8 3D point cloud reconstruction" />
-            <div class="compare-overlay">
-              <img id="cloudImgLeft" src="assets/sliders/clouds/pipes_exact.webp" alt="Exact FlashAttention-2 3D point cloud reconstruction" />
-            </div>
-            <div class="compare-badge compare-badge--left" id="cloudBadgeLeft">
-              <span class="cb-title">Exact FlashAttention-2 &middot; Native 6K</span>
-              <span class="cb-sub">13.71 s encoder latency</span>
-            </div>
-            <div class="compare-badge compare-badge--right">
-              <span class="cb-title">MEROS r=8 &middot; Native 6K</span>
-              <span class="cb-sub">2.03 s (6.8<span class="mul-suf">&times;</span> faster than Exact FA2)</span>
-            </div>
-            <div class="compare-divider">
-              <div class="compare-handle" aria-hidden="true">
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 17 4 12 9 7"/><polyline points="15 7 20 12 15 17"/></svg>
+          <div class="gallery-slider-card" style="margin-bottom:20px;">
+            <div class="gallery-slider-head">
+              <span style="font-size:14px;font-weight:600;color:var(--ink);">MoGe-3 ViT-G Oblique 3D Point Cloud Reconstruction (ETH3D 6K Pipes)</span>
+              <div class="pill-group" id="cloudLeftBtns">
+                <button class="pill-btn active" data-cleft="exact">Exact FlashAttention-2 (13.71 s)</button>
+                <button class="pill-btn" data-cleft="local">Local-Only (No Far Field)</button>
               </div>
             </div>
-            <span class="compare-hint">&larr; Drag to inspect 3D geometry &rarr;</span>
+
+            <div class="compare-stage" id="cloudCompare" tabindex="0" style="background:#ffffff;" aria-label="Interactive 3D point cloud comparison slider">
+              <img class="compare-img-base" id="cloudImgRight" src="assets/sliders/clouds/pipes_meros.webp" alt="MEROS r=8 3D point cloud reconstruction" />
+              <div class="compare-overlay">
+                <img id="cloudImgLeft" src="assets/sliders/clouds/pipes_exact.webp" alt="Exact FlashAttention-2 3D point cloud reconstruction" />
+              </div>
+              <div class="compare-badge compare-badge--left" id="cloudBadgeLeft">
+                <span class="cb-title">Exact FlashAttention-2 &middot; Native 6K</span>
+                <span class="cb-sub">13.71 s encoder latency</span>
+              </div>
+              <div class="compare-badge compare-badge--right">
+                <span class="cb-title">MEROS r=8 &middot; Native 6K</span>
+                <span class="cb-sub">2.03 s (6.8<span class="mul-suf">&times;</span> faster than Exact FlashAttention-2)</span>
+              </div>
+              <div class="compare-divider">
+                <div class="compare-handle" aria-hidden="true">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 17 4 12 9 7"/><polyline points="15 7 20 12 15 17"/></svg>
+                </div>
+              </div>
+              <span class="compare-hint">&larr; Drag to inspect 3D geometry &rarr;</span>
+            </div>
           </div>
 
-          <div class="figure-card" style="margin-top:22px;margin-bottom:0;">
-            <div class="zoomable-wrap" data-lightbox="assets/figures/gal_pointmaps.png" data-caption="MoGe-3 ViT-G oblique 3D point maps across ETH3D scenes: Ground truth, Exact FlashAttention-2, MEROS r=8 (6.8× faster encoder, Chamfer distance within 0.06 points of Exact), and point-wise 3D difference map.">
+          <div class="figure-card" style="margin-bottom:0;">
+            <div class="zoomable-wrap" data-lightbox="assets/figures/gal_pointmaps.png" data-caption="MoGe-3 ViT-G oblique 3D point maps across ETH3D scenes: Ground truth, Exact FlashAttention-2, MEROS r=8 (6.8× faster encoder, Chamfer distance within 0.06 of exact FlashAttention-2), and point-wise 3D difference map.">
               <img src="assets/figures/gal_pointmaps.png" alt="MoGe-3 ViT-G 3D point map gallery across ETH3D scenes" />
               <span class="zoom-badge">Click to zoom 3D point map plate</span>
             </div>
@@ -1262,21 +1253,21 @@
 
           <div class="gallery-grid-2">
             <div class="figure-card" style="margin-bottom:0;">
-              <div class="zoomable-wrap" data-lightbox="assets/figures/gal_segmentation_dis.png" data-caption="High-resolution DINOv3-B segmentation across whole 5120×5120 URUR (14.0× over Exact FA2), 4K UAVid (5.4×), 2.5K DeepGlobe, Cityscapes, and equal-latency DIS-TE4 fine structures (2048 px MEROS r=8 in 8.1 ms vs. 1024 px Exact FA2 in 7.2 ms).">
+              <div class="zoomable-wrap" data-lightbox="assets/figures/gal_segmentation_dis.png" data-caption="High-resolution DINOv3-B segmentation across whole 5120×5120 URUR (14.0× over Exact FlashAttention-2), 4K UAVid (5.4×), 2.5K DeepGlobe, Cityscapes, and equal-latency DIS5K (DIS-TE4) fine structures (2048 px MEROS r=8 in 8.1 ms vs. 1024 px Exact FlashAttention-2 in 7.2 ms).">
                 <img src="assets/figures/gal_segmentation_dis.png" alt="Semantic segmentation and DIS-TE4 dichotomous segmentation qualitative gallery" />
                 <span class="zoom-badge">Click to zoom</span>
               </div>
               <p class="figure-caption">
-                <strong>Dense Segmentation &amp; DIS5K:</strong> Whole $5120^2$ URUR in 80&nbsp;ms (14.0<span class="mul-suf">&times;</span> faster than Exact FA2) and crisp equal-latency DIS-TE4 thin structures (8.1&nbsp;ms).
+                <strong>Dense Segmentation &amp; DIS5K:</strong> Whole $5120\times 5120$ URUR in 80&nbsp;ms (14.0<span class="mul-suf">&times;</span> faster than Exact FlashAttention-2) and crisp equal-latency DIS5K (DIS-TE4) thin structures (8.1&nbsp;ms).
               </p>
             </div>
             <div class="figure-card" style="margin-bottom:0;">
-              <div class="zoomable-wrap" data-lightbox="assets/figures/gal_vlm_hrbench.png" data-caption="HR-Bench 8K VLM visual reasoning: Reading small text on a golf bag in an 8K scene. Native resolution allocates 154 visual tokens vs. 20 tokens at 4 MP. MEROS r=8 + SparseVLM answers accurately in 2.35 s vs. 12.60 s for Exact FA2 (5.36× faster TTFT).">
+              <div class="zoomable-wrap" data-lightbox="assets/figures/gal_vlm_hrbench.png" data-caption="HR-Bench 8K VLM visual reasoning: Reading small text on a golf bag in an 8K scene. Native resolution allocates 154 visual tokens vs. 20 tokens at 4 MP. MEROS r=8 + SparseVLM answers accurately in 2.35 s vs. 12.60 s for Exact FlashAttention-2 (5.36× faster Time-to-First-Token).">
                 <img src="assets/figures/gal_vlm_hrbench.png" alt="HR-Bench 8K VLM reasoning examples comparing native resolution MEROS with 4MP downscaling" />
                 <span class="zoom-badge">Click to zoom</span>
               </div>
               <p class="figure-caption">
-                <strong>8K VLM Reasoning (HR-Bench):</strong> Native 8K gives small text 7.7<span class="mul-suf">&times;</span> more tokens (154 vs. 20) while MEROS + SparseVLM cuts TTFT 12.60 &rarr; 2.35&nbsp;s (5.36<span class="mul-suf">&times;</span>).
+                <strong>8K VLM Reasoning (HR-Bench):</strong> Native 8K gives small text 7.7<span class="mul-suf">&times;</span> more visual tokens (154 vs. 20 at 4&nbsp;MP) while MEROS + SparseVLM cuts Time-to-First-Token (TTFT) from 12.60&nbsp;s to 2.35&nbsp;s (5.36<span class="mul-suf">&times;</span> faster).
               </p>
             </div>
           </div>
@@ -1285,7 +1276,7 @@
     </section>
 
     <!-- ===================== 42-LINE PYTORCH REFERENCE ===================== -->
-    <section class="section" id="code">
+    <section class="section section--alt" id="code">
       <div class="container">
         <div class="section-header">
           <div class="section-kicker">Minimal Drop-In Implementation</div>
@@ -1306,7 +1297,7 @@
             <div class="code-chips">
               <span class="code-chip">SHA-256 per-cell pairs</span>
               <span class="code-chip">Nested r &isin; {8, 4, 2}</span>
-              <span class="code-chip">Drop-in SDPA</span>
+              <span class="code-chip">Drop-in PyTorch SDPA</span>
               <a href="https://github.com/CV-AC/MEROS" class="copy-btn" target="_blank" rel="noopener noreferrer" style="text-decoration:none;">GitHub &nearr;</a>
               <button class="copy-btn" id="copyCodeBtn">Copy Code</button>
             </div>
@@ -1317,12 +1308,12 @@
     </section>
 
     <!-- ===================== BIBTEX CITATION ===================== -->
-    <section class="section section--alt" id="bibtex" style="border-bottom:none;">
-      <div class="container" style="max-width:860px;">
-        <div class="section-header section-header--center">
+    <section class="section" id="bibtex" style="border-bottom:none;">
+      <div class="container">
+        <div class="section-header">
           <div class="section-kicker">Citation</div>
           <h2 class="section-title">Cite MEROS</h2>
-          <p class="section-lead">If you find MEROS useful in your research or high-resolution ViT deployment, please consider citing our work.</p>
+          <p class="section-lead">If you find MEROS useful in your research or high-resolution Vision Transformer deployment, please consider citing our work.</p>
         </div>
 
         <div class="bibtex-card">
@@ -1394,7 +1385,7 @@
   <!-- ===================== TOAST FEEDBACK ===================== -->
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-  <script src="assets/showcase/showcase_data.js?v=20261210f"></script>
-  <script src="app.js?v=20261210f"></script>
+  <script src="assets/showcase/showcase_data.js?v=20261211a"></script>
+  <script src="app.js?v=20261211a"></script>
 </body>
 </html>
