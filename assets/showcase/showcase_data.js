@@ -40,7 +40,7 @@ window.MEROS_SHOWCASE = {
     {
       "id": "depth",
       "label": "Depth",
-      "sub": "DepthAnything V2-L",
+      "sub": "Depth Anything V2-L",
       "cases": [
         "depth_anything_v2_l__div8k_plant",
         "depth_anything_v2_l__scaffold",
@@ -81,7 +81,7 @@ window.MEROS_SHOWCASE = {
       "refVal": "5.98× faster",
       "refSub": "1.11 s FA2 → 186 ms MEROS · Vanilla OOM",
       "inputUrl": "assets/showcase/dinov3_l__scaffold__iso_vanilla_1k/input.jpg",
-      "inputCaption": "Statue under scaffolding: DINOv3-L (1536×1024 Vanilla attention vs. 4608×3072 MEROS): Original input photograph (NVIDIA H200, BF16). 9.0× more pixels in 16% less time than Vanilla attention (221 ms vs 186 ms, NVIDIA H200, batch 1, BF16).",
+      "inputCaption": "Statue under scaffolding: DINOv3-L (1536×1024 Vanilla attention vs. 4608×3072 MEROS): Original input photograph (NVIDIA H200, BF16). 9.0× more pixels in 16% less time than Vanilla attention (221 ms vs. 186 ms, NVIDIA H200, batch 1, BF16).",
       "isSquare": false,
       "views": [
         {
@@ -98,7 +98,7 @@ window.MEROS_SHOWCASE = {
           "left": "assets/showcase/dinov3_l__scaffold__iso_vanilla_1k/sim2_left.jpg",
           "right": "assets/showcase/dinov3_l__scaffold__iso_vanilla_1k/sim2_right.jpg",
           "isZoom": false,
-          "desc": "Fine-grained query on the statue surface: MEROS cleanly separates the glowing masonry from every razor-thin dark scaffolding pipe in front."
+          "desc": "Fine-grained query on the statue surface: MEROS separates the glowing masonry from every fine dark scaffolding pipe in front."
         },
         {
           "id": "umap",
@@ -114,7 +114,7 @@ window.MEROS_SHOWCASE = {
           "left": "assets/showcase/dinov3_l__scaffold__iso_vanilla_1k/kmeans_left.png",
           "right": "assets/showcase/dinov3_l__scaffold__iso_vanilla_1k/kmeans_right.png",
           "isZoom": false,
-          "desc": "Unsupervised K-Means clustering directly on dense patch features: thin bars, trusses, and object parts emerge cleanly at high resolution."
+          "desc": "Unsupervised K-Means clustering directly on dense patch features: thin bars, trusses, and object parts resolve clearly at high resolution."
         },
         {
           "id": "sim_overlay",
@@ -168,7 +168,7 @@ window.MEROS_SHOWCASE = {
       "refVal": "7.13× faster",
       "refSub": "3.24 s FA2 → 455 ms MEROS · Vanilla OOM",
       "inputUrl": "assets/showcase/dinov3_l__seattle_night__iso_fa2_4k/input.jpg",
-      "inputCaption": "Space Needle at night: DINOv3-L (3840×2560 Exact FA2 vs. 6144×4096 MEROS): Original input photograph (NVIDIA H200, BF16). 2.6× more pixels in 20% less time than Exact FA2 (569 ms vs 455 ms, NVIDIA H200, batch 1, BF16).",
+      "inputCaption": "Space Needle at night: DINOv3-L (3840×2560 Exact FA2 vs. 6144×4096 MEROS): Original input photograph (NVIDIA H200, BF16). 2.6× more pixels in 20% less time than Exact FA2 (569 ms vs. 455 ms, NVIDIA H200, batch 1, BF16).",
       "isSquare": false,
       "views": [
         {
@@ -201,7 +201,7 @@ window.MEROS_SHOWCASE = {
           "left": "assets/showcase/dinov3_l__seattle_night__iso_fa2_4k/kmeans_left.png",
           "right": "assets/showcase/dinov3_l__seattle_night__iso_fa2_4k/kmeans_right.png",
           "isZoom": false,
-          "desc": "Unsupervised K-Means clustering directly on dense patch features: thin bars, trusses, and object parts emerge cleanly at high resolution."
+          "desc": "Unsupervised K-Means clustering on dense patch features: building facades, windows, and skyline structures separate clearly at high resolution."
         },
         {
           "id": "sim_overlay",
@@ -255,7 +255,7 @@ window.MEROS_SHOWCASE = {
       "refVal": "7.51× faster",
       "refSub": "5.12 s FA2 → 682 ms MEROS · Vanilla OOM",
       "inputUrl": "assets/showcase/dinov3_l__seattle_night__iso_vanilla_2k/input.jpg",
-      "inputCaption": "Space Needle at night: DINOv3-L (2304×1536 Vanilla attention vs. 6912×4608 MEROS): Original input photograph (NVIDIA H200, BF16). 9.0× more pixels in 27% less time than Vanilla attention (929 ms vs 682 ms, NVIDIA H200, batch 1, BF16).",
+      "inputCaption": "Space Needle at night: DINOv3-L (2304×1536 Vanilla attention vs. 6912×4608 MEROS): Original input photograph (NVIDIA H200, BF16). 9.0× more pixels in 27% less time than Vanilla attention (929 ms vs. 682 ms, NVIDIA H200, batch 1, BF16).",
       "isSquare": false,
       "views": [
         {
@@ -288,7 +288,7 @@ window.MEROS_SHOWCASE = {
           "left": "assets/showcase/dinov3_l__seattle_night__iso_vanilla_2k/kmeans_left.png",
           "right": "assets/showcase/dinov3_l__seattle_night__iso_vanilla_2k/kmeans_right.png",
           "isZoom": false,
-          "desc": "Unsupervised K-Means clustering directly on dense patch features: thin bars, trusses, and object parts emerge cleanly at high resolution."
+          "desc": "Unsupervised K-Means clustering on dense patch features: building facades, windows, and skyline structures separate clearly at high resolution."
         },
         {
           "id": "sim_overlay",
@@ -342,7 +342,7 @@ window.MEROS_SHOWCASE = {
       "refVal": "4.70× faster",
       "refSub": "388 ms FA2 → 82.4 ms MEROS · Vanilla OOM",
       "inputUrl": "assets/showcase/dinov3_l__div8k_plant__iso_vanilla_1k/input.jpg",
-      "inputCaption": "Industrial plant (DIV8K): DINOv3-L (1024×1024 Vanilla attention vs. 2816×2816 MEROS): Original input photograph (NVIDIA H200, BF16). 7.6× more pixels in 14% less time than Vanilla attention (96 ms vs 82 ms, NVIDIA H200, batch 1, BF16).",
+      "inputCaption": "Industrial plant (DIV8K): DINOv3-L (1024×1024 Vanilla attention vs. 2816×2816 MEROS): Original input photograph (NVIDIA H200, BF16). 7.6× more pixels in 14% less time than Vanilla attention (96 ms vs. 82 ms, NVIDIA H200, batch 1, BF16).",
       "isSquare": true,
       "views": [
         {
@@ -351,7 +351,7 @@ window.MEROS_SHOWCASE = {
           "left": "assets/showcase/dinov3_l__div8k_plant__iso_vanilla_1k/sim2_left.jpg",
           "right": "assets/showcase/dinov3_l__div8k_plant__iso_vanilla_1k/sim2_right.jpg",
           "isZoom": false,
-          "desc": "Fine-grained query on the steel catwalk (cyan dot): a blurry 1K blotch transforms into a laser-sharp blueprint of handrails, ladders, X-braces, and pipes."
+          "desc": "Fine-grained query on the steel catwalk (cyan dot): coarse 1K blocks resolve into distinct handrails, ladders, X-braces, and pipes."
         },
         {
           "id": "main",
@@ -375,7 +375,7 @@ window.MEROS_SHOWCASE = {
           "left": "assets/showcase/dinov3_l__div8k_plant__iso_vanilla_1k/kmeans_left.png",
           "right": "assets/showcase/dinov3_l__div8k_plant__iso_vanilla_1k/kmeans_right.png",
           "isZoom": false,
-          "desc": "Unsupervised K-Means clustering directly on dense patch features: thin bars, trusses, and object parts emerge cleanly at high resolution."
+          "desc": "Unsupervised K-Means clustering directly on dense patch features: thin bars, trusses, and object parts resolve clearly at high resolution."
         },
         {
           "id": "sim_overlay",
@@ -429,7 +429,7 @@ window.MEROS_SHOWCASE = {
       "refVal": "5.73× faster",
       "refSub": "1.04 s FA2 → 182 ms MEROS · Vanilla OOM",
       "inputUrl": "assets/showcase/dinov2_l__scaffold__iso_fa2_2k/input.jpg",
-      "inputCaption": "Statue under scaffolding: DINOv2-L (registers) (2688×1792 Exact FA2 vs. 4032×2688 MEROS): Original input photograph (NVIDIA H200, BF16). 2.2× more pixels in 20% less time than Exact FA2 (227 ms vs 182 ms, NVIDIA H200, batch 1, BF16).",
+      "inputCaption": "Statue under scaffolding: DINOv2-L (registers) (2688×1792 Exact FA2 vs. 4032×2688 MEROS): Original input photograph (NVIDIA H200, BF16). 2.2× more pixels in 20% less time than Exact FA2 (227 ms vs. 182 ms, NVIDIA H200, batch 1, BF16).",
       "isSquare": false,
       "views": [
         {
@@ -462,7 +462,7 @@ window.MEROS_SHOWCASE = {
           "left": "assets/showcase/dinov2_l__scaffold__iso_fa2_2k/kmeans_left.png",
           "right": "assets/showcase/dinov2_l__scaffold__iso_fa2_2k/kmeans_right.png",
           "isZoom": false,
-          "desc": "Unsupervised K-Means clustering directly on dense patch features: thin bars, trusses, and object parts emerge cleanly at high resolution."
+          "desc": "Unsupervised K-Means clustering directly on dense patch features: thin bars, trusses, and object parts resolve clearly at high resolution."
         },
         {
           "id": "sim_overlay",
@@ -516,7 +516,7 @@ window.MEROS_SHOWCASE = {
       "refVal": "8.09× faster",
       "refSub": "2.85 s FA2 → 353 ms MEROS · Vanilla OOM",
       "inputUrl": "assets/showcase/dinov3_b__seattle_night__iso_vanilla_2k/input.jpg",
-      "inputCaption": "Space Needle at night: DINOv3-B (2304×1536 Vanilla attention vs. 7680×5120 MEROS): Original input photograph (NVIDIA H200, BF16). 11.1× more pixels in 1% less time than Vanilla attention (355 ms vs 353 ms, NVIDIA H200, batch 1, BF16).",
+      "inputCaption": "Space Needle at night: DINOv3-B (2304×1536 Vanilla attention vs. 7680×5120 MEROS): Original input photograph (NVIDIA H200, BF16). 11.1× more pixels in 1% less time than Vanilla attention (355 ms vs. 353 ms, NVIDIA H200, batch 1, BF16).",
       "isSquare": false,
       "views": [
         {
@@ -533,7 +533,7 @@ window.MEROS_SHOWCASE = {
           "left": "assets/showcase/dinov3_b__seattle_night__iso_vanilla_2k/sim2_left.jpg",
           "right": "assets/showcase/dinov3_b__seattle_night__iso_vanilla_2k/sim2_right.jpg",
           "isZoom": false,
-          "desc": "Fine-grained query on a lit skyscraper at 7.7K (11.1× pixels): individual windows across the entire skyline emerge cleanly in equal forward time."
+          "desc": "Fine-grained query on a lit skyscraper at 7.7K (11.1× pixels): individual windows across the entire skyline resolve clearly in equal forward time."
         },
         {
           "id": "umap",
@@ -549,7 +549,7 @@ window.MEROS_SHOWCASE = {
           "left": "assets/showcase/dinov3_b__seattle_night__iso_vanilla_2k/kmeans_left.png",
           "right": "assets/showcase/dinov3_b__seattle_night__iso_vanilla_2k/kmeans_right.png",
           "isZoom": false,
-          "desc": "Unsupervised K-Means clustering directly on dense patch features: thin bars, trusses, and object parts emerge cleanly at high resolution."
+          "desc": "Unsupervised K-Means clustering on dense patch features: building facades, windows, and skyline structures separate clearly at high resolution."
         },
         {
           "id": "sim_overlay",
@@ -603,7 +603,7 @@ window.MEROS_SHOWCASE = {
       "refVal": "2.89× faster",
       "refSub": "730 ms Exact → 253 ms MEROS · 99.8% mask IoU",
       "inputUrl": "assets/showcase/sam_vit_h__uhrsd_003365__iso_encoder_2k/input.jpg",
-      "inputCaption": "Box-prompted SAM ViT-H, thin-structure object (UHRSD): Exact 2048 px vs. MEROS 2816 px: Original input photograph (NVIDIA H200, BF16). Same box prompt (GT bounding box). Image-encoder latency only, NVIDIA H200, batch 1, BF16 encoder. MEROS encodes 1.89x more pixels in 253 ms vs 254 ms; boundary IoU 0.633 -> 0.897, IoU 0.666 -> 0.977 at the original resolution.",
+      "inputCaption": "Box-prompted SAM ViT-H, thin-structure object (UHRSD): Exact 2048 px vs. MEROS 2816 px: Original input photograph (NVIDIA H200, BF16). Same box prompt (GT bounding box). Image-encoder latency only, NVIDIA H200, batch 1, BF16 encoder. MEROS encodes 1.89× more pixels in 253 ms vs. 254 ms; boundary IoU 0.633 → 0.897, IoU 0.666 → 0.977 at the original resolution.",
       "isSquare": false,
       "views": [
         {
@@ -620,7 +620,7 @@ window.MEROS_SHOWCASE = {
           "left": "assets/showcase/sam_vit_h__uhrsd_003365__iso_encoder_2k/alt_left.jpg",
           "right": "assets/showcase/sam_vit_h__uhrsd_003365__iso_encoder_2k/alt_right.jpg",
           "isZoom": false,
-          "desc": "Pixel-level error map vs. ground truth (or instance label map for AMG)."
+          "desc": "Pixel-level mask error map against ground truth."
         },
         {
           "id": "boundary",
@@ -636,7 +636,7 @@ window.MEROS_SHOWCASE = {
           "left": "assets/showcase/sam_vit_h__uhrsd_003365__iso_encoder_2k/zoom1_left.jpg",
           "right": "assets/showcase/sam_vit_h__uhrsd_003365__iso_encoder_2k/zoom1_right.jpg",
           "isZoom": true,
-          "desc": "Close-up crop highlighting razor-thin edges, spokes, and fine cutouts."
+          "desc": "Close-up crop showing fine boundary detail and thin structures."
         },
         {
           "id": "zoom2",
@@ -644,7 +644,7 @@ window.MEROS_SHOWCASE = {
           "left": "assets/showcase/sam_vit_h__uhrsd_003365__iso_encoder_2k/zoom2_left.jpg",
           "right": "assets/showcase/sam_vit_h__uhrsd_003365__iso_encoder_2k/zoom2_right.jpg",
           "isZoom": true,
-          "desc": "Close-up crop highlighting razor-thin edges, spokes, and fine cutouts."
+          "desc": "Close-up crop showing fine boundary detail and thin structures."
         }
       ],
       "thumb": "assets/showcase/sam_vit_h__uhrsd_003365__iso_encoder_2k/thumb.jpg",
@@ -674,7 +674,7 @@ window.MEROS_SHOWCASE = {
       "refVal": "2.89× faster",
       "refSub": "730 ms Exact → 253 ms MEROS · 99.2% mask IoU",
       "inputUrl": "assets/showcase/sam_vit_h__dis_bench__iso_encoder_2k/input.jpg",
-      "inputCaption": "Box-prompted SAM ViT-H, thin-structure object (DIS-VD): Exact 2048 px vs. MEROS 2816 px: Original input photograph (NVIDIA H200, BF16). Same box prompt (GT bounding box). Image-encoder latency only, NVIDIA H200, batch 1, BF16 encoder. MEROS encodes 1.89x more pixels in 253 ms vs 254 ms; boundary IoU 0.742 -> 0.915, IoU 0.778 -> 0.916 at the original resolution.",
+      "inputCaption": "Box-prompted SAM ViT-H, thin-structure object (DIS-VD): Exact 2048 px vs. MEROS 2816 px: Original input photograph (NVIDIA H200, BF16). Same box prompt (GT bounding box). Image-encoder latency only, NVIDIA H200, batch 1, BF16 encoder. MEROS encodes 1.89× more pixels in 253 ms vs. 254 ms; boundary IoU 0.742 → 0.915, IoU 0.778 → 0.916 at the original resolution.",
       "isSquare": false,
       "views": [
         {
@@ -691,7 +691,7 @@ window.MEROS_SHOWCASE = {
           "left": "assets/showcase/sam_vit_h__dis_bench__iso_encoder_2k/alt_left.jpg",
           "right": "assets/showcase/sam_vit_h__dis_bench__iso_encoder_2k/alt_right.jpg",
           "isZoom": false,
-          "desc": "Pixel-level error map vs. ground truth (or instance label map for AMG)."
+          "desc": "Pixel-level mask error map against ground truth."
         },
         {
           "id": "boundary",
@@ -699,7 +699,7 @@ window.MEROS_SHOWCASE = {
           "left": "assets/showcase/sam_vit_h__dis_bench__iso_encoder_2k/boundary_left.png",
           "right": "assets/showcase/sam_vit_h__dis_bench__iso_encoder_2k/boundary_right.png",
           "isZoom": false,
-          "desc": "Contour comparison against ground-truth object boundaries (cyan = GT, magenta = predicted) exposing thin spoke & lattice precision."
+          "desc": "Contour comparison against ground truth (cyan = GT, magenta = predicted) showing fine wrought-iron scrollwork and lattice boundaries."
         },
         {
           "id": "zoom1",
@@ -707,7 +707,7 @@ window.MEROS_SHOWCASE = {
           "left": "assets/showcase/sam_vit_h__dis_bench__iso_encoder_2k/zoom1_left.jpg",
           "right": "assets/showcase/sam_vit_h__dis_bench__iso_encoder_2k/zoom1_right.jpg",
           "isZoom": true,
-          "desc": "Close-up crop highlighting razor-thin edges, spokes, and fine cutouts."
+          "desc": "Close-up crop showing fine boundary detail and thin structures."
         },
         {
           "id": "zoom2",
@@ -715,7 +715,7 @@ window.MEROS_SHOWCASE = {
           "left": "assets/showcase/sam_vit_h__dis_bench__iso_encoder_2k/zoom2_left.jpg",
           "right": "assets/showcase/sam_vit_h__dis_bench__iso_encoder_2k/zoom2_right.jpg",
           "isZoom": true,
-          "desc": "Close-up crop highlighting razor-thin edges, spokes, and fine cutouts."
+          "desc": "Close-up crop showing fine boundary detail and thin structures."
         }
       ],
       "thumb": "assets/showcase/sam_vit_h__dis_bench__iso_encoder_2k/thumb.jpg",
@@ -743,9 +743,9 @@ window.MEROS_SHOWCASE = {
       "qualSub": "+0.113 Boundary IoU at equal/lower time",
       "refLabel": "Same-Res SAM @ 4096×4096",
       "refVal": "Official OOM",
-      "refSub": "Official Exact OOM (140 GB) · Chunked 2.86 s → 814 ms (3.52×)",
+      "refSub": "Official Exact OOM (141 GB) · Chunked 2.86 s → 814 ms (3.52×)",
       "inputUrl": "assets/showcase/sam_vit_h__dis_bicycle__iso_encoder_4k/input.jpg",
-      "inputCaption": "Box-prompted SAM ViT-H, thin-structure object (DIS-VD): Exact 3072 px vs. MEROS 4096 px: Original input photograph (NVIDIA H200, BF16). Same box prompt (GT bounding box). Image-encoder latency only, NVIDIA H200, batch 1, BF16 encoder. MEROS encodes 1.78x more pixels in 814 ms vs 963 ms; boundary IoU 0.704 -> 0.817, IoU 0.799 -> 0.915 at the original resolution.",
+      "inputCaption": "Box-prompted SAM ViT-H, thin-structure object (DIS-VD): Exact 3072 px vs. MEROS 4096 px: Original input photograph (NVIDIA H200, BF16). Same box prompt (GT bounding box). Image-encoder latency only, NVIDIA H200, batch 1, BF16 encoder. MEROS encodes 1.78× more pixels in 814 ms vs. 964 ms; boundary IoU 0.704 → 0.817, IoU 0.799 → 0.915 at the original resolution.",
       "isSquare": false,
       "views": [
         {
@@ -762,7 +762,7 @@ window.MEROS_SHOWCASE = {
           "left": "assets/showcase/sam_vit_h__dis_bicycle__iso_encoder_4k/alt_left.jpg",
           "right": "assets/showcase/sam_vit_h__dis_bicycle__iso_encoder_4k/alt_right.jpg",
           "isZoom": false,
-          "desc": "Pixel-level error map vs. ground truth (or instance label map for AMG)."
+          "desc": "Pixel-level mask error map against ground truth."
         },
         {
           "id": "boundary",
@@ -770,7 +770,7 @@ window.MEROS_SHOWCASE = {
           "left": "assets/showcase/sam_vit_h__dis_bicycle__iso_encoder_4k/boundary_left.png",
           "right": "assets/showcase/sam_vit_h__dis_bicycle__iso_encoder_4k/boundary_right.png",
           "isZoom": false,
-          "desc": "Contour comparison against ground-truth object boundaries (cyan = GT, magenta = predicted) exposing thin spoke & lattice precision."
+          "desc": "Contour comparison against ground truth (cyan = GT, magenta = predicted) highlighting thin spoke and lattice precision."
         },
         {
           "id": "zoom1",
@@ -778,7 +778,7 @@ window.MEROS_SHOWCASE = {
           "left": "assets/showcase/sam_vit_h__dis_bicycle__iso_encoder_4k/zoom1_left.jpg",
           "right": "assets/showcase/sam_vit_h__dis_bicycle__iso_encoder_4k/zoom1_right.jpg",
           "isZoom": true,
-          "desc": "Close-up crop highlighting razor-thin edges, spokes, and fine cutouts."
+          "desc": "Close-up crop highlighting fine edges, spokes, and cutouts."
         },
         {
           "id": "zoom2",
@@ -786,7 +786,7 @@ window.MEROS_SHOWCASE = {
           "left": "assets/showcase/sam_vit_h__dis_bicycle__iso_encoder_4k/zoom2_left.jpg",
           "right": "assets/showcase/sam_vit_h__dis_bicycle__iso_encoder_4k/zoom2_right.jpg",
           "isZoom": true,
-          "desc": "Close-up crop highlighting razor-thin edges, spokes, and fine cutouts."
+          "desc": "Close-up crop highlighting fine edges, spokes, and cutouts."
         }
       ],
       "thumb": "assets/showcase/sam_vit_h__dis_bicycle__iso_encoder_4k/thumb.jpg",
@@ -814,9 +814,9 @@ window.MEROS_SHOWCASE = {
       "qualSub": "+0.113 Boundary IoU at equal/lower time",
       "refLabel": "Same-Res SAM @ 4096×4096",
       "refVal": "Official OOM",
-      "refSub": "Official Exact OOM (140 GB) · Chunked 2.86 s → 814 ms (3.52×)",
+      "refSub": "Official Exact OOM (141 GB) · Chunked 2.86 s → 814 ms (3.52×)",
       "inputUrl": "assets/showcase/sam_vit_h__dis_sculpture__iso_encoder_4k/input.jpg",
-      "inputCaption": "Box-prompted SAM ViT-H, thin-structure object (DIS-VD): Exact 3072 px vs. MEROS 4096 px: Original input photograph (NVIDIA H200, BF16). Same box prompt (GT bounding box). Image-encoder latency only, NVIDIA H200, batch 1, BF16 encoder. MEROS encodes 1.78x more pixels in 814 ms vs 963 ms; boundary IoU 0.748 -> 0.861, IoU 0.765 -> 0.861 at the original resolution.",
+      "inputCaption": "Box-prompted SAM ViT-H, thin-structure object (DIS-VD): Exact 3072 px vs. MEROS 4096 px: Original input photograph (NVIDIA H200, BF16). Same box prompt (GT bounding box). Image-encoder latency only, NVIDIA H200, batch 1, BF16 encoder. MEROS encodes 1.78× more pixels in 814 ms vs. 964 ms; boundary IoU 0.748 → 0.861, IoU 0.765 → 0.861 at the original resolution.",
       "isSquare": false,
       "views": [
         {
@@ -833,7 +833,7 @@ window.MEROS_SHOWCASE = {
           "left": "assets/showcase/sam_vit_h__dis_sculpture__iso_encoder_4k/alt_left.jpg",
           "right": "assets/showcase/sam_vit_h__dis_sculpture__iso_encoder_4k/alt_right.jpg",
           "isZoom": false,
-          "desc": "Pixel-level error map vs. ground truth (or instance label map for AMG)."
+          "desc": "Pixel-level mask error map against ground truth."
         },
         {
           "id": "boundary",
@@ -841,7 +841,7 @@ window.MEROS_SHOWCASE = {
           "left": "assets/showcase/sam_vit_h__dis_sculpture__iso_encoder_4k/boundary_left.png",
           "right": "assets/showcase/sam_vit_h__dis_sculpture__iso_encoder_4k/boundary_right.png",
           "isZoom": false,
-          "desc": "Contour comparison against ground-truth object boundaries (cyan = GT, magenta = predicted) exposing thin spoke & lattice precision."
+          "desc": "Contour comparison against ground truth (cyan = GT, magenta = predicted) showing thin sculptural edges and interior cutouts."
         },
         {
           "id": "zoom1",
@@ -849,7 +849,7 @@ window.MEROS_SHOWCASE = {
           "left": "assets/showcase/sam_vit_h__dis_sculpture__iso_encoder_4k/zoom1_left.jpg",
           "right": "assets/showcase/sam_vit_h__dis_sculpture__iso_encoder_4k/zoom1_right.jpg",
           "isZoom": true,
-          "desc": "Close-up crop highlighting razor-thin edges, spokes, and fine cutouts."
+          "desc": "Close-up crop showing fine boundary detail and thin structures."
         },
         {
           "id": "zoom2",
@@ -857,7 +857,7 @@ window.MEROS_SHOWCASE = {
           "left": "assets/showcase/sam_vit_h__dis_sculpture__iso_encoder_4k/zoom2_left.jpg",
           "right": "assets/showcase/sam_vit_h__dis_sculpture__iso_encoder_4k/zoom2_right.jpg",
           "isZoom": true,
-          "desc": "Close-up crop highlighting razor-thin edges, spokes, and fine cutouts."
+          "desc": "Close-up crop showing fine boundary detail and thin structures."
         }
       ],
       "thumb": "assets/showcase/sam_vit_h__dis_sculpture__iso_encoder_4k/thumb.jpg",
@@ -887,7 +887,7 @@ window.MEROS_SHOWCASE = {
       "refVal": "2.44× faster",
       "refSub": "212 ms → 87 ms per 2K crop",
       "inputUrl": "assets/showcase/sam_vit_l__seattle_night__amg_iso_budget/input.jpg",
-      "inputCaption": "SAM ViT-L segment-everything, same encoder budget: Exact 5 crops vs. MEROS 21 crops: Original input photograph (NVIDIA H200, BF16). Equal image-encoder budget (NVIDIA H200, batch 1, BF16 encoder): Exact runs the official AMG crop pyramid 1+4 at 2048 px (1061 ms of encoder time), MEROS 1+4+16 at 1536 px (874 ms). iso_latency_ratio = total Exact / total MEROS encoder time; pixel_gain = total encoded pixels (crops x S^2) ratio. Masks: 585 -> 2374. Decoder / post-processing time is not part of the budget. Same AMG thresholds both sides; colours follow mask rank by area (same rule both sides).",
+      "inputCaption": "SAM ViT-L segment-everything, same encoder budget: Exact 5 crops vs. MEROS 21 crops: Original input photograph (NVIDIA H200, BF16). Equal image-encoder budget (NVIDIA H200, batch 1, BF16 encoder): Exact runs the official AMG crop pyramid 1+4 at 2048 px (1061 ms of encoder time), MEROS 1+4+16 at 1536 px (874 ms). iso_latency_ratio = total Exact / total MEROS encoder time; pixel_gain = total encoded pixels (crops x S^2) ratio. Masks: 585 → 2374. Decoder / post-processing time is not part of the budget. Same AMG thresholds both sides; colours follow mask rank by area (same rule both sides).",
       "isSquare": false,
       "views": [
         {
@@ -904,7 +904,7 @@ window.MEROS_SHOWCASE = {
           "left": "assets/showcase/sam_vit_l__seattle_night__amg_iso_budget/alt_left.png",
           "right": "assets/showcase/sam_vit_l__seattle_night__amg_iso_budget/alt_right.png",
           "isZoom": false,
-          "desc": "Pixel-level error map vs. ground truth (or instance label map for AMG)."
+          "desc": "Pixel-level mask error map against ground truth."
         },
         {
           "id": "boundary",
@@ -920,7 +920,7 @@ window.MEROS_SHOWCASE = {
           "left": "assets/showcase/sam_vit_l__seattle_night__amg_iso_budget/zoom1_left.jpg",
           "right": "assets/showcase/sam_vit_l__seattle_night__amg_iso_budget/zoom1_right.jpg",
           "isZoom": true,
-          "desc": "Close-up crop highlighting razor-thin edges, spokes, and fine cutouts."
+          "desc": "Close-up crop showing fine boundary detail and thin structures."
         },
         {
           "id": "zoom2",
@@ -928,76 +928,13 @@ window.MEROS_SHOWCASE = {
           "left": "assets/showcase/sam_vit_l__seattle_night__amg_iso_budget/zoom2_left.jpg",
           "right": "assets/showcase/sam_vit_l__seattle_night__amg_iso_budget/zoom2_right.jpg",
           "isZoom": true,
-          "desc": "Close-up crop highlighting razor-thin edges, spokes, and fine cutouts."
+          "desc": "Close-up crop showing fine boundary detail and thin structures."
         }
       ],
       "thumb": "assets/showcase/sam_vit_l__seattle_night__amg_iso_budget/thumb.jpg",
       "shortTitle": "Seattle AMG",
       "shortMeta": "SAM ViT-L · AMG",
       "chip": "4.1× masks",
-      "defaultView": "main"
-    },
-    "vitmatte_b__dragonfly": {
-      "id": "vitmatte_b__dragonfly",
-      "track": "matting",
-      "pill": "ViTMatte-B · Dragonfly Wings (−19% SAD)",
-      "backbone": "ViTMatte-B",
-      "gpu": "NVIDIA H200",
-      "lTitle": "Exact ViTMatte-B · 3072×2048",
-      "lSub": "456 ms · SAD 133.4",
-      "rTitle": "MEROS r=8 · 4608×3072",
-      "rSub": "378 ms · SAD 108.3 (−25.1)",
-      "resVal": "2.25× pixels",
-      "resSub": "3072×2048 → 4608×3072",
-      "timeVal": "456 ms → 378 ms",
-      "timeSub": "MEROS 1.21× faster on NVIDIA H200 (BF16)",
-      "qualLabel": "Alpha Matte Error (SAD ↓)",
-      "qualVal": "133.4 → 108.3",
-      "qualSub": "−25.1 SAD (19% lower error)",
-      "refLabel": "Same-Res Exact @ 4608×3072",
-      "refVal": "Exact OOM",
-      "refSub": "Official Exact OOM on 140 GB H200 · MEROS runs in 378 ms (14.7 GB)",
-      "inputUrl": "assets/showcase/vitmatte_b__dragonfly/input.jpg",
-      "inputCaption": "Dragonfly wings: ViTMatte-B (3072×2048 exact vs. 4608×3072 MEROS): Original input photograph (NVIDIA H200, BF16). 2.2x more pixels at equal or lower latency (456 vs 378 ms); SAD 133.39 -> 108.28.",
-      "isSquare": false,
-      "views": [
-        {
-          "id": "main",
-          "label": "Zoom: Error vs. GT (darker = better)",
-          "left": "assets/showcase/vitmatte_b__dragonfly/zoom_err_left.jpg",
-          "right": "assets/showcase/vitmatte_b__dragonfly/zoom_err_right.jpg",
-          "isZoom": true,
-          "desc": "Matched-speed native-resolution alpha matte & error comparison (MEROS preserves full global context)."
-        },
-        {
-          "id": "alt",
-          "label": "Full Error vs. GT",
-          "left": "assets/showcase/vitmatte_b__dragonfly/alt_left.jpg",
-          "right": "assets/showcase/vitmatte_b__dragonfly/alt_right.jpg",
-          "isZoom": false,
-          "desc": "Alternative baseline or full-frame alpha view at native resolution."
-        },
-        {
-          "id": "zoom1",
-          "label": "Zoom: Wing Veins Alpha",
-          "left": "assets/showcase/vitmatte_b__dragonfly/zoom1_left.jpg",
-          "right": "assets/showcase/vitmatte_b__dragonfly/zoom1_right.jpg",
-          "isZoom": true,
-          "desc": "Close-up crop of fine translucent strands, spray droplets, or lattice weave."
-        },
-        {
-          "id": "full",
-          "label": "Full Alpha Matte",
-          "left": "assets/showcase/vitmatte_b__dragonfly/main_left.jpg",
-          "right": "assets/showcase/vitmatte_b__dragonfly/main_right.jpg",
-          "isZoom": false,
-          "desc": "Close-up crop of fine translucent strands, spray droplets, or lattice weave."
-        }
-      ],
-      "thumb": "assets/showcase/vitmatte_b__dragonfly/thumb.jpg",
-      "shortTitle": "Dragonfly Wings",
-      "shortMeta": "ViTMatte-B · vs. 3K Exact",
-      "chip": "2.8× px",
       "defaultView": "main"
     },
     "vitmatte_b__spider_web": {
@@ -1019,9 +956,9 @@ window.MEROS_SHOWCASE = {
       "qualSub": "−53.8 SAD (32% lower error)",
       "refLabel": "Same-Res Exact @ 5120×3840",
       "refVal": "Exact OOM",
-      "refSub": "Official Exact OOM on 140 GB H200 · MEROS runs in 571 ms (19.6 GB)",
+      "refSub": "Official Exact OOM on 141 GB H200 · MEROS runs in 571 ms (19.6 GB)",
       "inputUrl": "assets/showcase/vitmatte_b__spider_web/input.jpg",
-      "inputCaption": "Spider web: ViTMatte-B (3072×2304 exact vs. 5120×3840 MEROS): Original input photograph (NVIDIA H200, BF16). 2.8x more pixels at equal or lower latency (581 vs 571 ms); SAD 167.76 -> 113.93.",
+      "inputCaption": "Spider web: ViTMatte-B (3072×2304 exact vs. 5120×3840 MEROS): Original input photograph (NVIDIA H200, BF16). 2.8× more pixels at equal or lower latency (581 vs. 571 ms); SAD 167.76 → 113.93.",
       "isSquare": false,
       "views": [
         {
@@ -1038,7 +975,7 @@ window.MEROS_SHOWCASE = {
           "left": "assets/showcase/vitmatte_b__spider_web/alt_left.jpg",
           "right": "assets/showcase/vitmatte_b__spider_web/alt_right.jpg",
           "isZoom": false,
-          "desc": "Alternative baseline or full-frame alpha view at native resolution."
+          "desc": "Full-frame alpha error map against ground truth (darker indicates lower error)."
         },
         {
           "id": "zoom1",
@@ -1046,7 +983,7 @@ window.MEROS_SHOWCASE = {
           "left": "assets/showcase/vitmatte_b__spider_web/zoom1_left.jpg",
           "right": "assets/showcase/vitmatte_b__spider_web/zoom1_right.jpg",
           "isZoom": true,
-          "desc": "Close-up crop of fine translucent strands, spray droplets, or lattice weave."
+          "desc": "Close-up crop of the web hub showing translucent silk strands."
         },
         {
           "id": "full",
@@ -1054,7 +991,7 @@ window.MEROS_SHOWCASE = {
           "left": "assets/showcase/vitmatte_b__spider_web/main_left.jpg",
           "right": "assets/showcase/vitmatte_b__spider_web/main_right.jpg",
           "isZoom": false,
-          "desc": "Close-up crop of fine translucent strands, spray droplets, or lattice weave."
+          "desc": "Full-frame native-resolution alpha matte comparison."
         }
       ],
       "thumb": "assets/showcase/vitmatte_b__spider_web/thumb.jpg",
@@ -1066,7 +1003,7 @@ window.MEROS_SHOWCASE = {
     "depth_anything_v2_l__div8k_plant": {
       "id": "depth_anything_v2_l__div8k_plant",
       "track": "depth",
-      "pill": "DepthAnything V2-L · Industrial Plant (2.25× px)",
+      "pill": "Depth Anything V2-L · Industrial Plant (2.25× px)",
       "backbone": "Depth Anything V2-L",
       "gpu": "NVIDIA H200",
       "lTitle": "Exact FlashAttention-2 (FA2) · 2240×2240",
@@ -1084,7 +1021,7 @@ window.MEROS_SHOWCASE = {
       "refVal": "4.70× faster",
       "refSub": "1.18 s FA2 → 251 ms MEROS · Vanilla OOM",
       "inputUrl": "assets/showcase/depth_anything_v2_l__div8k_plant/input.jpg",
-      "inputCaption": "Industrial plant: Depth Anything V2-L (2240×2240 exact FA2 vs. 3360×3360 MEROS): Original input photograph (NVIDIA H200, BF16). 2.2x more pixels at equal or lower latency (277 vs 251 ms).",
+      "inputCaption": "Industrial plant: Depth Anything V2-L (2240×2240 Exact FA2 vs. 3360×3360 MEROS): Original input photograph (NVIDIA H200, BF16). 2.2× more pixels at equal or lower latency (277 vs. 251 ms).",
       "isSquare": false,
       "views": [
         {
@@ -1138,14 +1075,14 @@ window.MEROS_SHOWCASE = {
       ],
       "thumb": "assets/showcase/depth_anything_v2_l__div8k_plant/thumb.jpg",
       "shortTitle": "Industrial Plant",
-      "shortMeta": "DepthAnything V2-L",
+      "shortMeta": "Depth Anything V2-L",
       "chip": "2.3× px",
       "defaultView": "main"
     },
     "depth_anything_v2_l__scaffold": {
       "id": "depth_anything_v2_l__scaffold",
       "track": "depth",
-      "pill": "DepthAnything V2-L · Scaffolding (1.21× faster)",
+      "pill": "Depth Anything V2-L · Scaffolding (1.21× faster)",
       "backbone": "Depth Anything V2-L",
       "gpu": "NVIDIA H200",
       "lTitle": "Exact FlashAttention-2 (FA2) · 2016×1344",
@@ -1163,7 +1100,7 @@ window.MEROS_SHOWCASE = {
       "refVal": "3.09× faster",
       "refSub": "255 ms FA2 → 82.5 ms MEROS",
       "inputUrl": "assets/showcase/depth_anything_v2_l__scaffold/input.jpg",
-      "inputCaption": "Statue under scaffolding: Depth Anything V2-L (2016×1344 exact FA2 vs. 2688×1792 MEROS): Original input photograph (NVIDIA H200, BF16). 1.8x more pixels at equal or lower latency (100 vs 83 ms).",
+      "inputCaption": "Statue under scaffolding: Depth Anything V2-L (2016×1344 Exact FA2 vs. 2688×1792 MEROS): Original input photograph (NVIDIA H200, BF16). 1.8× more pixels at equal or lower latency (100 vs. 83 ms).",
       "isSquare": false,
       "views": [
         {
@@ -1180,7 +1117,7 @@ window.MEROS_SHOWCASE = {
           "left": "assets/showcase/depth_anything_v2_l__scaffold/relief_left.jpg",
           "right": "assets/showcase/depth_anything_v2_l__scaffold/relief_right.jpg",
           "isZoom": false,
-          "desc": "Shaded 3D depth relief highlighting fine geometric sharpness across ladders, trusses, and railings."
+          "desc": "Shaded 3D depth relief highlighting fine geometric sharpness across scaffolding pipes, clamps, and statue contours."
         },
         {
           "id": "normals",
@@ -1217,14 +1154,14 @@ window.MEROS_SHOWCASE = {
       ],
       "thumb": "assets/showcase/depth_anything_v2_l__scaffold/thumb.jpg",
       "shortTitle": "Scaffolding",
-      "shortMeta": "DepthAnything V2-L",
+      "shortMeta": "Depth Anything V2-L",
       "chip": "1.8× px",
       "defaultView": "main"
     },
     "depth_anything_v2_l__seattle_night": {
       "id": "depth_anything_v2_l__seattle_night",
       "track": "depth",
-      "pill": "DepthAnything V2-L · Space Needle (4K)",
+      "pill": "Depth Anything V2-L · Space Needle (4K)",
       "backbone": "Depth Anything V2-L",
       "gpu": "NVIDIA H200",
       "lTitle": "Exact FlashAttention-2 (FA2) · 2688×1792",
@@ -1242,7 +1179,7 @@ window.MEROS_SHOWCASE = {
       "refVal": "4.69× faster",
       "refSub": "1.09 s FA2 → 233 ms MEROS · Vanilla OOM",
       "inputUrl": "assets/showcase/depth_anything_v2_l__seattle_night/input.jpg",
-      "inputCaption": "Space Needle at night: Depth Anything V2-L (2688×1792 exact FA2 vs. 4032×2688 MEROS): Original input photograph (NVIDIA H200, BF16). 2.2x more pixels at equal or lower latency (253 vs 233 ms).",
+      "inputCaption": "Space Needle at night: Depth Anything V2-L (2688×1792 Exact FA2 vs. 4032×2688 MEROS): Original input photograph (NVIDIA H200, BF16). 2.2× more pixels at equal or lower latency (253 vs. 233 ms).",
       "isSquare": false,
       "views": [
         {
@@ -1259,7 +1196,7 @@ window.MEROS_SHOWCASE = {
           "left": "assets/showcase/depth_anything_v2_l__seattle_night/relief_left.jpg",
           "right": "assets/showcase/depth_anything_v2_l__seattle_night/relief_right.jpg",
           "isZoom": false,
-          "desc": "Shaded 3D depth relief highlighting fine geometric sharpness across ladders, trusses, and railings."
+          "desc": "Shaded 3D depth relief highlighting fine geometric detail across the Space Needle spire and skyline buildings."
         },
         {
           "id": "normals",
@@ -1296,7 +1233,7 @@ window.MEROS_SHOWCASE = {
       ],
       "thumb": "assets/showcase/depth_anything_v2_l__seattle_night/thumb.jpg",
       "shortTitle": "Space Needle 4K",
-      "shortMeta": "DepthAnything V2-L",
+      "shortMeta": "Depth Anything V2-L",
       "chip": "2.3× px",
       "defaultView": "main"
     },
@@ -1338,7 +1275,7 @@ window.MEROS_SHOWCASE = {
           "left": "assets/showcase/dinov3_b__uavid__seq18_000800__iso_fa2/small_left.jpg",
           "right": "assets/showcase/dinov3_b__uavid__seq18_000800__iso_fa2/small_right.jpg",
           "isZoom": false,
-          "desc": "Moving cars (cyan) and static cars (magenta) highlighted over grayscale 4K drone imagery: individual distant vehicles separate cleanly."
+          "desc": "Moving cars (cyan) and static cars (magenta) highlighted over grayscale 4K drone imagery: individual distant vehicles remain distinct."
         },
         {
           "id": "alt",
@@ -1409,7 +1346,7 @@ window.MEROS_SHOWCASE = {
           "left": "assets/showcase/dinov3_b__uavid__seq18_000100__iso_vanilla/small_left.jpg",
           "right": "assets/showcase/dinov3_b__uavid__seq18_000100__iso_vanilla/small_right.jpg",
           "isZoom": false,
-          "desc": "Moving cars (cyan) and static cars (magenta) highlighted over grayscale 4K drone imagery: individual distant vehicles separate cleanly."
+          "desc": "Moving cars (cyan) and static cars (magenta) highlighted over grayscale 4K drone imagery: individual distant vehicles remain distinct."
         },
         {
           "id": "alt",
@@ -1480,7 +1417,7 @@ window.MEROS_SHOWCASE = {
           "left": "assets/showcase/dinov3_b__uavid__seq18_000100__iso_fa2/small_left.jpg",
           "right": "assets/showcase/dinov3_b__uavid__seq18_000100__iso_fa2/small_right.jpg",
           "isZoom": false,
-          "desc": "Moving cars (cyan) and static cars (magenta) highlighted over grayscale 4K drone imagery: individual distant vehicles separate cleanly."
+          "desc": "Moving cars (cyan) and static cars (magenta) highlighted over grayscale 4K drone imagery: individual distant vehicles remain distinct."
         },
         {
           "id": "alt",
@@ -1551,7 +1488,7 @@ window.MEROS_SHOWCASE = {
           "left": "assets/showcase/dinov3_b__uavid__seq16_000000__iso_vanilla/small_left.jpg",
           "right": "assets/showcase/dinov3_b__uavid__seq16_000000__iso_vanilla/small_right.jpg",
           "isZoom": false,
-          "desc": "Moving cars (cyan) and static cars (magenta) highlighted over grayscale 4K drone imagery: individual distant vehicles separate cleanly."
+          "desc": "Moving cars (cyan) and static cars (magenta) highlighted over grayscale 4K drone imagery: individual distant vehicles remain distinct."
         },
         {
           "id": "alt",
@@ -1600,12 +1537,12 @@ window.MEROS_SHOWCASE = {
       "timeSub": "MEROS 2.09× faster than MEMatte-B (NVIDIA H200)",
       "qualLabel": "Alpha Matte Error (SAD ↓)",
       "qualVal": "428.2 → 87.4",
-      "qualSub": "−340.8 SAD (4.9× lower error · crystal-clear splash)",
+      "qualSub": "−340.8 SAD (4.9× lower error · sharp glass & splash)",
       "refLabel": "Same-Res Exact ViTMatte-B",
       "refVal": "2.29× faster",
       "refSub": "174 ms Exact (SAD 85.8) → 75.7 ms MEROS (SAD 87.4)",
       "inputUrl": "assets/showcase/vitmatte_b__beer_splash/input.jpg",
-      "inputCaption": "AIM-500 Beer Glass Splash (1080×1620): MEMatte-B blows out the transparent mug & splash (SAD 428.2 in 158 ms), while ViTMatte-B + MEROS r=8 preserves every glass facet & droplet (SAD 87.4 in 75.7 ms, 2.09× faster than MEMatte-B and 2.29× faster than Exact ViTMatte-B).",
+      "inputCaption": "AIM-500 Beer Glass Splash (1080×1620): MEMatte-B loses alpha detail across the transparent mug and splash (SAD 428.2 in 158 ms), while ViTMatte-B + MEROS r=8 preserves the glass facets and droplets (SAD 87.4 in 75.7 ms; 2.09× faster than MEMatte-B, 2.29× faster than Exact ViTMatte-B).",
       "isSquare": false,
       "isPortrait": true,
       "views": [
@@ -1615,7 +1552,7 @@ window.MEROS_SHOWCASE = {
           "left": "assets/showcase/vitmatte_b__beer_splash/main_left.jpg",
           "right": "assets/showcase/vitmatte_b__beer_splash/main_right.jpg",
           "isZoom": false,
-          "desc": "Matched-speed native-resolution alpha matte & error comparison (MEROS preserves full global context)."
+          "desc": "Same-resolution alpha matte comparison against trained MEMatte-B (MEROS runs 2.09× faster with 4.9× lower SAD)."
         },
         {
           "id": "alt",
@@ -1626,7 +1563,7 @@ window.MEROS_SHOWCASE = {
           "lTitle": "MEMatte-S · 1080×1620",
           "lSub": "86.8 ms · SAD 287.3",
           "rSub": "75.7 ms · SAD 87.4",
-          "desc": "Alternative baseline or full-frame alpha view at native resolution."
+          "desc": "Same-resolution alpha matte comparison against trained MEMatte-S (86.8 ms vs. 75.7 ms MEROS)."
         },
         {
           "id": "zoom1",
@@ -1634,7 +1571,7 @@ window.MEROS_SHOWCASE = {
           "left": "assets/showcase/vitmatte_b__beer_splash/zoom1_left.jpg",
           "right": "assets/showcase/vitmatte_b__beer_splash/zoom1_right.jpg",
           "isZoom": true,
-          "desc": "Close-up crop of fine translucent strands, spray droplets, or lattice weave."
+          "desc": "Close-up crop of the glass mug rim and liquid splash droplets."
         }
       ],
       "thumb": "assets/showcase/vitmatte_b__beer_splash/thumb.jpg",
@@ -1664,7 +1601,7 @@ window.MEROS_SHOWCASE = {
       "refVal": "2.31× faster",
       "refSub": "175 ms Exact (SAD 28.5) → 75.7 ms MEROS (SAD 28.5)",
       "inputUrl": "assets/showcase/vitmatte_b__wicker_chair/input.jpg",
-      "inputCaption": "AIM-500 Wicker Lattice Chair (1080×1619): MEMatte-B clogs the wicker backrest with opaque white artifacts (SAD 45.8 in 149 ms), while ViTMatte-B + MEROS r=8 matches Exact ViTMatte-B (SAD 28.5 vs. 28.5) in 75.7 ms (1.97× faster than MEMatte-B, 2.31× faster than Exact).",
+      "inputCaption": "AIM-500 Wicker Lattice Chair (1080×1619): MEMatte-B fills open wicker cutouts with opaque artifacts (SAD 45.8 in 149 ms), while ViTMatte-B + MEROS r=8 matches Exact ViTMatte-B (SAD 28.5 vs. 28.5) in 75.7 ms (1.97× faster than MEMatte-B, 2.31× faster than Exact).",
       "isSquare": false,
       "isPortrait": true,
       "views": [
@@ -1674,7 +1611,7 @@ window.MEROS_SHOWCASE = {
           "left": "assets/showcase/vitmatte_b__wicker_chair/zoom1_left.jpg",
           "right": "assets/showcase/vitmatte_b__wicker_chair/zoom1_right.jpg",
           "isZoom": true,
-          "desc": "Matched-speed native-resolution alpha matte & error comparison (MEROS preserves full global context)."
+          "desc": "Close-up crop of the wicker backrest lattice against trained MEMatte-B (MEROS runs 1.97× faster and matches Exact SAD)."
         },
         {
           "id": "alt",
@@ -1712,7 +1649,7 @@ window.MEROS_SHOWCASE = {
       "refVal": "2.89× faster",
       "refSub": "730 ms Exact → 253 ms MEROS · 99.6% mask IoU",
       "inputUrl": "assets/showcase/sam_vit_h__uhrsd_002111__iso_encoder_2k/input.jpg",
-      "inputCaption": "Box-prompted SAM ViT-H, wildlife group (UHRSD): Exact 2048 px vs. MEROS 2816 px: Original input photograph (NVIDIA H200, BF16). Same GT bounding box prompt. MEROS encodes 1.89x more pixels in 253 ms vs. 254 ms, recovering both bear cubs (Boundary IoU 0.527 -> 0.804, mask IoU 0.699 -> 0.966).",
+      "inputCaption": "Box-prompted SAM ViT-H, wildlife group (UHRSD): Exact 2048 px vs. MEROS 2816 px: Original input photograph (NVIDIA H200, BF16). Same GT bounding box prompt. MEROS encodes 1.89× more pixels in 253 ms vs. 254 ms, recovering both bear cubs (Boundary IoU 0.527 → 0.804, mask IoU 0.699 → 0.966).",
       "isSquare": false,
       "views": [
         {
@@ -1729,7 +1666,7 @@ window.MEROS_SHOWCASE = {
           "left": "assets/showcase/sam_vit_h__uhrsd_002111__iso_encoder_2k/alt_left.jpg",
           "right": "assets/showcase/sam_vit_h__uhrsd_002111__iso_encoder_2k/alt_right.jpg",
           "isZoom": false,
-          "desc": "Pixel-level error vs. ground truth (green = correct foreground, red = missed pixels; both cubs flip from red to green)."
+          "desc": "Pixel-level mask error map against ground truth."
         },
         {
           "id": "boundary",
@@ -1745,7 +1682,7 @@ window.MEROS_SHOWCASE = {
           "left": "assets/showcase/sam_vit_h__uhrsd_002111__iso_encoder_2k/zoom1_left.jpg",
           "right": "assets/showcase/sam_vit_h__uhrsd_002111__iso_encoder_2k/zoom1_right.jpg",
           "isZoom": true,
-          "desc": "Close-up crop of the rear bear cub: Exact SAM misses it almost entirely while MEROS recovers the full silhouette."
+          "desc": "Close-up crop showing fine boundary detail and thin structures."
         },
         {
           "id": "zoom2",
@@ -1753,7 +1690,7 @@ window.MEROS_SHOWCASE = {
           "left": "assets/showcase/sam_vit_h__uhrsd_002111__iso_encoder_2k/zoom2_left.jpg",
           "right": "assets/showcase/sam_vit_h__uhrsd_002111__iso_encoder_2k/zoom2_right.jpg",
           "isZoom": true,
-          "desc": "Close-up crop of the front bear cub: MEROS captures the head, body, and paws cleanly at equal latency."
+          "desc": "Close-up crop showing fine boundary detail and thin structures."
         }
       ],
       "thumb": "assets/showcase/sam_vit_h__uhrsd_002111__iso_encoder_2k/thumb.jpg",

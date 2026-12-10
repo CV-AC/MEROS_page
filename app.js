@@ -7,10 +7,11 @@
   "use strict";
 
   const MUL = '<span class="mul">&times;</span>';
+  const MUL_SUF = '<span class="mul-suf">&times;</span>';
   function fmtX(str) {
     return String(str)
       .replace(/(\d[\d.,]*)×(\d[\d.,]*)/g, `<span class="nowrap">$1${MUL}$2</span>`)
-      .replace(/(\d[\d.,]*)×/g, `<span class="nowrap">$1${MUL}</span>`)
+      .replace(/(\d[\d.,]*)×/g, `<span class="nowrap">$1${MUL_SUF}</span>`)
       .replace(/×/g, MUL);
   }
 
@@ -67,16 +68,20 @@
   window.addEventListener("scroll", onScroll, { passive: true });
   onScroll();
 
-  /* -------------------- Placeholder Links (Paper / Code) -------------------- */
-  document.querySelectorAll("[data-placeholder]").forEach((el) => {
-    el.addEventListener("click", (e) => {
-      const href = el.getAttribute("href");
-      if (!href || href === "#") {
-        e.preventDefault();
-        showToast(el.getAttribute("data-placeholder"));
-      }
+  /* -------------------- Hero Intro Video Play Overlay -------------------- */
+  const heroVideo = document.getElementById("heroIntroVideo");
+  const heroPlayBtn = document.getElementById("heroVideoPlayBtn");
+  if (heroVideo && heroPlayBtn) {
+    const syncHeroPlay = () => {
+      heroPlayBtn.classList.toggle("is-hidden", !heroVideo.paused && !heroVideo.ended);
+    };
+    heroPlayBtn.addEventListener("click", () => {
+      heroVideo.play().catch(() => {});
     });
-  });
+    heroVideo.addEventListener("play", syncHeroPlay);
+    heroVideo.addEventListener("pause", syncHeroPlay);
+    heroVideo.addEventListener("ended", syncHeroPlay);
+  }
 
   /* -------------------- Fullscreen Lightbox -------------------- */
   const lightbox = document.getElementById("lightbox");
@@ -223,16 +228,16 @@
     const titleEl = document.getElementById("heroSpeedTitle");
     if (titleEl) {
       if (base === "vanilla") {
-        titleEl.innerHTML = `MEROS Attention is up to <span class="accent-num" style="color:#d8b4fe;">${peakStr}${MUL}</span> Faster than Vanilla Attention`;
+        titleEl.innerHTML = `MEROS Attention is up to <span class="accent-num" style="color:#d8b4fe;">${peakStr}${MUL_SUF}</span> Faster than Vanilla Attention`;
       } else if (base === "fa4") {
-        titleEl.innerHTML = `MEROS Attention is up to <span class="accent-num" style="color:#5eead4;">${peakStr}${MUL}</span> Faster than Exact FA4`;
+        titleEl.innerHTML = `MEROS Attention is up to <span class="accent-num" style="color:#5eead4;">${peakStr}${MUL_SUF}</span> Faster than FlashAttention-4`;
       } else {
-        titleEl.innerHTML = `MEROS Attention is up to <span class="accent-num">${peakStr}${MUL}</span> Faster than Exact FA2`;
+        titleEl.innerHTML = `MEROS Attention is up to <span class="accent-num">${peakStr}${MUL_SUF}</span> Faster than FlashAttention-2`;
       }
     }
 
     const W = 540, H = 312;
-    const padL = 58, padR = 10;
+    const padL = 66, padR = 10;
     const barTop = 26, barBottom = 224;
     const barAreaH = barBottom - barTop;
 
@@ -244,7 +249,7 @@
 
     const plotW = W - padL - padR;
     const colStep = plotW / 5;
-    const barW = 58;
+    const barW = 56;
     const yBar = (v) => barBottom - (v / maxY) * barAreaH;
     const xCenter = (i) => padL + colStep * (i + 0.5);
 
@@ -333,14 +338,17 @@
       s += `<text x="${cx.toFixed(1)}" y="${barBottom + 18}" text-anchor="middle" fill="${hiLabel ? "#ffffff" : "#cbd5e1"}" font-size="11.5" font-weight="${hiLabel ? "700" : "600"}" font-family="JetBrains Mono, monospace">${HERO_OP_DATA.labels[i]}</text>`;
     });
 
+    // Resolution axis label on the left of 1K..8K
+    s += `<text x="${padL - 9}" y="${barBottom + 18}" text-anchor="end" fill="#94a3b8" font-size="9.5" font-weight="600" font-family="Inter, sans-serif">Resolution</text>`;
+
     // Clean, minimal Relative Error Sub-Track (left axis label, zero clutter inside box)
     const trackY = 258;
     const trackH = 48;
     s += `<text x="${padL - 9}" y="${trackY + 21}" text-anchor="end" fill="#5eead4" font-size="9.5" font-weight="600" font-family="JetBrains Mono, monospace">Relative<tspan x="${padL - 9}" dy="12.5">Error</tspan></text>`;
     s += `<rect x="${padL}" y="${trackY}" width="${plotW}" height="${trackH}" rx="10" fill="rgba(15, 23, 42, 0.58)" stroke="rgba(45, 212, 191, 0.22)" stroke-width="1"/>`;
 
-    const sparkTop = trackY + 24;
-    const sparkBot = trackY + 40;
+    const sparkTop = trackY + 26;
+    const sparkBot = trackY + 41;
     const eMax = errs[0] * 1.08;
     const ePts = errs.map((e, i) => {
       const ex = xCenter(i);
@@ -389,7 +397,7 @@
       fa2S: 18.433,
       vanS: null,
       oomAtS: 0.35,
-      oomSub: "Quadratic 262k×262k attention exceeds 180 GB VRAM",
+      oomSub: "Quadratic 262k×262k attention exceeds 288 GB VRAM",
       speedupVsFa2: "19.1×",
       cos: "> 0.995",
       defaultPace: 1.0
@@ -416,7 +424,7 @@
       fa2S: 1.272,
       vanS: null,
       oomAtS: 0.09,
-      oomSub: "Quadratic 65k×65k attention exceeds 180 GB VRAM",
+      oomSub: "Quadratic 65k×65k attention exceeds 288 GB VRAM",
       speedupVsFa2: "11.3×",
       cos: "0.993",
       defaultPace: 0.2,
@@ -528,8 +536,8 @@
       els.fa2.meta.innerHTML = fmtX(`DINOv3-L · ${p.tokens}`);
       els.van.meta.innerHTML = fmtX(`Explicit QKᵀ · ${p.tokens}`);
       els.meros.badge.innerHTML = fmtX(p.vanS ? `5.3× vs. FA2 · 48.2× vs. Vanilla` : `${p.speedupVsFa2} faster than FA2`);
-      els.fa2.badge.innerHTML = fmtX(p.vanS ? `Same map · 5.3× slower` : `Same map · ${p.speedupVsFa2} slower`);
-      els.van.badge.innerHTML = fmtX(`Same map · 48.2× slower`);
+      els.fa2.badge.innerHTML = fmtX(p.vanS ? `Near-exact map · 5.3× slower` : `Near-exact map · ${p.speedupVsFa2} slower`);
+      els.van.badge.innerHTML = fmtX(`Exact reference · 48.2× slower`);
       els.van.oomSub.innerHTML = fmtX(p.oomSub);
       updatePaceBtn();
     }
@@ -563,7 +571,7 @@
       if (mDone) {
         const waitLeft = Math.max(0, maxS - t);
         els.meros.note.textContent = waitLeft > 0.004
-          ? `Done! Waiting +${fmtVal(t - p.merosS, msMode)}`
+          ? `Finished · waiting +${fmtVal(t - p.merosS, msMode)}`
           : `Saved ${fmtVal(maxS - p.merosS, msMode)} per image`;
       } else {
         els.meros.note.textContent = `Target: ${fmtVal(p.merosS, msMode)}`;
@@ -577,7 +585,7 @@
       els.fa2.stat.textContent = fDone ? `DONE · ${fmtVal(p.fa2S, msMode)}` : `${Math.floor(fPct)}%`;
       els.fa2.time.textContent = fmtVal(Math.min(t, p.fa2S), msMode);
       els.fa2.note.textContent = fDone
-        ? `Identical feature map`
+        ? `Exact reference map`
         : `Target: ${fmtVal(p.fa2S, msMode)}`;
 
       // Lane 3: Vanilla Exact Attention
@@ -609,16 +617,16 @@
       if (allDone) {
         if (p.vanS === null) {
           els.verdictText.innerHTML = fmtX(
-            `<strong>Nearly identical dense DINOv3-L features with negligible difference:</strong> MEROS r=8 finishes in <strong>${fmtVal(p.merosS, msMode)}</strong> vs. FlashAttention-2 in <strong>${fmtVal(p.fa2S, msMode)}</strong> (${p.speedupVsFa2} faster on ${p.gpu}), while Vanilla Attention runs out of memory.`
+            `<strong>Near-exact DINOv3-L features (cos ${p.cos}):</strong> MEROS r=8 finishes in <strong>${fmtVal(p.merosS, msMode)}</strong> vs. <strong>${fmtVal(p.fa2S, msMode)}</strong> for Exact FA2 (${p.speedupVsFa2} faster, ${p.gpu}); Vanilla hits OOM.`
           );
         } else {
           els.verdictText.innerHTML = fmtX(
-            `<strong>Nearly identical dense DINOv3-L features with negligible difference:</strong> At 2K (${p.gpu}), MEROS r=8 finishes in <strong>21 ms</strong> vs. 111 ms FlashAttention-2 (5.3×) and <strong>1,003 ms</strong> Vanilla Attention (48.2×), before Vanilla hits OOM at 4K+.`
+            `<strong>Near-exact DINOv3-L features (cos 0.993):</strong> At 2K (${p.gpu}), MEROS r=8 takes <strong>21 ms</strong> vs. 111 ms FA2 (5.3×) and 1,003 ms Vanilla (48.2×); Vanilla OOMs at 4K+.`
           );
         }
       } else if (mDone && fDone && p.vanS) {
         els.verdictText.innerHTML = fmtX(
-          `<strong>MEROS (21 ms) and FlashAttention-2 (111 ms) are done.</strong> Vanilla Attention is still crawling at ${Math.floor(vPct)}% (${fmtVal(t, true)} / 1,003 ms) on ${p.gpu}.`
+          `<strong>MEROS (21 ms) and FlashAttention-2 (111 ms) are finished.</strong> Vanilla Attention is still running at ${Math.floor(vPct)}% (${fmtVal(t, true)} / 1,003 ms) on ${p.gpu}.`
         );
       } else if (mDone) {
         els.verdictText.innerHTML = fmtX(
@@ -1486,7 +1494,7 @@
       } else if (labState.weightOn) {
         wPill.textContent = `Far Weight: ×${labState.r} (+${Math.log(labState.r).toFixed(3)})`;
       } else {
-        wPill.textContent = "Weight Dropped: ×1 (Biased!)";
+        wPill.textContent = "Weight Dropped: ×1 (Biased)";
       }
     }
 
@@ -1499,11 +1507,17 @@
 
     if (footEl) {
       if (labState.geom === "window") {
-        footEl.innerHTML = `Dropping the far field loses <strong>${exactFarPct.toFixed(1)}%</strong> of DINOv3-B's attention mass for <em>${realQ.label}</em>. Click any white query dot to test other tokens.`;
+        footEl.innerHTML = `Dropping the far field discards <strong>${exactFarPct.toFixed(1)}%</strong> of DINOv3-B attention mass for <em>${realQ.label}</em>. Click any white query dot on the canvas to test other tokens.`;
       } else if (labState.r > 1 && !labState.weightOn) {
-        footEl.innerHTML = `<strong>Weight &times;${labState.r} dropped:</strong> Far mass collapses to <strong>${(ratio * 100).toFixed(1)}%</strong> of true mass! On this Cow image, dropping &times;8 raises median feature error <strong>17${MUL}</strong> (0.0058 &rarr; <strong>0.0987</strong>).`;
+        footEl.innerHTML = `<strong>Weight &times;${labState.r} omitted:</strong> Estimated far mass drops to <strong>${(ratio * 100).toFixed(1)}%</strong> of exact. At $r=8$ on this 2K cow photo, omitting the unbiased Horvitz&ndash;Thompson weight raises median feature error <strong>17${MUL_SUF}</strong> (0.0058 &rarr; <strong>0.0987</strong>).`;
       } else {
-        footEl.innerHTML = `This live draw recovers <strong>${(ratio * 100).toFixed(1)}%</strong> of true far mass across 1,008 real far cells (unbiased mean = 100%). Real Cow median feature error: <strong>1&minus;cos = 0.0058</strong> vs. <strong>0.0987</strong> without &times;8.`;
+        footEl.innerHTML = `Live draw recovers <strong>${(ratio * 100).toFixed(1)}%</strong> of exact far mass across 1,008 distant cells (unbiased mean 100%). On this 2K cow photo, $r=8$ median error is <strong>1&minus;cos = 0.0058</strong> vs. <strong>0.0987</strong> without the &times;8 far weight.`;
+      }
+      if (typeof window.renderMathInElement === "function") {
+        window.renderMathInElement(footEl, {
+          delimiters: [{ left: "$", right: "$", display: false }],
+          throwOnError: false
+        });
       }
     }
   }
@@ -1539,11 +1553,11 @@
 
     const isNarrow = gridSize < 380;
     const realQ = cowAttnData ? cowAttnData.queries[labState.queryId] : null;
-    const gPct = realQ ? ` (${(realQ.globalMass * 100).toFixed(1)}%)` : "";
+    const gPct = realQ ? ` · ${(realQ.globalMass * 100).toFixed(1)}%` : "";
     ctx.fillStyle = "#007a60";
     ctx.font = isNarrow ? "700 10px Inter, sans-serif" : "700 11px Inter, sans-serif";
     ctx.textBaseline = "middle";
-    ctx.fillText(isNarrow ? "Globals G (×1):" : `Global Tokens G (×1 exact)${gPct}:`, gridLeft + 10, 12 + globalBarH / 2);
+    ctx.fillText(isNarrow ? "Globals G (×1):" : `Global Tokens G (×1 exact${gPct}):`, gridLeft + 10, 12 + globalBarH / 2);
 
     const gTokens = ["CLS", "R1", "R2", "R3", "R4"];
     const chipW = isNarrow ? 25 : 29;
@@ -1708,22 +1722,22 @@
     const hudH = 26;
     const hudY = gridTop + gridSize - hudH - 8;
 
-    // Left HUD: Active mode & real Cow metric
+    // Left HUD: Active mode & real 2K metric
     let leftHudText = "";
     if (labState.mode === "feature") {
       leftHudText = (labState.r > 1 && (!labState.weightOn || labState.geom === "window"))
-        ? "DINOv3 UMAP (Unweighted · 1−cos = 0.0987)"
-        : (labState.r === 1 ? "DINOv3 UMAP (Exact FA2)" : "DINOv3 UMAP (MEROS r=8 · 1−cos = 0.0058)");
+        ? "2K UMAP (Unweighted r=8 · 1−cos = 0.0987)"
+        : (labState.r === 1 ? "2K UMAP (Exact FA2)" : "2K UMAP (Precomputed r=8 · 1−cos = 0.0058)");
     } else if (labState.mode === "attention") {
       leftHudText = `DINOv3-B L11 H2 Attn · ${realQ ? realQ.label : "Cow Ear"}`;
     } else {
       leftHudText = (labState.r > 1 && (!labState.weightOn || labState.geom === "window"))
-        ? "Error 1−cos: 0.0987 (17× higher without ×r!)"
-        : "Error 1−cos: 0.0058 (near-zero with MEROS ×r)";
+        ? "r=8 Error (1−cos): 0.0987 (17× higher without ×8)"
+        : "r=8 Error (1−cos): 0.0058 (unbiased with ×8)";
     }
 
     ctx.font = "600 10.5px 'JetBrains Mono', monospace";
-    const lw = Math.min(gridSize * 0.63, ctx.measureText(leftHudText).width + 16);
+    const lw = Math.min(gridSize * 0.65, ctx.measureText(leftHudText).width + 16);
     ctx.fillStyle = "rgba(15, 23, 42, 0.84)";
     roundRect(ctx, gridLeft + 8, hudY, lw, hudH, 7);
     ctx.fill();
@@ -1731,7 +1745,7 @@
     ctx.textBaseline = "middle";
     ctx.fillText(leftHudText, gridLeft + 16, hudY + hudH / 2 + 0.5, lw - 14);
 
-    // Right HUD: Signature MEROS Weight Tag!
+    // Right HUD: Active Far Weight Tag
     let rightHudText = "";
     let rightBg = "rgba(201, 74, 34, 0.94)";
     if (labState.geom === "window") {
@@ -1743,7 +1757,7 @@
     } else if (labState.weightOn) {
       rightHudText = `Weight ×${labState.r} (+log ${labState.r})`;
     } else {
-      rightHudText = "Weight ×1 (BIASED)";
+      rightHudText = "Weight ×1 (Biased)";
       rightBg = "rgba(185, 28, 28, 0.94)";
     }
     ctx.font = "700 10.5px 'JetBrains Mono', monospace";
@@ -1888,12 +1902,12 @@
     const svg = document.getElementById("labScalingSvg");
     if (!svg) return;
     const W = 420, H = 144;
-    const padL = 40, padR = 18, padT = 14, padB = 24;
+    const padL = 48, padR = 18, padT = 14, padB = 24;
     const plotW = W - padL - padR;
     const plotH = H - padT - padB;
     const maxY = 0.20;
 
-    const xOf = (idx) => padL + (idx / (CURVE_RES.length - 1)) * plotW;
+    const xOf = (idx) => padL + 12 + (idx / (CURVE_RES.length - 1)) * (plotW - 12);
     const yOf = (val) => padT + plotH - (Math.min(val, maxY) / maxY) * plotH;
 
     let html = "";
@@ -1903,6 +1917,7 @@
       html += `<text x="${padL - 6}" y="${(y + 3.5).toFixed(1)}" text-anchor="end" fill="#64748b" font-size="9.5" font-family="JetBrains Mono, monospace">${tick.toFixed(2)}</text>`;
     });
 
+    html += `<text x="${padL - 6}" y="${H - 6}" text-anchor="end" fill="#64748b" font-weight="600" font-size="9" font-family="Inter, sans-serif">Res.</text>`;
     CURVE_LABELS.forEach((lbl, idx) => {
       const x = xOf(idx);
       const isAct = CURVE_RES[idx] === labState.res;
@@ -1950,10 +1965,10 @@
 
     if (labState.geom === "window") {
       html += `<rect x="${padL + 10}" y="${padT + 14}" width="${plotW - 20}" height="34" rx="6" fill="rgba(185,28,28,0.09)" stroke="rgba(185,28,28,0.38)"/>`;
-      html += `<text x="${padL + plotW / 2}" y="${padT + 35}" text-anchor="middle" fill="#b91c1c" font-size="10.8" font-weight="700" font-family="Inter, sans-serif">Local-only (NATTEN) error GROWS with resolution: .153 → .685</text>`;
+      html += `<text x="${padL + plotW / 2}" y="${padT + 35}" text-anchor="middle" fill="#b91c1c" font-size="10.6" font-weight="700" font-family="Inter, sans-serif">Local-only (NATTEN) error grows with resolution: .153 → .685</text>`;
     } else if (labState.r > 1 && !labState.weightOn) {
       html += `<rect x="${padL + 10}" y="${padT + 14}" width="${plotW - 20}" height="34" rx="6" fill="rgba(185,28,28,0.09)" stroke="rgba(185,28,28,0.38)"/>`;
-      html += `<text x="${padL + plotW / 2}" y="${padT + 35}" text-anchor="middle" fill="#b91c1c" font-size="10.8" font-weight="700" font-family="Inter, sans-serif">Without weight ×r, error GROWS with resolution: .394 → .874</text>`;
+      html += `<text x="${padL + plotW / 2}" y="${padT + 35}" text-anchor="middle" fill="#b91c1c" font-size="10.6" font-weight="700" font-family="Inter, sans-serif">Without weight ×r, error grows with resolution: .394 → .874</text>`;
     }
 
     svg.innerHTML = html;
@@ -1968,7 +1983,7 @@
 
     const legendW = document.getElementById("labLegendWeight");
     if (legendW) {
-      legendW.textContent = labState.geom === "window" ? "×0" : (labState.r === 1 ? "×1" : (labState.weightOn ? `×${labState.r}` : "×1!"));
+      legendW.textContent = labState.geom === "window" ? "×0" : (labState.r === 1 ? "×1" : (labState.weightOn ? `×${labState.r}` : "×1 biased"));
     }
 
     let keysRead, logitHtml, weightSub, speedHtml, speedSub, errText, errSub, explainer;
@@ -1984,8 +1999,8 @@
       speedHtml = fmtX(nattenSpd);
       speedSub = "NATTEN local window vs. Exact FA2";
       errText = nattenErr;
-      errSub = "Error WORSENS as image grows!";
-      explainer = `<strong>Why local-only windows collapse:</strong> Dropping the far field discards 72&ndash;90% of attention mass. On 6K ETH3D depth, NATTEN AbsRel explodes from 3.26% to <strong>23.12%</strong>, and UAVid segmentation loses up to <strong>19.4 mIoU</strong>.`;
+      errSub = "Error increases with image resolution";
+      explainer = `<strong>Why local-only windows degrade:</strong> Dropping the far field discards 72&ndash;90% of attention mass in pretrained ViTs. On 6K ETH3D depth, NATTEN AbsRel rises from 3.26% to <strong>23.12%</strong>, and UAVid loses up to <strong>19.4 mIoU</strong>.`;
       document.getElementById("labKeysReduce").textContent = `Only ${((keysRead / exactKeys) * 100).toFixed(1)}% of keys (far field lost)`;
     } else if (labState.r === 1) {
       keysRead = exactKeys;
@@ -1995,39 +2010,39 @@
       speedSub = "Exact FlashAttention-2 baseline";
       errText = "0.002";
       errSub = "BF16 numerical precision vs. FP32";
-      explainer = `<strong>Exact FlashAttention-2 ($r=1$):</strong> Every query reads all ${exactKeys.toLocaleString()} keys with weight &times;1. Setting $r=1$ in MEROS recovers exact softmax attention identically.`;
+      explainer = `<strong>Exact FlashAttention-2 ($r=1$):</strong> Every query evaluates all ${exactKeys.toLocaleString()} keys with unit weight &times;1 and zero logit shift. Setting $r=1$ in MEROS recovers exact dense softmax attention across all local, global, and distant image tokens.`;
       document.getElementById("labKeysReduce").textContent = `100% of ${exactKeys.toLocaleString()} keys read`;
     } else if (!labState.weightOn) {
       isBadState = true;
       keysRead = Math.round(L + G + (N - L) / labState.r);
       const reduce = (exactKeys / keysRead).toFixed(2);
       logitHtml = "&times;1 (+0.000)";
-      weightSub = `Missing +${Math.log(labState.r).toFixed(3)} Horvitz–Thompson shift!`;
+      weightSub = `Missing +${Math.log(labState.r).toFixed(3)} Horvitz–Thompson bias`;
       speedHtml = fmtX(m.spdFa2[labState.r].toFixed(m.spdFa2[labState.r] >= 10 ? 1 : 2) + "×");
       speedSub = fmtX(`Same kernel speed, but ${((1 - 1 / labState.r) * 100).toFixed(0)}% far mass lost`);
       const unwErr = { 1024: ".394", 2048: ".479", 4096: ".874", 8192: ">.90" }[labState.res];
       errText = unwErr;
-      errSub = "DINOv3-B unweighted error (Table 8a): grows with resolution!";
-      explainer = `<strong>Why MEROS's weight &times;${labState.r} (+log ${labState.r}) is indispensable:</strong> Without scaling sampled far keys by $r=${labState.r}$, the local tile dominates the softmax denominator, dropping Cityscapes mIoU by <strong>&minus;7.61</strong> and inflating Cow feature error <strong>17&times;</strong> (switch to <em>Error 1&minus;cos</em> above!).`;
+      errSub = "Unweighted DINOv3-B L6 error on DIV8K (grows with res)";
+      explainer = `<strong>Effect of omitting weight &times;${labState.r} (+log ${labState.r}):</strong> Without reweighting sampled far keys by $r=${labState.r}$, the local tile dominates softmax, cutting Cityscapes mIoU by <strong>7.61</strong> and raising 2K feature error <strong>17&times;</strong> (inspect <em>Error (1&minus;cos)</em> at left).`;
       document.getElementById("labKeysReduce").innerHTML = fmtX(`${reduce}× fewer than ${exactKeys.toLocaleString()}`);
     } else {
       keysRead = Math.round(L + G + (N - L) / labState.r);
       const reduce = (exactKeys / keysRead).toFixed(2);
       const logVal = "+" + Math.log(labState.r).toFixed(3);
       logitHtml = `&times;${labState.r} (${logVal})`;
-      weightSub = `Unbiased Horvitz–Thompson (r=${labState.r})`;
+      weightSub = `Unbiased Horvitz–Thompson (r = ${labState.r})`;
       speedHtml = fmtX(m.spdFa2[labState.r].toFixed(m.spdFa2[labState.r] >= 10 ? 1 : 2) + "×");
       speedSub = fmtX(`DINOv3-B L6 on B300 (${m.spdFa4[labState.r].toFixed(1)}× vs. FA4)`);
       errText = m.err[labState.r].toFixed(3);
       errSub = labState.geom === "random"
-        ? "Higher MSE than reflected pairs (Prop. 2)"
+        ? "Reflected-pair error shown; unpaired has higher MSE"
         : "Measured DINOv3-B L6 on DIV8K";
 
       const pairsPerCell = 8 / labState.r;
       if (labState.geom === "meros") {
-        explainer = `<strong>Reflected pairs + signature weight &times;${labState.r}:</strong> Each of the ${((N - L) / 16).toLocaleString()} far 4&times;4 cells keeps <strong>${pairsPerCell}</strong> center-reflected pair${pairsPerCell > 1 ? "s" : ""} weighted by $+\\ln(${labState.r}) = ${logVal}$. Linear trends cancel inside every cell while the exact 256-key tile anchors the denominator.`;
+        explainer = `<strong>Reflected pairs + Horvitz&ndash;Thompson weight &times;${labState.r}:</strong> Each of the ${((N - L) / 16).toLocaleString()} far 4&times;4 cells keeps <strong>${pairsPerCell}</strong> opposite pair${pairsPerCell > 1 ? "s" : ""} via a $+\\log ${labState.r} = ${logVal}$ bias, cancelling linear gradients while the exact 256-key tile anchors the normalization.`;
       } else {
-        explainer = `<strong>Simple random sampling (weight &times;${labState.r}, no reflection):</strong> Keeps ${16 / labState.r} independent keys per cell with weight $r=${labState.r}$. Still unbiased, but fails to cancel linear spatial trends across each cell (Proposition 2).`;
+        explainer = `<strong>Simple random sampling (weight &times;${labState.r}, no reflection):</strong> Keeps ${16 / labState.r} independent keys per distant cell with weight $r=${labState.r}$. Still unbiased, but leaves linear spatial gradients uncancelled inside each cell, increasing variance.`;
       }
       document.getElementById("labKeysReduce").innerHTML = fmtX(`${reduce}× fewer than ${exactKeys.toLocaleString()}`);
     }
@@ -2055,7 +2070,7 @@
           ? "Exact (×1)"
           : labState.weightOn
             ? `Unbiased (+log ${labState.r})`
-            : "BIASED (×1)";
+            : "Biased (×1)";
     document.getElementById("labGeomTag").textContent =
       labState.geom === "meros"
         ? "Cancels affine trends"
@@ -2255,7 +2270,7 @@
     const rName = ["r=2", "r=4", "r=8"][bbState.rIdx];
     const baseName = bbState.base === "fa2" ? "Exact FlashAttention-2 (FA2)" : "Exact FlashAttention-4 (FA4)";
     document.getElementById("backboneChartSub").innerHTML = fmtX(
-      `Whole-backbone speedup of MEROS ${rName} over ${baseName} at ${bbState.res} resolution (${minVal.toFixed(minVal >= 10 ? 1 : 2)}× – ${maxVal.toFixed(maxVal >= 10 ? 1 : 2)}×). Faster than ${bbState.base.toUpperCase()} on all 14 backbones.`
+      `Whole-backbone speedup of MEROS ${rName} over ${baseName} at ${bbState.res} resolution (${minVal.toFixed(minVal >= 10 ? 1 : 2)}–${maxVal.toFixed(maxVal >= 10 ? 1 : 2)}×). Faster than ${bbState.base.toUpperCase()} on all 14 backbones.`
     );
 
     bbBarsEl.innerHTML = rows
@@ -2381,7 +2396,7 @@
   // VLM TTFT Breakdown (Table 23 / tab:supp_vlm_time verbatim from main.tex)
   const VLM_TTFT = [
     { name: "Exact FlashAttention-2", enc: 10.83, pre: 1.76, total: 12.60, speed: "1.00×", hi: false, pruned: false },
-    { name: "SparseVLM (post-enc)", enc: 10.83, pre: 0.46, total: 11.30, speed: "1.11×", hi: false, pruned: true },
+    { name: "SparseVLM (post-encoder)", enc: 10.83, pre: 0.46, total: 11.30, speed: "1.11×", hi: false, pruned: true },
     { name: "Exact FlashAttention-4", enc: 3.23, pre: 1.77, total: 5.01, speed: "2.51×", hi: false, pruned: false },
     { name: "MEROS r=8", enc: 1.88, pre: 1.77, total: 3.66, speed: "3.45×", hi: true, pruned: false },
     { name: "MEROS r=8 + SparseVLM", enc: 1.89, pre: 0.46, total: 2.35, speed: "5.36×", hi: true, pruned: true }
@@ -2397,10 +2412,10 @@
         <div class="ttft-row ${r.hi ? "ttft-row--highlight" : ""}">
           <div class="ttft-name">${r.name}</div>
           <div class="ttft-track">
-            <div class="ttft-seg-enc" style="width:${encW.toFixed(1)}%">${r.enc >= 1.5 ? r.enc.toFixed(2) + "s" : ""}</div>
-            <div class="ttft-seg-pre ${r.pruned ? "ttft-seg-pre--pruned" : ""}" style="width:${preW.toFixed(1)}%">${r.pre >= 1.0 ? r.pre.toFixed(2) + "s" : ""}</div>
+            <div class="ttft-seg-enc" style="width:${encW.toFixed(1)}%">${r.enc >= 1.5 ? r.enc.toFixed(2) + " s" : ""}</div>
+            <div class="ttft-seg-pre ${r.pruned ? "ttft-seg-pre--pruned" : ""}" style="width:${preW.toFixed(1)}%">${r.pre >= 1.0 ? r.pre.toFixed(2) + " s" : ""}</div>
           </div>
-          <div class="ttft-total">${r.total.toFixed(2)}s (${fmtX(r.speed)})</div>
+          <div class="ttft-total">${r.total.toFixed(2)} s (${fmtX(r.speed)})</div>
         </div>`;
     }).join("");
   }
@@ -2428,7 +2443,7 @@
       rTitle: "MEROS r=8 · Native 6K",
       rSub: "AbsRel 3.46% · 2.03 s (6.8× vs. FA2)",
       pill: "6.8× vs. Exact FA2 · 2.4× faster than i-clustered",
-      meta: "<strong>ETH3D Pipes (6048×4032, 129k tokens, MoGe-3 ViT-G):</strong> i-clustered runs 2.4× slower than MEROS (4.91 s vs. 2.03 s) and washes out ceiling ducts and wall pipes (AbsRel 5.09%). MEROS r=8 matches Exact FA2 (3.44% in 13.71 s) at <strong>3.46% AbsRel</strong>.",
+      meta: "<strong>ETH3D Pipes (6048×4032, 129k tokens, MoGe-3 ViT-G):</strong> i-clustered runs 2.4× slower than MEROS (4.91 s vs. 2.03 s) and washes out ceiling ducts and thin wall pipes (AbsRel 5.09%). MEROS r=8 reproduces Exact FA2 geometry (3.44% in 13.71 s) at <strong>3.46% AbsRel</strong> in 2.03 s on NVIDIA H200.",
       lefts: {
         iclust: { img: "assets/sliders/depth/eth5_moge_iclust.jpg", title: "i-clustered · Native 6K", sub: "AbsRel 5.09% · 4.91 s (2.8× vs. FA2)" },
         exact:  { img: "assets/sliders/depth/eth5_moge_exact.jpg",  title: "Exact FlashAttention-2 · Native 6K", sub: "AbsRel 3.44% · 13.71 s" },
@@ -2440,7 +2455,7 @@
       rTitle: "MEROS r=8 · Native 6K",
       rSub: "AbsRel 2.37% · 2.03 s (6.8× vs. FA2)",
       pill: "6.8× vs. Exact FA2 · 2.4× faster than i-clustered",
-      meta: "<strong>ETH3D Corridor (6048×4032, 129k tokens, MoGe-3 ViT-G):</strong> i-clustered runs 2.4× slower (4.91 s) and dissolves the overhead pipes and hanging conduit box (AbsRel 4.25%). MEROS r=8 preserves hallway perspective and ceiling geometry at <strong>2.37% AbsRel</strong> (Exact FA2: 2.51% in 13.71 s).",
+      meta: "<strong>ETH3D Corridor (6048×4032, 129k tokens, MoGe-3 ViT-G):</strong> i-clustered runs 2.4× slower (4.91 s) and blurs the overhead pipes and hanging conduit box (AbsRel 4.25%). MEROS r=8 preserves hallway perspective and ceiling geometry at <strong>2.37% AbsRel</strong> in 2.03 s (Exact FA2: 2.51% in 13.71 s).",
       lefts: {
         iclust: { img: "assets/sliders/depth/eth8_moge_iclust.jpg", title: "i-clustered · Native 6K", sub: "AbsRel 4.25% · 4.91 s (2.8× vs. FA2)" },
         exact:  { img: "assets/sliders/depth/eth8_moge_exact.jpg",  title: "Exact FlashAttention-2 · Native 6K", sub: "AbsRel 2.51% · 13.71 s" },
@@ -2452,7 +2467,7 @@
       rTitle: "MEROS r=8 · Native 6K",
       rSub: "AbsRel 4.63% · 0.74 s (7.3× vs. FA2)",
       pill: "7.3× vs. Exact FA2 · 2.8× faster than i-clustered",
-      meta: "<strong>ETH3D Pipes (6048×4032, 129k tokens, Depth Anything V2-L):</strong> i-clustered runs 2.8× slower than MEROS (2.08 s vs. 0.74 s) and blurs the pipes and valves into fog (AbsRel 8.43%). MEROS r=8 keeps every pipe edge sharp at <strong>4.63% AbsRel</strong> (Exact FA2: 4.32% in 5.43 s).",
+      meta: "<strong>ETH3D Pipes (6048×4032, 129k tokens, Depth Anything V2-L):</strong> i-clustered runs 2.8× slower than MEROS (2.08 s vs. 0.74 s) and oversmooths the pipes and valves (AbsRel 8.43%). MEROS r=8 keeps every pipe edge sharp at <strong>4.63% AbsRel</strong> in 0.74 s on NVIDIA H200 (Exact FA2: 4.32% in 5.43 s).",
       lefts: {
         iclust: { img: "assets/sliders/depth/eth5_dav2_iclust.jpg", title: "i-clustered · Native 6K", sub: "AbsRel 8.43% · 2.08 s (2.6× vs. FA2)" },
         exact:  { img: "assets/sliders/depth/eth5_dav2_exact.jpg",  title: "Exact FlashAttention-2 · Native 6K", sub: "AbsRel 4.32% · 5.43 s" },
@@ -2464,7 +2479,7 @@
       rTitle: "MEROS r=8 · Native 3K",
       rSub: "AbsRel 3.29% · 85 ms (3.7× vs. FA2)",
       pill: "3.7× vs. Exact FA2 · 4.9× faster than i-clustered",
-      meta: "<strong>Middlebury Playtable (2724×1848, Depth Anything V2-L):</strong> i-clustered takes 414 ms (slower than Exact FA2 at 315 ms) and blurs the wire mesh basket and tabletop toys (AbsRel 4.81%). MEROS r=8 runs in <strong>85 ms</strong> (4.9× faster than i-clustered) at <strong>3.29% AbsRel</strong>.",
+      meta: "<strong>Middlebury Playtable (2724×1848, Depth Anything V2-L):</strong> i-clustered takes 414 ms (slower than Exact FA2 at 315 ms) and blurs the wire mesh basket and tabletop toys (AbsRel 4.81%). MEROS r=8 runs in <strong>85 ms</strong> (4.9× faster than i-clustered) at <strong>3.29% AbsRel</strong> vs. 3.63% Exact FA2 on H200.",
       lefts: {
         iclust: { img: "assets/sliders/depth/mid13_dav2_iclust.jpg", title: "i-clustered · Native 3K", sub: "AbsRel 4.81% · 414 ms (0.8× vs. FA2)" },
         exact:  { img: "assets/sliders/depth/mid13_dav2_exact.jpg",  title: "Exact FlashAttention-2 · Native 3K", sub: "AbsRel 3.63% · 315 ms" },
@@ -2520,7 +2535,7 @@
       rTitle: "MEROS r=8 · Native 6K",
       rSub: "1.54 s (5.0× vs. chunked) · |SAD|: 4.6",
       pill: "5.0× vs. Chunked Exact · Zero OOM",
-      meta: "<strong>Transparent-460 Spiderweb (6000×4000, ViTMatte-B):</strong> Original ViTMatte-B OOMs on 288 GB B300; downscaling to 2048 px blurs silk filaments (|SAD| to Exact = 346.9). MEROS r=8 runs natively in <strong>1.54 s</strong> vs. 7.72 s chunked exact (<strong>5.0× faster</strong>), staying within <strong>4.6 SAD</strong> of Exact.",
+      meta: "<strong>Transparent-460 Spiderweb (6000×4000, ViTMatte-B):</strong> Original ViTMatte-B hits OOM on a 288 GB B300; downscaling to 2048 px blurs fine silk threads (|SAD| to Exact = 346.9). MEROS r=8 runs natively in <strong>1.54 s</strong> vs. 7.72 s chunked exact (<strong>5.0×</strong>), within <strong>4.6 SAD</strong> of exact attention.",
       lefts: {
         exact_down2048: { img: "assets/sliders/matting/web_exact_down2048.jpg", title: "Exact @ ↓2048 px", sub: "0.18 s · |SAD| to Exact: 346.9" },
         exact_sdpa:     { img: "assets/sliders/matting/web_exact_sdpa.jpg",     title: "Exact Native (Chunked)", sub: "7.72 s (Original ViTMatte OOM)" },
@@ -2697,6 +2712,6 @@ def meros_attention(q, k, v, rows, cols, r, idx, g):
     });
   }
 
-  wireCopy("copyCodeBtn", () => PYTORCH_RAW, "Copied PyTorch Code!");
-  wireCopy("copyBibtexBtn", () => (document.getElementById("bibtexText")?.textContent || "").trim(), "Copied BibTeX!");
+  wireCopy("copyCodeBtn", () => PYTORCH_RAW, "Copied PyTorch code");
+  wireCopy("copyBibtexBtn", () => (document.getElementById("bibtexText")?.textContent || "").trim(), "Copied BibTeX");
 })();
