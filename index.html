@@ -16,7 +16,7 @@
   <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
   <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" crossorigin="anonymous"></script>
 
-  <link rel="stylesheet" href="styles.css?v=20261210c" />
+  <link rel="stylesheet" href="styles.css?v=20261210d" />
 </head>
 <body>
   <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
@@ -141,9 +141,9 @@
             <div class="metric-sub">Faster than Exact FA2 at 8K on B300 (<span class="nowrap">8.4<span class="mul">&times;</span></span> vs. FA4); up to <span class="nowrap">20.2<span class="mul">&times;</span></span> whole-ViT.</div>
           </div>
           <div class="metric-card" style="--card-accent: var(--local);">
-            <div class="metric-value">0.07<span class="metric-unit">mIoU drop</span></div>
-            <div class="metric-label">Near-Lossless Accuracy</div>
-            <div class="metric-sub">Median across 7 ViTs; matches exact depth, matting, 3D, and 8K VLMs.</div>
+            <div class="metric-value">&approx;&thinsp;Exact<span class="metric-unit">accuracy</span></div>
+            <div class="metric-label">Near-Lossless Across 6 Tasks</div>
+            <div class="metric-sub">Within 0.07 mIoU on 7 ViTs; matches exact 6K depth, matting, 3D, and VLMs.</div>
           </div>
           <div class="metric-card" style="--card-accent: var(--global);">
             <div class="metric-value">&frac12;<span class="mul">&times;</span><span class="metric-unit">error</span></div>
