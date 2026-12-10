@@ -17,7 +17,12 @@
   <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
   <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" crossorigin="anonymous"></script>
 
-  <link rel="stylesheet" href="styles.css?v=20261210e" />
+  <script>
+    if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      document.documentElement.classList.add("has-reveal");
+    }
+  </script>
+  <link rel="stylesheet" href="styles.css?v=20261210f" />
 </head>
 <body>
   <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
@@ -42,6 +47,7 @@
       </a>
 
       <nav class="nav-links" aria-label="Page sections">
+        <span class="nav-slider-thumb" id="navSliderThumb" aria-hidden="true"></span>
         <a href="#overview">Overview</a>
         <a href="#seattle">Iso-Latency</a>
         <a href="#lab">Lab</a>
@@ -221,7 +227,7 @@
       <div class="container">
         <div class="section-header">
           <div class="section-kicker">Wall-Clock Inference Race &middot; Frozen DINOv3-L (BF16, Batch&nbsp;1)</div>
-          <h2 class="section-title">MEROS Attention: Same Features, Fraction of the Wait</h2>
+          <h2 class="section-title">MEROS Attention: <span class="title-muted">Same Features, Fraction of the Wait</span></h2>
           <p class="section-lead">
             Watch frozen <strong>DINOv3-L</strong> extract dense features at real measured latencies on one GPU. At 8K, <strong class="nowrap">MEROS ($r=8$)</strong> finishes in 0.96&nbsp;s vs. 18.43&nbsp;s for Exact FlashAttention-2 with &gt;0.995 cosine fidelity, while Vanilla hits OOM.
           </p>
@@ -343,7 +349,7 @@
       <div class="container">
         <div class="section-header">
           <div class="section-kicker">Iso-Latency (Equal Time Budget) &middot; 5 Vision Tasks &middot; Matched Measurements (NVIDIA H200)</div>
-          <h2 class="section-title">Same Time Budget, Higher Native Resolution</h2>
+          <h2 class="section-title">Same Time Budget, <span class="title-muted">Higher Native Resolution</span></h2>
           <p class="section-lead">
             Every pair reports exact measured latencies on NVIDIA H200 (BF16, Batch&nbsp;1). Across 22 multi-task comparisons spanning DINOv3, DINOv2, SAM, ViTMatte, and Depth Anything V2, <strong>MEROS ($r=8$)</strong> matches latency with <strong>up to <span class="nowrap">11.1<span class="mul">&times;</span></span> more pixels</strong>.
           </p>
@@ -477,7 +483,7 @@
       <div class="container">
         <div class="section-header">
           <div class="section-kicker">Interactive Real-Feature &amp; Weight Explainer</div>
-          <h2 class="section-title">Explore MEROS Sampling, Weights &amp; Real DINOv3&nbsp;Features</h2>
+          <h2 class="section-title">Explore MEROS Sampling, Weights <span class="title-muted">&amp; Real DINOv3&nbsp;Features</span></h2>
           <p class="section-lead">
             Left: real 2K DINOv3-B Layer&nbsp;11 attention and UMAP features (click any query dot or distant $4\times 4$ cell). Right: live Layer&nbsp;6 scaling readouts across 1K&ndash;8K showing why the <strong>$\times r$ ($+\log r$) weight</strong> stays unbiased.
           </p>
@@ -633,7 +639,7 @@
       <div class="container">
         <div class="section-header">
           <div class="section-kicker">Method &amp; Theory</div>
-          <h2 class="section-title">MEROS Attention: Unbiased Attention Estimation in One Dense&nbsp;Pass</h2>
+          <h2 class="section-title">MEROS Attention: <span class="title-muted">Unbiased Attention Estimation in One Dense&nbsp;Pass</span></h2>
           <p class="section-lead">
             MEROS partitions keys into exact local tiles ($\mathcal{L}_i$), exact global tokens ($\mathcal{G}$), and center-reflected far-cell samples ($\mathcal{F}_i$) weighted by $r$, running in one dense softmax kernel with all output tokens intact and zero retraining.
           </p>
@@ -751,7 +757,7 @@
       <div class="container">
         <div class="section-header">
           <div class="section-kicker">Empirical Evaluation</div>
-          <h2 class="section-title">MEROS Is Faster &amp; More Faithful Across 14&nbsp;ViTs &amp; 6&nbsp;Tasks</h2>
+          <h2 class="section-title">MEROS Is Faster &amp; More Faithful <span class="title-muted">Across 14&nbsp;ViTs &amp; 6&nbsp;Tasks</span></h2>
           <p class="section-lead">
             Across all benchmarks, MEROS replaces global self-attention in frozen checkpoints without retraining or calibration; each table specifies the exact baseline (FA2 or FA4) and measurement scope (operator vs. backbone).
           </p>
@@ -1081,7 +1087,7 @@
       <div class="container">
         <div class="section-header">
           <div class="section-kicker">Qualitative Inspection</div>
-          <h2 class="section-title">MEROS Attention Preserves Native-Resolution Fidelity</h2>
+          <h2 class="section-title">MEROS Attention <span class="title-muted">Preserves Native-Resolution Fidelity</span></h2>
           <p class="section-lead">
             Inspect native-resolution outputs comparing MEROS $r=8$ directly against Exact FlashAttention-2 and baselines across 6K monocular depth, 1:1 native matting crops, oblique 3D point clouds, dense segmentation, and 8K VLMs.
           </p>
@@ -1283,7 +1289,7 @@
       <div class="container">
         <div class="section-header">
           <div class="section-kicker">Minimal Drop-In Implementation</div>
-          <h2 class="section-title">The Entire MEROS Algorithm in 42&nbsp;Lines of&nbsp;PyTorch</h2>
+          <h2 class="section-title">The Entire MEROS Algorithm <span class="title-muted">in 42&nbsp;Lines of&nbsp;PyTorch</span></h2>
           <p class="section-lead">
             Runs directly on standard <code>torch.nn.functional.scaled_dot_product_attention</code> with zero custom extensions; fused <a href="https://github.com/CV-AC/MEROS" target="_blank" rel="noopener noreferrer">Triton and CuTe kernels on GitHub</a> exceed FlashAttention-4 utilization on NVIDIA B300.
           </p>
@@ -1340,14 +1346,38 @@
 
   <!-- ===================== FOOTER ===================== -->
   <footer class="site-footer">
-    <div class="container footer-inner">
-      <div>
-        <strong>MEROS</strong> &middot; Hao Yu, Feng Xue, Hui Wei, Guoying Zhao &middot;
-        ELLIS Institute Finland &middot; CMVS, University of Oulu &middot; MHUG, University of Trento
+    <div class="container">
+      <div class="footer-top-grid">
+        <div class="footer-brand-col">
+          <p class="footer-statement">The More a ViT Sees, the Less Precise It Needs to&nbsp;Attend.</p>
+          <p class="footer-affil">
+            Hao Yu, Feng Xue, Hui Wei, Guoying Zhao &middot;
+            ELLIS Institute Finland &middot; CMVS, University of Oulu &middot; MHUG, University of Trento
+          </p>
+        </div>
+        <div class="footer-link-col">
+          <div class="footer-col-head">Resources</div>
+          <a href="https://arxiv.org/abs/2611.40234" target="_blank" rel="noopener noreferrer">Paper (arXiv)</a>
+          <a href="https://github.com/CV-AC/MEROS" target="_blank" rel="noopener noreferrer">GitHub Repository</a>
+          <a href="mailto:hao.2.yu@oulu.fi">Contact Authors</a>
+        </div>
+        <div class="footer-link-col">
+          <div class="footer-col-head">On This Page</div>
+          <a href="#intro-video">Overview Video</a>
+          <a href="#seattle">Iso-Latency Showcase</a>
+          <a href="#lab">Interactive Lab</a>
+          <a href="#method">Method &amp; Theory</a>
+          <a href="#results">Benchmarks</a>
+          <a href="#gallery">Visual Gallery</a>
+        </div>
       </div>
-      <div>
-        Code: <a href="https://github.com/CV-AC/MEROS" target="_blank" rel="noopener noreferrer">github.com/CV-AC/MEROS</a> &middot;
-        Contact: <a href="mailto:hao.2.yu@oulu.fi">hao.2.yu@oulu.fi</a>
+      <div class="footer-bottom-bar">
+        <div class="footer-brand-mini">
+          <strong>MEROS</strong> &middot; Training-Free High-Resolution Vision Transformer Acceleration
+        </div>
+        <a href="#top" class="footer-back-top" id="backToTopBtn">
+          Back to top <span aria-hidden="true">&uarr;</span>
+        </a>
       </div>
     </div>
   </footer>
@@ -1364,7 +1394,7 @@
   <!-- ===================== TOAST FEEDBACK ===================== -->
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-  <script src="assets/showcase/showcase_data.js?v=20261210e"></script>
-  <script src="app.js?v=20261210e"></script>
+  <script src="assets/showcase/showcase_data.js?v=20261210f"></script>
+  <script src="app.js?v=20261210f"></script>
 </body>
 </html>

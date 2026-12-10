@@ -43,30 +43,107 @@
     window.addEventListener("load", tryRenderMath);
   });
 
-  /* -------------------- Scroll Progress & Active Nav -------------------- */
+  /* -------------------- Scroll Progress, Frosted Nav, Sliding Nav Pill & Hero Depth -------------------- */
   const progressEl = document.getElementById("scrollProgress");
+  const siteNav = document.querySelector(".site-nav");
+  const navLinksWrap = document.querySelector(".nav-links");
+  const navSliderThumb = document.getElementById("navSliderThumb");
   const navLinks = Array.from(document.querySelectorAll(".nav-links a"));
+  const heroSec = document.getElementById("overview");
+  const heroVideoCard = document.getElementById("intro-video");
+  const darkShowcaseSec = document.getElementById("seattle");
+  const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   const sections = navLinks
     .map((a) => document.querySelector(a.getAttribute("href")))
     .filter(Boolean);
 
-  function onScroll() {
+  function syncNavSliderThumb() {
+    if (!navLinksWrap || !navSliderThumb) return;
+    const active = navLinksWrap.querySelector("a.active");
+    if (!active || navLinksWrap.offsetWidth === 0) {
+      navSliderThumb.style.opacity = "0";
+      return;
+    }
+    const left = active.offsetLeft;
+    const width = active.offsetWidth;
+    navSliderThumb.style.width = width + "px";
+    navSliderThumb.style.transform = `translate3d(${left}px, 0, 0)`;
+    navSliderThumb.style.opacity = "1";
+  }
+
+  let scrollRaf = 0;
+  function updateScrollDrivenUI() {
+    scrollRaf = 0;
+    const sy = window.scrollY;
     const doc = document.documentElement;
     const max = doc.scrollHeight - window.innerHeight;
-    const pct = max > 0 ? Math.min(100, Math.max(0, (window.scrollY / max) * 100)) : 0;
+    const pct = max > 0 ? Math.min(100, Math.max(0, (sy / max) * 100)) : 0;
     if (progressEl) progressEl.style.width = pct.toFixed(2) + "%";
 
-    const y = window.scrollY + 120;
+    if (siteNav) {
+      siteNav.classList.toggle("is-solid", sy > 18);
+    }
+
+    if (!reducedMotion && heroSec) {
+      const hProgress = Math.min(1, Math.max(0, sy / 540));
+      heroSec.style.setProperty("--hero-scroll", hProgress.toFixed(4));
+      if (heroVideoCard) {
+        const vr = heroVideoCard.getBoundingClientRect();
+        const vh = window.innerHeight || 900;
+        const centerDist = Math.abs((vr.top + vr.height * 0.5) - vh * 0.52);
+        const focus = Math.min(1, Math.max(0, 1 - centerDist / (vh * 0.85)));
+        heroSec.style.setProperty("--video-focus", focus.toFixed(4));
+      }
+      if (darkShowcaseSec) {
+        const dr = darkShowcaseSec.getBoundingClientRect();
+        const vh = window.innerHeight || 900;
+        const vis = Math.min(1, Math.max(0, 1 - Math.max(0, dr.top - vh * 0.18) / (vh * 0.72)));
+        darkShowcaseSec.style.setProperty("--stage-focus", vis.toFixed(4));
+      }
+    }
+
+    const y = sy + 140;
     let activeId = sections[0] ? sections[0].id : "";
     for (const sec of sections) {
       if (sec.offsetTop <= y) activeId = sec.id;
     }
+    let changed = false;
     navLinks.forEach((a) => {
-      a.classList.toggle("active", a.getAttribute("href") === "#" + activeId);
+      const isAct = a.getAttribute("href") === "#" + activeId;
+      if (a.classList.contains("active") !== isAct) changed = true;
+      a.classList.toggle("active", isAct);
     });
+    if (changed || navSliderThumb?.style.opacity !== "1") {
+      syncNavSliderThumb();
+    }
+  }
+
+  function onScroll() {
+    if (!scrollRaf) {
+      scrollRaf = window.requestAnimationFrame(updateScrollDrivenUI);
+    }
   }
   window.addEventListener("scroll", onScroll, { passive: true });
-  onScroll();
+  window.addEventListener("resize", () => {
+    onScroll();
+    syncNavSliderThumb();
+    if (typeof window.__syncAllSegThumbs === "function") window.__syncAllSegThumbs();
+  }, { passive: true });
+  if (document.fonts && document.fonts.ready) {
+    document.fonts.ready.then(() => {
+      syncNavSliderThumb();
+      if (typeof window.__syncAllSegThumbs === "function") window.__syncAllSegThumbs();
+    });
+  }
+  updateScrollDrivenUI();
+
+  const backToTopBtn = document.getElementById("backToTopBtn");
+  if (backToTopBtn) {
+    backToTopBtn.addEventListener("click", (e) => {
+      e.preventDefault();
+      window.scrollTo({ top: 0, behavior: reducedMotion ? "auto" : "smooth" });
+    });
+  }
 
   /* -------------------- Hero Intro Video Play Overlay -------------------- */
   const heroVideo = document.getElementById("heroIntroVideo");
@@ -320,10 +397,10 @@
             : (isPeak ? "url(#heroBarPeakGrad)" : "url(#heroBarGrad)");
 
         if (isPeak) {
-          s += `<rect x="${bx.toFixed(1)}" y="${by.toFixed(1)}" width="${barW}" height="${bh.toFixed(1)}" rx="8" fill="${fill}" filter="url(#peakGlow)" opacity="0.48"/>`;
+          s += `<rect class="hero-bar-anim" style="--bi:${i}" x="${bx.toFixed(1)}" y="${by.toFixed(1)}" width="${barW}" height="${bh.toFixed(1)}" rx="8" fill="${fill}" filter="url(#peakGlow)" opacity="0.48"/>`;
         }
-        s += `<rect x="${bx.toFixed(1)}" y="${by.toFixed(1)}" width="${barW}" height="${bh.toFixed(1)}" rx="8" fill="${fill}"/>`;
-        s += `<rect x="${(bx + 5).toFixed(1)}" y="${(by + 1.5).toFixed(1)}" width="${barW - 10}" height="2" rx="1" fill="rgba(255,255,255,0.45)"/>`;
+        s += `<rect class="hero-bar-anim" style="--bi:${i}" x="${bx.toFixed(1)}" y="${by.toFixed(1)}" width="${barW}" height="${bh.toFixed(1)}" rx="8" fill="${fill}"/>`;
+        s += `<rect class="hero-bar-anim" style="--bi:${i}" x="${(bx + 5).toFixed(1)}" y="${(by + 1.5).toFixed(1)}" width="${barW - 10}" height="2" rx="1" fill="rgba(255,255,255,0.45)"/>`;
 
         const valTxt = base === "vanilla" ? String(Math.round(v)) : (v >= 10 ? v.toFixed(1) : v.toFixed(2));
         const lblColor = isPeak
@@ -2274,14 +2351,14 @@
     );
 
     bbBarsEl.innerHTML = rows
-      .map((row) => {
+      .map((row, idx) => {
         const pct = Math.max(8, (row.val / (maxVal * 1.04)) * 100);
         const valStr = row.val >= 10 ? row.val.toFixed(1) + MUL : row.val.toFixed(2) + MUL;
         return `
           <div class="bar-row">
             <div class="bar-name">${row.name}<span>p${row.patch}</span></div>
             <div class="bar-track">
-              <div class="bar-fill ${bbState.base === "fa4" ? "bar-fill--fa4" : ""}" style="width:${pct.toFixed(1)}%"></div>
+              <div class="bar-fill is-sweeping ${bbState.base === "fa4" ? "bar-fill--fa4" : ""}" style="--bi:${idx};width:${pct.toFixed(1)}%"></div>
             </div>
             <div class="bar-val">${valStr}</div>
           </div>`;
@@ -2405,13 +2482,13 @@
   const vlmBarsEl = document.getElementById("vlmTtftBars");
   if (vlmBarsEl) {
     const maxSec = 13.0;
-    vlmBarsEl.innerHTML = VLM_TTFT.map((r) => {
+    vlmBarsEl.innerHTML = VLM_TTFT.map((r, idx) => {
       const encW = (r.enc / maxSec) * 100;
       const preW = (r.pre / maxSec) * 100;
       return `
         <div class="ttft-row ${r.hi ? "ttft-row--highlight" : ""}">
           <div class="ttft-name">${r.name}</div>
-          <div class="ttft-track">
+          <div class="ttft-track is-sweeping" style="--bi:${idx}">
             <div class="ttft-seg-enc" style="width:${encW.toFixed(1)}%">${r.enc >= 1.5 ? r.enc.toFixed(2) + " s" : ""}</div>
             <div class="ttft-seg-pre ${r.pruned ? "ttft-seg-pre--pruned" : ""}" style="width:${preW.toFixed(1)}%">${r.pre >= 1.0 ? r.pre.toFixed(2) + " s" : ""}</div>
           </div>
@@ -2714,4 +2791,189 @@ def meros_attention(q, k, v, rows, cols, r, idx, g):
 
   wireCopy("copyCodeBtn", () => PYTORCH_RAW, "Copied PyTorch code");
   wireCopy("copyBibtexBtn", () => (document.getElementById("bibtexText")?.textContent || "").trim(), "Copied BibTeX");
+
+  /* ==================== 6. LUMINE-2 SILKY SCROLL REVEALS, SLIDING PILLS & COUNT-UP ==================== */
+  (function initLumineMotionSystem() {
+    // 6A. Sliding Pill Thumbs for all segmented controls & tab bars
+    const segSelectors = [
+      "#benchTabs",
+      "#galleryTabs",
+      "#heroSpeedBaseBtns",
+      "#heroSpeedBudgetBtns",
+      "#raceResBtns",
+      ".pill-group"
+    ];
+    const trackedSegGroups = [];
+
+    function syncSegThumb(group) {
+      const thumb = group.querySelector(":scope > .seg-thumb");
+      if (!thumb) return;
+      const active = group.querySelector(":scope > button.active");
+      if (!active || group.offsetWidth === 0 || active.offsetWidth === 0) {
+        thumb.style.opacity = "0";
+        return;
+      }
+      thumb.style.width = active.offsetWidth + "px";
+      thumb.style.height = active.offsetHeight + "px";
+      thumb.style.transform = `translate3d(${active.offsetLeft}px, ${active.offsetTop}px, 0)`;
+      thumb.style.opacity = "1";
+    }
+
+    function ensureSegThumb(group) {
+      if (!group || group.dataset.segInit) return;
+      group.dataset.segInit = "1";
+      group.classList.add("seg-has-thumb");
+      const thumb = document.createElement("span");
+      thumb.className = "seg-thumb";
+      thumb.setAttribute("aria-hidden", "true");
+      group.insertBefore(thumb, group.firstChild);
+      trackedSegGroups.push(group);
+
+      group.addEventListener("click", () => {
+        window.requestAnimationFrame(() => syncSegThumb(group));
+      });
+      if (typeof MutationObserver !== "undefined") {
+        const mo = new MutationObserver(() => {
+          window.requestAnimationFrame(() => syncSegThumb(group));
+        });
+        mo.observe(group, { childList: true, subtree: true, attributes: true, attributeFilter: ["class"] });
+      }
+      syncSegThumb(group);
+    }
+
+    segSelectors.forEach((sel) => {
+      document.querySelectorAll(sel).forEach(ensureSegThumb);
+    });
+
+    function syncAllSegThumbs() {
+      trackedSegGroups.forEach(syncSegThumb);
+    }
+    window.__syncAllSegThumbs = syncAllSegThumbs;
+
+    // Re-sync thumbs and panel reveals whenever main tabs switch
+    document.querySelectorAll("#benchTabs .bench-tab, #galleryTabs .bench-tab").forEach((tab) => {
+      tab.addEventListener("click", () => {
+        window.requestAnimationFrame(() => {
+          syncAllSegThumbs();
+          document.querySelectorAll(".bench-panel.active .rv").forEach((el) => el.classList.add("is-in"));
+        });
+      });
+    });
+
+    window.addEventListener("load", () => {
+      syncNavSliderThumb();
+      syncAllSegThumbs();
+    });
+
+    // 6B. Staggered Blur-to-Sharp Glide-Up Scroll Reveals (.rv -> .is-in)
+    function markReveal(el, idx) {
+      if (!el || el.classList.contains("rv")) return;
+      el.classList.add("rv");
+      if (typeof idx === "number") el.style.setProperty("--i", String(idx));
+    }
+
+    // Hero opening cascade
+    markReveal(document.querySelector(".paper-title"), 0);
+    markReveal(document.querySelector(".authors-row"), 1);
+    markReveal(document.querySelector(".affiliations-row"), 2);
+    markReveal(document.querySelector(".action-bar"), 3);
+    document.querySelectorAll(".metrics-ribbon .metric-card").forEach((el, i) => markReveal(el, i));
+    markReveal(document.getElementById("intro-video"), 1);
+    markReveal(document.querySelector(".hero-speed-card"), 0);
+    document.querySelectorAll(".hero-tldr-stack .tldr-card").forEach((el, i) => markReveal(el, i + 1));
+
+    // Section headers & content cascades
+    document.querySelectorAll(".section").forEach((sec) => {
+      const hdr = sec.querySelector(".section-header");
+      if (hdr) {
+        markReveal(hdr.querySelector(".section-kicker"), 0);
+        markReveal(hdr.querySelector(".section-title"), 1);
+        markReveal(hdr.querySelector(".section-lead"), 2);
+      }
+      sec.querySelectorAll(".pillars-grid .pillar-card").forEach((el, i) => markReveal(el, i));
+      sec.querySelectorAll(".equations-grid .eq-card").forEach((el, i) => markReveal(el, i));
+      sec.querySelectorAll(".race-theater, .showcase-controls, .showcase-stage-frame, .telemetry-strip, .fg-triptych-block, .lab-canvas-card, .lab-panel-card, .code-shell, .bibtex-card").forEach((el, i) => {
+        markReveal(el, Math.min(i, 2));
+      });
+      sec.querySelectorAll(":scope > .container > .figure-card, .stacked-evidence > .figure-card, .bench-panel.active .figure-card, .bench-panel.active .chart-card, .bench-panel.active .table-wrap, .bench-panel.active .gallery-slider-card").forEach((el, i) => {
+        markReveal(el, Math.min(i, 2));
+      });
+    });
+
+    const allRv = Array.from(document.querySelectorAll(".rv"));
+    if (reducedMotion || typeof IntersectionObserver === "undefined") {
+      allRv.forEach((el) => el.classList.add("is-in"));
+    } else {
+      const revealInViewport = () => {
+        const vh = window.innerHeight || 900;
+        allRv.forEach((el) => {
+          if (el.classList.contains("is-in")) return;
+          const r = el.getBoundingClientRect();
+          if (r.height > 0 && r.top < vh * 0.98) {
+            el.classList.add("is-in");
+          }
+        });
+      };
+
+      const rvObserver = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add("is-in");
+              rvObserver.unobserve(entry.target);
+            }
+          });
+        },
+        { threshold: 0.05, rootMargin: "0px 0px -4% 0px" }
+      );
+
+      allRv.forEach((el) => rvObserver.observe(el));
+
+      // Trigger above-the-fold opening glide immediately on next frame
+      window.requestAnimationFrame(() => {
+        window.requestAnimationFrame(revealInViewport);
+      });
+      window.addEventListener("scroll", revealInViewport, { passive: true });
+    }
+
+    // 6C. Subtle Metric Count-Up Animation on Reveal (24.8x -> smooth count-up)
+    if (!reducedMotion) {
+      const firstMetricVal = document.querySelector(".metrics-ribbon .metric-card:first-child .metric-value");
+      if (firstMetricVal) {
+        const firstTextNode = firstMetricVal.firstChild;
+        if (firstTextNode && firstTextNode.nodeType === 3 && firstTextNode.textContent.trim() === "24.8") {
+          let counted = false;
+          const runCountUp = () => {
+            if (counted) return;
+            counted = true;
+            const target = 24.8;
+            const dur = 920;
+            const start = performance.now();
+            const step = (now) => {
+              const t = Math.min(1, (now - start) / dur);
+              const eased = 1 - Math.pow(1 - t, 3);
+              firstTextNode.textContent = (target * eased).toFixed(1);
+              if (t < 1) window.requestAnimationFrame(step);
+              else firstTextNode.textContent = "24.8";
+            };
+            window.requestAnimationFrame(step);
+          };
+          if (typeof IntersectionObserver !== "undefined") {
+            const co = new IntersectionObserver(
+              ([entry]) => {
+                if (entry.isIntersecting) {
+                  runCountUp();
+                  co.disconnect();
+                }
+              },
+              { threshold: 0.25 }
+            );
+            co.observe(firstMetricVal);
+          } else {
+            runCountUp();
+          }
+        }
+      }
+    }
+  })();
 })();
