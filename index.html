@@ -16,7 +16,7 @@
   <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
   <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" crossorigin="anonymous"></script>
 
-  <link rel="stylesheet" href="styles.css?v=20261210b" />
+  <link rel="stylesheet" href="styles.css?v=20261210c" />
 </head>
 <body>
   <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
@@ -138,37 +138,30 @@
           <div class="metric-card" style="--card-accent: var(--meros);">
             <div class="metric-value">24.8<span class="mul">&times;</span><span class="metric-unit">faster</span></div>
             <div class="metric-label">8K Attention Speedup</div>
-            <div class="metric-sub">vs. Exact FA2 on B300 (8.4<span class="mul">&times;</span> vs. FA4); up to 20.2<span class="mul">&times;</span> whole-ViT.</div>
+            <div class="metric-sub">Faster than Exact FA2 at 8K on B300 (<span class="nowrap">8.4<span class="mul">&times;</span></span> vs. FA4); up to <span class="nowrap">20.2<span class="mul">&times;</span></span> whole-ViT.</div>
           </div>
           <div class="metric-card" style="--card-accent: var(--local);">
-            <div class="metric-value">0.07<span class="metric-unit">mIoU</span></div>
+            <div class="metric-value">0.07<span class="metric-unit">mIoU drop</span></div>
             <div class="metric-label">Near-Lossless Accuracy</div>
-            <div class="metric-sub">Median drop on segmentation; matches exact depth, matting, &amp; VLMs.</div>
+            <div class="metric-sub">Median across 7 ViTs; matches exact depth, matting, 3D, and 8K VLMs.</div>
           </div>
           <div class="metric-card" style="--card-accent: var(--global);">
             <div class="metric-value">&frac12;<span class="mul">&times;</span><span class="metric-unit">error</span></div>
             <div class="metric-label">Per 2<span class="mul">&times;</span> Image Size</div>
-            <div class="metric-sub">Unbiased far-field pairing halves error as width doubles.</div>
+            <div class="metric-sub">Unbiased reflected-pair sampling cuts attention error in half per <span class="nowrap">2<span class="mul">&times;</span></span> width.</div>
           </div>
           <div class="metric-card" style="--card-accent: #475569;">
             <div class="metric-value">0<span class="metric-unit">training</span></div>
             <div class="metric-label">Drop-In Replacement</div>
-            <div class="metric-sub">Frozen ViTs, all tokens kept; supports RoPE, biases, &amp; masks.</div>
+            <div class="metric-sub">Replaces frozen ViT attention in place with native RoPE, biases, and masks.</div>
           </div>
         </div>
 
-        <!-- Full-Width 4K60 Method Overview Video -->
+        <!-- Full-Width 4K60 Intro Video -->
         <div class="hero-video-card" id="intro-video">
-          <div class="hero-video-head">
-            <div class="hero-video-title-wrap">
-              <span class="hero-video-kicker">Method Overview</span>
-              <h2 class="hero-video-title">How MEROS Works</h2>
-            </div>
-            <span class="hero-video-meta">4K UHD &middot; 60 fps &middot; Silent</span>
-          </div>
           <div class="hero-video-frame">
-            <video id="heroIntroVideo" controls playsinline preload="metadata" poster="assets/videos/meros_intro_poster.jpg">
-              <source src="assets/videos/meros_intro_4k60.mp4" type="video/mp4" />
+            <video id="heroIntroVideo" controls playsinline preload="metadata" poster="assets/videos/meros_intro_poster.jpg?v=20261210c">
+              <source src="assets/videos/meros_intro_4k60.mp4?v=20261210c" type="video/mp4" />
             </video>
           </div>
         </div>
@@ -204,14 +197,14 @@
               <div class="tldr-tag tldr-tag--blue">Core Observation</div>
               <h3>Diffuse Far-Field Mass</h3>
               <p>
-                Attention is sharp only near each query, while <strong>72&ndash;90%</strong> of mass spreads thinly across distant keys&mdash;ideal for <strong>unbiased sampling</strong> rather than pruning or clustering.
+                In high-resolution Vision Transformers, attention peaks sharply inside each query's local <span class="nowrap">16<span class="mul">&times;</span>16</span> neighborhood (1.6% of keys at 2048&nbsp;px), while <strong>72&ndash;90%</strong> of total probability mass spreads diffusely across distant tokens. Pruning drops key weight and centroid pooling shrinks scores by 17&ndash;25%, making <strong>unbiased far-field sampling</strong> essential.
               </p>
             </div>
             <div class="tldr-card tldr-card--accent">
               <div class="tldr-tag tldr-tag--meros">Scaling Advantage</div>
               <h3>Faster &amp; Closer to Exact at High Res</h3>
               <p>
-                MEROS keeps local &amp; global keys exact and samples opposite pairs (<span class="nowrap">&times;&nbsp;r</span>) in each <span class="nowrap">4<span class="mul">&times;</span>4</span> far cell: doubling width halves error (<strong>.180 &rarr; .027</strong>) while accelerating up to <strong>24.8<span class="mul">&times;</span></strong>.
+                MEROS evaluates each local <span class="nowrap">16<span class="mul">&times;</span>16</span> tile and all global tokens exactly, while keeping <span class="nowrap">8/r</span> opposite key pairs per distant <span class="nowrap">4<span class="mul">&times;</span>4</span> cell via one <span class="nowrap">+ log r</span> logit bias. Pairs cancel linear gradients and independent cell errors average out: doubling width halves error (<strong>0.180 &rarr; 0.027</strong>) while scaling speedup to <strong>24.8<span class="mul">&times;</span></strong> over Exact FlashAttention-2.
               </p>
             </div>
           </div>
@@ -226,7 +219,7 @@
           <div class="section-kicker">Wall-Clock Inference Race &middot; Frozen DINOv3-L (BF16, Batch&nbsp;1)</div>
           <h2 class="section-title">MEROS Attention: Same Features, Fraction of the Wait</h2>
           <p class="section-lead">
-            Real measured frozen <strong>DINOv3-L</strong> latencies (BF16, Batch&nbsp;1). <strong class="nowrap">MEROS ($r=8$)</strong> finishes in under 1&nbsp;s vs. 18.4&nbsp;s for FA2, while producing near-identical dense features.
+            Watch frozen <strong>DINOv3-L</strong> extract dense features at real measured latencies (BF16, Batch&nbsp;1). <strong class="nowrap">MEROS ($r=8$)</strong> finishes in under 1&nbsp;s vs. 18.4&nbsp;s for FlashAttention-2 while Vanilla runs out of memory, yielding near-identical outputs.
           </p>
         </div>
 
@@ -348,7 +341,7 @@
           <div class="section-kicker">Equal Time Budget &middot; 5 Vision Tasks &middot; Matched Measurements (NVIDIA H200)</div>
           <h2 class="section-title">Same Time Budget, Dramatically Finer Vision</h2>
           <p class="section-lead">
-            Exact measured NVIDIA H200 latencies (BF16, Batch&nbsp;1). Across 22 multi-task comparisons, <strong>MEROS ($r=8$)</strong> runs in equal or less time with <strong>up to <span class="nowrap">11.1<span class="mul">&times;</span></span> more pixels</strong>.
+            Every pair reports exact measured latencies on NVIDIA H200 (BF16, Batch&nbsp;1). Across 22 multi-task comparisons spanning DINOv3, DINOv2, SAM, ViTMatte, and Depth Anything V2, <strong>MEROS ($r=8$)</strong> matches latency with <strong>up to <span class="nowrap">11.1<span class="mul">&times;</span></span> more pixels</strong>.
           </p>
         </div>
 
@@ -482,7 +475,7 @@
           <div class="section-kicker">Interactive Real-Feature &amp; Weight Explainer</div>
           <h2 class="section-title">Explore MEROS Sampling, Weights &amp; Real DINOv3&nbsp;Features</h2>
           <p class="section-lead">
-            Real 2048&times;2048 DINOv3-B Layer&nbsp;11 weights and features. Click any query or far $4\times 4$ cell, switch $r\in\{1,2,4,8\}$, or toggle the <strong>$\times r$ ($+\log r$)</strong> weight.
+            Real 2048&times;2048 DINOv3-B Layer&nbsp;11 weights and UMAP features. Click any query dot or distant $4\times 4$ cell, switch $r\in\{1,2,4,8\}$, and toggle the <strong>$\times r$ ($+\log r$) weight</strong> to see why weighting keeps the far field unbiased.
           </p>
         </div>
 
@@ -533,7 +526,7 @@
                   <span class="mass-bar-num" id="massNumEst">95.6%</span>
                 </div>
                 <div class="mass-foot" id="massFootNote">
-                  Click any query dot or far $4\times 4$ cell to inspect. Median error: <strong>1&minus;cos = 0.0058</strong> with $\times 8$ vs. <strong>0.0987</strong> without (<strong>17<span class="mul">&times;</span> worse</strong>).
+                  Click any white query dot to switch queries, or click a distant region to inspect its $4\times 4$ cell. On this image, MEROS $r=8$ reaches median error <strong>1&minus;cos = 0.0058</strong> vs. <strong>0.0987</strong> without weight $\times 8$ (<strong>17<span class="mul">&times;</span> worse</strong>).
                 </div>
               </div>
             </div>
@@ -624,7 +617,7 @@
             </div>
 
             <div class="lab-explainer" id="labExplainer">
-              <strong>Reflected pairs + $\times 8$ ($+\ln 8$):</strong> Each far $4\times 4$ cell keeps 1 opposite pair $(u, 15{-}u)$. Toggle <em>Drop Weight</em> under <em>Error (1&minus;cos)</em> to see error jump 17&times;.
+              <strong>Reflected pairs + weight &times;8:</strong> Each distant $4\times 4$ cell keeps 1 opposite pair $(u, 15{-}u)$ weighted by $r=8$ ($+\ln 8 = +2.079$ logit bias). Switch to <em>Error (1&minus;cos)</em> and click <em>Drop Weight</em> to see real DINOv3-B feature error jump 17&times;.
             </div>
           </div>
         </div>
@@ -638,7 +631,7 @@
           <div class="section-kicker">Method &amp; Theory</div>
           <h2 class="section-title">MEROS Attention: Unbiased Attention Estimation in One Dense&nbsp;Pass</h2>
           <p class="section-lead">
-            MEROS partitions keys into exact local tiles ($\mathcal{L}_i$), exact global tokens ($\mathcal{G}$), and sampled far cells ($\mathcal{F}_i$) inside one unified dense softmax.
+            MEROS partitions keys into exact local tiles ($\mathcal{L}_i$), exact global tokens ($\mathcal{G}$), and center-reflected far-cell samples ($\mathcal{F}_i$) weighted by $r$, running everything in one unified dense softmax kernel without dropping tokens or retraining.
           </p>
         </div>
 
@@ -646,19 +639,19 @@
           <div class="pillar-card pillar-card--local">
             <h3>Exact Local &amp; Global Anchor</h3>
             <p>
-              Computes each $16\times 16$ local tile $\mathcal{L}_i$ and all global tokens $\mathcal{G}$ exactly, flooring the softmax denominator (Prop.&nbsp;3).
+              Computes each $16\times 16$ local tile $\mathcal{L}_i$ and all global tokens $\mathcal{G}$ exactly, flooring the softmax denominator against worst-case sampling noise and variance.
             </p>
           </div>
           <div class="pillar-card pillar-card--far">
             <h3>Reflected-Pair Sampling ($\times\,r$)</h3>
             <p>
-              Draws $8/r$ opposite key pairs per distant $4\times 4$ cell weighted by $r$, cancelling linear trends across $r\in\{8,4,2\}$ (Prop.&nbsp;2).
+              Draws $8/r$ opposite key pairs per distant $4\times 4$ cell weighted by $r$, cancelling linear spatial gradients cleanly across all nested budgets $r\in\{8,4,2\}$.
             </p>
           </div>
           <div class="pillar-card pillar-card--global">
             <h3>Dense Kernel at 54% B300 Peak</h3>
             <p>
-              256 tile queries share one static compact key list with native RoPE, biases, and masks at <strong>51&ndash;54% B300 BF16 peak</strong>.
+              All 256 tile queries share one static compact key list with native RoPE, relative biases, and masks, sustaining <strong>51&ndash;54% of B300 dense BF16 peak</strong>.
             </p>
           </div>
         </div>
@@ -666,46 +659,46 @@
         <!-- Main Architecture Diagram -->
         <div class="figure-card">
           <div class="figure-card-head">
-            <h3>Figure 2: MEROS Architecture &amp; Far-Field Anatomy</h3>
+            <h3>MEROS Architecture &amp; Far-Field Anatomy</h3>
             <span class="figure-card-tag">Click figure to enlarge</span>
           </div>
-          <div class="zoomable-wrap" data-lightbox="assets/figures/method.png" data-caption="Figure 2: Overview of MEROS. (1) Stratified center-reflected pair sampling in every 4x4 cell with nested budgets r=8, 4, 2. (2) One unified softmax over the exact local tile, exact global tokens, and +log(r) shifted far-field samples. (3) One dense attention pass per tile. (a-d) Diffuse far mass, unbiased weight r, linear-trend cancellation, and error halving as resolution scales.">
+          <div class="zoomable-wrap" data-lightbox="assets/figures/method.png" data-caption="Overview of MEROS: (1) Stratified center-reflected pair sampling in every 4x4 cell with nested budgets r=8, 4, 2. (2) One unified softmax over the exact local tile, exact global tokens, and +log(r) shifted far-field samples. (3) One dense attention pass per tile. (a-d) Diffuse far mass, unbiased weight r, linear-trend cancellation, and error halving as resolution scales.">
             <img src="assets/figures/method.png" alt="Overview diagram of MEROS attention mechanism, reflected pair sampling, and unified softmax" />
             <span class="zoom-badge">Click to zoom</span>
           </div>
           <p class="figure-caption">
-            <strong>One unified dense softmax, zero extra weights.</strong>
-            (1)&nbsp;Nested opposite-pair sampling across $r\in\{8,4,2\}$. (2)&nbsp;Single dense pass over exact local/global keys and $+\log r$-shifted far keys (own tile masked $-\infty$). (a&ndash;d)&nbsp;Far-field dominance, unbiased weight, and error halving.
+            <strong>One unified dense softmax with zero extra weights.</strong>
+            (1)&nbsp;Every distant $4\times 4$ cell draws nested opposite pairs for $r\in\{8,4,2\}$. (2)&nbsp;Each $16\times 16$ query tile runs one dense pass over exact local/global keys and $+\log r$-shifted far keys (own tile masked $-\infty$). (a&ndash;d)&nbsp;Far mass, weight $r$, cancellation, and error halving.
           </p>
         </div>
 
         <!-- 3 Core Equations -->
         <div class="equations-grid">
           <div class="eq-card">
-            <div class="eq-label">Eq. (1): Unified Softmax</div>
+            <div class="eq-label">Unified Softmax</div>
             <div class="eq-math">
               $$\hat{\mathbf{o}}_i = \frac{\mathbf{A}_{\mathcal{L}_i} + \mathbf{A}_{\mathcal{G}} + \hat{\mathbf{A}}_{\mathcal{F}_i}}{Z_{\mathcal{L}_i} + Z_{\mathcal{G}} + \hat{Z}_{\mathcal{F}_i}}$$
             </div>
             <p class="eq-note">
-              Since $r\,e^{s}=e^{s+\log r}$, far weighting is just a $+\log r$ logit bias inside standard SDPA; $r=1$ is exact.
+              Since $r\,e^{s}=e^{s+\log r}$, far-key weighting reduces to a constant $+\log r$ logit bias inside SDPA with zero extra weights, recovering exact attention at $r=1$.
             </p>
           </div>
           <div class="eq-card">
-            <div class="eq-label">Theorem 1: Error Halving</div>
+            <div class="eq-label">Error Halving Bound</div>
             <div class="eq-math">
               $$\sqrt{\mathbb{E}\|\hat{\mathbf{o}}-\mathbf{o}\|^2} \;\le\; 2\sqrt{2}\,\pi_{\mathcal{F}}\,D\,\sqrt{\frac{r}{n_{\mathrm{eff}}}}$$
             </div>
             <p class="eq-note">
-              Doubling image side quadruples effective far cells $n_{\mathrm{eff}}$ and <strong>halves the RMS error bound</strong>.
+              Here $\pi_{\mathcal{F}}$ is far-field mass, $D$ is value spread, and $n_{\mathrm{eff}}$ is the effective far-cell count. Doubling image width quadruples $n_{\mathrm{eff}}$ and <strong>halves the RMS error bound</strong>.
             </p>
           </div>
           <div class="eq-card">
-            <div class="eq-label">Prop. 2 &amp; 3: Pairs &amp; Anchor</div>
+            <div class="eq-label">Reflected Pairs &amp; Exact Anchor</div>
             <div class="eq-math">
               $$\mathrm{MSE}_{\mathrm{pair}} = \tfrac{15}{7}V^+, \qquad \|\hat{\mathbf{o}}-\mathbf{o}\| \le \frac{\|\mathbf{U}\|}{\pi_{\mathrm{ex}}}$$
             </div>
             <p class="eq-note">
-              Opposite pairs cancel linear trends $V^-$; exact local/global mass $\pi_{\mathrm{ex}}$ bounds worst-case error.
+              Opposite pairs cancel linear trends $V^-$ in each cell (leaving even curvature $V^+$), while exact local and global mass $\pi_{\mathrm{ex}}$ floors the denominator on every draw.
             </p>
           </div>
         </div>
@@ -717,13 +710,13 @@
               <h3>Empirical Verification on 7,000 Query&ndash;Head Pairs</h3>
               <span class="figure-card-tag">DINOv3-B &middot; MAE-L &middot; DINOv2-L</span>
             </div>
-            <div class="zoomable-wrap" data-lightbox="assets/figures/theory_check.png" data-caption="Empirical verification of MEROS theory across 7,000 random query-head pairs from DINOv3-B, MAE-L, and DINOv2-L with registers: (a) Theorem 1 holds across every draw, (b) exact variance matches measurement, (c) reflected pairs lower MSE over simple random sampling, (d) n_eff grows linearly with |C|, (e) bias stays negligible, (f) error scales as sqrt(r-1), (g-h) far mass grows and error halves per doubling.">
+            <div class="zoomable-wrap" data-lightbox="assets/figures/theory_check.png" data-caption="Empirical verification across 7,000 random query-head pairs from DINOv3-B, MAE-L, and DINOv2-L with registers: (a) RMS bound holds across every draw, (b) exact variance matches measurement, (c) reflected pairs lower MSE over simple random sampling, (d) n_eff grows linearly with |C|, (e) bias stays negligible, (f) error scales as sqrt(r-1), (g-h) far mass grows and error halves per doubling.">
               <img src="assets/figures/theory_check.png" alt="Eight-panel verification of MEROS theoretical bounds on pretrained ViTs" />
               <span class="zoom-badge">Click to zoom</span>
             </div>
             <p class="figure-caption">
-              <strong>Theory holds across frozen DINOv3-B, MAE-L, and DINOv2-L:</strong>
-              every draw obeys Theorem&nbsp;1, reflected pairs beat uniform sampling, and error scales by <strong>0.52&ndash;0.53<span class="mul">&times;</span> per side doubling</strong>.
+              <strong>Empirical verification across 7,000 query&ndash;head pairs on frozen DINOv3-B, MAE-L, and DINOv2-L:</strong>
+              every random draw stays within the theoretical RMS error bound, measured variance matches our closed-form formula, reflected pairs outperform uniform sampling, and output error shrinks <strong>0.52&ndash;0.53<span class="mul">&times;</span></strong> per doubling.
             </p>
           </div>
 
@@ -737,11 +730,11 @@
               <span class="zoom-badge">Click to zoom</span>
             </div>
             <p class="figure-caption">
-              <strong>51&ndash;54% B300 dense BF16 peak</strong> (vs. 49&ndash;50% FA4) with <strong>252&ndash;256 FLOP/byte</strong> intensity and <strong>90&ndash;98% L2 hit rate</strong>.
+              <strong>Hardware efficiency on NVIDIA B300 (Nsight Compute):</strong> MEROS sustains <strong>51&ndash;54% of dense BF16 peak</strong> (matching 49&ndash;50% for FlashAttention-4) because 256 tile queries share one contiguous key list, reaching <strong>252&ndash;256 FLOP/byte</strong> arithmetic intensity and <strong>90&ndash;98% L2 cache hit rate</strong> with zero irregular gather stalls.
             </p>
-            <div class="callout-banner callout-banner--meros" style="margin:12px 0 0;padding:10px 14px;">
+            <div class="callout-banner callout-banner--meros" style="margin:12px 0 0;padding:11px 15px;">
               <div>
-                <strong>Batch-16 scaling ($2048^2$, B300):</strong> DINOv3-B with MEROS $r=8$ reaches <strong>135 tiles/s</strong> vs. 25.0 for Exact FA2 (<strong>5.40<span class="mul">&times;</span> whole-backbone speedup</strong>).
+                <strong>MEROS scales cleanly at larger batches:</strong> At batch 16 ($2048^2$ tiles on NVIDIA B300), frozen DINOv3-B with MEROS $r=8$ processes <strong>135 tiles/sec</strong> vs. <strong>25.0 tiles/sec</strong> for Exact FlashAttention-2, achieving a <strong>5.40<span class="mul">&times;</span> end-to-end whole-backbone speedup</strong> while keeping peak memory well below exact attention.
               </div>
             </div>
           </div>
@@ -756,7 +749,7 @@
           <div class="section-kicker">Comprehensive Evaluation</div>
           <h2 class="section-title">MEROS Is Faster &amp; More Faithful Across 14&nbsp;ViTs &amp; 6&nbsp;Tasks</h2>
           <p class="section-lead">
-            Drop-in evaluation on frozen checkpoints with zero retraining, fine-tuning, or calibration.
+            MEROS replaces global self-attention in frozen pretrained checkpoints without retraining or calibration, reporting exact baselines (FlashAttention-2 or FlashAttention-4) and scope (operator vs. whole backbone).
           </p>
         </div>
 
@@ -804,8 +797,8 @@
               <span class="zoom-badge">Click to zoom</span>
             </div>
             <p class="figure-caption">
-              <strong>Pareto-dominates 11 training-free baselines on DINOv3-B:</strong>
-              faster and more accurate than <strong>26/28</strong> configs at 2K and <strong>24/25</strong> at 4K.
+              <strong>Speed&ndash;accuracy Pareto comparison against 11 training-free baselines on frozen DINOv3-B:</strong>
+              the shaded region marks configurations that are both slower and less accurate than MEROS, which dominates <strong>26 of 28</strong> baseline variants at 2K and <strong>24 of 25</strong> at 4K while halving relative attention error at every resolution doubling.
             </p>
           </div>
 
@@ -843,7 +836,7 @@
               </tbody>
             </table>
           </div>
-          <p class="table-note">Table 1 excerpt (DIV8K error vs. FP32 exact; B300 BF16 batch&nbsp;1). MEROS $r=2$ has lowest 8K error (.010); $r=8$ is fastest at every size.</p>
+          <p class="table-note">DIV8K operator error measured against FP32 exact attention on NVIDIA B300 (BF16, batch&nbsp;1). MEROS $r=2$ achieves the lowest 8K error (.010), while $r=8$ delivers the highest speedup (24.8<span class="mul">&times;</span> operator, 19.4<span class="mul">&times;</span> whole-backbone) and lowest peak memory across every native resolution from 1K to 8K without dropping tokens or retraining.</p>
         </div>
 
         <!-- TAB 2: Semantic Segmentation (17 Settings) -->
@@ -887,8 +880,8 @@
 
           <div class="callout-banner">
             <div>
-              <strong>vs. Token Merging (UAVid $2048^2$, MAE-L):</strong>
-              PiToMe drops to <strong>38.94 mIoU (&minus;10.2)</strong> in 215&nbsp;ms; ToMe takes 711&nbsp;ms. MEROS $r=8$ holds <strong>48.97 mIoU</strong> (Exact: 49.11) in <strong>20.5&nbsp;ms</strong> (<strong>4.25<span class="mul">&times;</span> vs. FA2, 10.5<span class="mul">&times;</span> vs. PiToMe</strong>).
+              <strong>Comparison with Token Merging (UAVid, $2048^2$ tiles):</strong>
+              On frozen MAE-L (Exact FlashAttention-2: 49.11 mIoU, 87.1&nbsp;ms), PiToMe drops to <strong>38.94 mIoU (&minus;10.2)</strong> in 215&nbsp;ms and ToMe needs 711&nbsp;ms to preserve accuracy. MEROS $r=8$ holds <strong>48.97 mIoU</strong> in <strong>20.5&nbsp;ms</strong> (1.24&nbsp;GB), running <strong>10.5<span class="mul">&times;</span> faster than PiToMe</strong> and <strong>4.25<span class="mul">&times;</span> faster than Exact FA2</strong>.
             </div>
           </div>
         </div>
@@ -897,7 +890,7 @@
         <div class="bench-panel" id="panel-depth" role="tabpanel">
           <div class="callout-banner callout-banner--meros">
             <div>
-              <strong>6K ETH3D (129k tokens):</strong> MEROS $r=8$ holds AbsRel at <strong>3.29%</strong> (MoGe-3) &amp; <strong>4.67%</strong> (DAv2-L) at <strong>6.75&ndash;7.33<span class="mul">&times;</span> speedup vs. FA2</strong>, whereas i-clustered blurs to 5.76% / 8.64% and Expedit OOMs.
+              <strong>Faster and sharper than clustering or pruning on 6K 3D geometry:</strong> On 6K ETH3D scenes (129k tokens), i-clustered runs 2.4&ndash;2.8<span class="mul">&times;</span> slower while raising AbsRel to 5.76% (MoGe-3) and 8.64% (DAv2-L), and default Expedit runs out of memory. MEROS $r=8$ holds AbsRel at <strong>3.29%</strong> and <strong>4.67%</strong> at <strong>6.75&ndash;7.33<span class="mul">&times;</span> encoder speedup over Exact FlashAttention-2</strong>.
             </div>
           </div>
 
@@ -937,14 +930,14 @@
               </tbody>
             </table>
           </div>
-          <p class="table-note">Scale-and-shift aligned relative depth metrics (Table 7). Speedup is encoder latency over Exact FlashAttention-2 on NVIDIA H200. Official SpargeAttn fails at these token counts. On <strong>all 454 ETH3D images</strong> (MoGe-3 ViT-G, Table 17), MEROS $r=8$ holds AbsRel at <strong>3.66%</strong> vs. 3.63% Exact (<strong>6.75<span class="mul">&times;</span> faster</strong>, RMSE <strong>0.492 m</strong>), whereas i-clustered drops to 8.79% and Expedit (default) runs out of memory.</p>
+          <p class="table-note">Scale-and-shift aligned relative depth metrics. Speedup is encoder latency over Exact FlashAttention-2 on NVIDIA H200. Official SpargeAttn fails at these token counts. On <strong>all 454 ETH3D images</strong> (MoGe-3 ViT-G), MEROS $r=8$ holds AbsRel at <strong>3.66%</strong> vs. 3.63% Exact (<strong>6.75<span class="mul">&times;</span> faster</strong>, RMSE <strong>0.492 m</strong>), whereas i-clustered drops to 8.79% and Expedit (default) runs out of memory.</p>
         </div>
 
         <!-- TAB 4: Native-Resolution Image Matting -->
         <div class="bench-panel" id="panel-matting" role="tabpanel">
           <div class="callout-banner callout-banner--meros">
             <div>
-              <strong>Native-resolution matting without OOM:</strong> MEROS keeps ViTMatte's relative position bias natively, running in &lt;23&nbsp;GB at <strong>3.78<span class="mul">&times;</span> speedup</strong> while outperforming trained MEMatte-B and bias-dropping baselines on every metric.
+              <strong>Training-free MEROS beats trained MEMatte-B while avoiding OOM:</strong> Original ViTMatte-B runs out of memory on 36 of 100 PPM-100 images and 38 of 50 Transparent-460 images even on a 288&nbsp;GB B300. Keeping ViTMatte's relative position bias natively, MEROS runs under 23&nbsp;GB at <strong>3.78<span class="mul">&times;</span> whole-backbone speedup</strong> while beating MEMatte-B and bias-dropping baselines on every error metric.
             </div>
           </div>
 
@@ -975,7 +968,7 @@
               </tbody>
             </table>
           </div>
-          <p class="table-note">Table 5. MSE in $10^{-3}$. Speedup is whole-backbone speedup over query-chunked Exact attention on one B300. Dropping ViTMatte's relative position bias alone degrades exact SAD from 35.3 &rarr; 38.0 on PPM-100.</p>
+          <p class="table-note">MSE in $10^{-3}$. Speedup is whole-backbone speedup over query-chunked Exact attention on one B300. Dropping ViTMatte's relative position bias alone degrades exact SAD from 35.3 &rarr; 38.0 on PPM-100.</p>
         </div>
 
         <!-- TAB 5: High-Resolution 8K VLMs (HR-Bench) -->
@@ -984,7 +977,7 @@
             <div class="chart-card-header">
               <div>
                 <h3>Where Time-to-First-Token (TTFT) Goes on 8K Images (Qwen3-VL-8B)</h3>
-                <p>The vision encoder takes <strong>86% of TTFT (10.83 / 12.60&nbsp;s)</strong>; MEROS accelerates it <strong>5.75<span class="mul">&times;</span></strong> and composes with SparseVLM.</p>
+                <p>The vision encoder takes <strong>10.83&nbsp;s of 12.60&nbsp;s (86%)</strong>, so post-encoder pruning plateaus at 1.11<span class="mul">&times;</span> over Exact FA2. MEROS accelerates the vision encoder <strong>5.75<span class="mul">&times;</span></strong> and composes directly with SparseVLM.</p>
               </div>
               <div class="lab-legend" style="margin-bottom:0;">
                 <span class="legend-item"><span class="legend-swatch legend-swatch--local"></span>Vision Encoder (Exact FA2 / FA4)</span>
@@ -1025,7 +1018,7 @@
               </tbody>
             </table>
           </div>
-          <p class="table-note">Table 6 (VLMEvalKit). MEROS $r=8$ + SparseVLM cuts TTFT <strong>5.36&ndash;14.2<span class="mul">&times;</span> vs. Exact FA2</strong> while matching or exceeding exact 8K accuracy across all four VLMs.</p>
+          <p class="table-note">Official VLMEvalKit 8K evaluation. Combining MEROS $r=8$ in the vision encoder with SparseVLM in the LLM achieves <strong>5.36&ndash;14.2<span class="mul">&times;</span> TTFT speedup over Exact FlashAttention-2</strong> while matching or exceeding exact accuracy across all four VLMs. MEROS accuracies are means over three seeds with four sample draws each.</p>
         </div>
 
         <!-- TAB 6: DIS5K & Ablations -->
@@ -1052,7 +1045,7 @@
                   </tbody>
                 </table>
               </div>
-              <p class="table-note"><strong>Iso-latency win:</strong> 2048&nbsp;px MEROS $r=8$ (8.1&nbsp;ms, 5.3<span class="mul">&times;</span> faster than 2048&nbsp;px FA2) matches 1024&nbsp;px FA2 (7.2&nbsp;ms) while gaining <strong>+0.028 $F_\beta^{\max}$</strong>.</p>
+              <p class="table-note"><strong>Iso-latency win:</strong> MEROS $r=8$ at 2048&nbsp;px runs in <strong>8.1&nbsp;ms</strong> (5.3<span class="mul">&times;</span> faster than 2048&nbsp;px Exact FA2 and matching 1024&nbsp;px Exact FA2 at 7.2&nbsp;ms) while gaining <strong>+0.028 $F_\beta^{\max}$</strong> on thin wires and lattices.</p>
             </div>
 
             <div>
@@ -1071,7 +1064,7 @@
                   </tbody>
                 </table>
               </div>
-              <p class="table-note">Table 8b. Exact local tiles and $+\log r$ weighting are both essential; full MEROS matches Exact FA2 on <strong>98.9%</strong> of predicted pixels.</p>
+              <p class="table-note">Sampling the local tile loses 12.64 mIoU on Cityscapes segmentation, and omitting the $+\log r$ Horvitz&ndash;Thompson weight nearly triples feature error; full MEROS agrees with Exact FlashAttention-2 on <strong>98.9%</strong> of predicted pixels.</p>
             </div>
           </div>
         </div>
@@ -1085,7 +1078,7 @@
           <div class="section-kicker">Qualitative Inspection</div>
           <h2 class="section-title">MEROS Attention Preserves Native-Resolution Fidelity</h2>
           <p class="section-lead">
-            Compare MEROS $r=8$ vs. Exact FA2 across 6K depth, 1:1 native matting, 3D point clouds, segmentation, and 8K VLMs.
+            Inspect native-resolution outputs comparing MEROS $r=8$ directly against Exact FlashAttention-2 and baselines across 6K monocular depth, 1:1 native matting crops, oblique 3D point clouds, dense segmentation, and 8K VLMs.
           </p>
         </div>
 
@@ -1184,7 +1177,7 @@
                 </tbody>
               </table>
             </div>
-            <p class="table-note">Table 7 (scale-and-shift aligned relative depth at native resolution; bold = best apart from Exact). Encoder speedup is measured over Exact FlashAttention-2 on one NVIDIA H200. Full 454-image ETH3D evaluation on MoGe-3 ViT-G (Table 17): Exact 3.63% / 0.493 m vs. MEROS $r=2$ <strong>3.64%</strong> (2.39<span class="mul">&times;</span>), $r=4$ <strong>3.64%</strong> / <strong>0.492 m</strong> (4.26<span class="mul">&times;</span>), $r=8$ 3.66% / <strong>0.492 m</strong> (<strong>6.75<span class="mul">&times;</span></strong>), while i-clustered drops to 8.79% and default Expedit runs out of memory.</p>
+            <p class="table-note">Scale-and-shift aligned relative depth at native resolution (encoder speedup vs. Exact FA2 on H200). On all 454 ETH3D images with MoGe-3 ViT-G, Exact scores 3.63% / 0.493&nbsp;m vs. MEROS $r=2$ <strong>3.64%</strong> (2.39<span class="mul">&times;</span>), $r=4$ <strong>3.64%</strong> / <strong>0.492&nbsp;m</strong> (4.26<span class="mul">&times;</span>), and $r=8$ 3.66% / <strong>0.492&nbsp;m</strong> (<strong>6.75<span class="mul">&times;</span></strong>); i-clustered degrades to 8.79% and Expedit hits OOM.</p>
           </div>
         </div>
 
@@ -1278,7 +1271,7 @@
               <span class="zoom-badge">Click to zoom 3D point map plate</span>
             </div>
             <p class="figure-caption">
-              <strong>3D point clouds stay geometrically locked to Exact FlashAttention-2</strong> (within 0.06 Chamfer distance on ETH3D) at 6.8<span class="mul">&times;</span> lower encoder latency.
+              <strong>3D point clouds stay geometrically locked to Exact FlashAttention-2 on ETH3D:</strong> MEROS $r=8$ preserves sharp architectural boundaries and planar surfaces within <strong>0.06 Chamfer distance</strong> of exact attention while cutting MoGe-3 ViT-G encoder latency by <strong>6.8<span class="mul">&times;</span></strong> on NVIDIA H200.
             </p>
           </div>
         </div>
@@ -1286,12 +1279,12 @@
         <!-- Gallery Tab D: Segmentation, DIS5K & 8K VLM Plates -->
         <div class="bench-panel" id="gpanel-plates" role="tabpanel">
           <div class="figure-card">
-            <div class="zoomable-wrap" data-lightbox="assets/figures/qualitative.png" data-caption="Figure 4 (Main Paper): Native-resolution visual comparison across (a) 6K depth, (b) 3D point maps, (c) Cityscapes segmentation, and (d) PPM-100 & Transparent-460 hair/spiderweb matting.">
+            <div class="zoomable-wrap" data-lightbox="assets/figures/qualitative.png" data-caption="Native-resolution visual comparison across (a) 6K depth, (b) 3D point maps, (c) Cityscapes segmentation, and (d) PPM-100 & Transparent-460 hair/spiderweb matting.">
               <img src="assets/figures/qualitative.png" alt="Main paper multi-task qualitative figure across depth, point maps, segmentation, and matting" />
               <span class="zoom-badge">Click to zoom</span>
             </div>
             <p class="figure-caption">
-              <strong>Main paper qualitative comparison (Figure&nbsp;4):</strong> Depth, 3D point maps, Cityscapes segmentation, and native-resolution matting side-by-side.
+              <strong>Native-resolution visual comparison across four downstream tasks:</strong> MEROS $r=8$ closely reproduces exact attention on 6K monocular depth, oblique 3D point maps, Cityscapes semantic segmentation, and fine hair or spiderweb alpha matting at much lower latency on a single GPU.
             </p>
           </div>
 
@@ -1326,7 +1319,7 @@
           <div class="section-kicker">Minimal Drop-In Implementation</div>
           <h2 class="section-title">The Entire MEROS Algorithm in 42&nbsp;Lines of&nbsp;PyTorch</h2>
           <p class="section-lead">
-            Verbatim Listing&nbsp;1 on standard <code>scaled_dot_product_attention</code> (fused <a href="https://github.com/CV-AC/MEROS" target="_blank" rel="noopener noreferrer">Triton &amp; CuTe kernels on GitHub</a> reach 54% B300 BF16 peak).
+            Runnable directly on standard <code>torch.nn.functional.scaled_dot_product_attention</code> with no custom C++ extensions required to verify outputs; fused <a href="https://github.com/CV-AC/MEROS" target="_blank" rel="noopener noreferrer">Triton and CuTe kernels on GitHub</a> reach 54% B300 peak.
           </p>
         </div>
 
@@ -1357,7 +1350,7 @@
         <div class="section-header section-header--center">
           <div class="section-kicker">Citation</div>
           <h2 class="section-title">Cite MEROS</h2>
-          <p class="section-lead">If MEROS helps your research or high-resolution ViT deployment, please cite:</p>
+          <p class="section-lead">If you find MEROS useful in your research or high-resolution ViT deployment, please consider citing our work.</p>
         </div>
 
         <div class="bibtex-card">
