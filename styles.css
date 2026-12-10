@@ -532,7 +532,7 @@ code, pre, .mono {
   aspect-ratio: 16 / 9;
   border-radius: 10px;
   overflow: hidden;
-  background: #f3f3f0;
+  background: #ffffff;
   border: 1px solid var(--border);
 }
 
@@ -541,7 +541,7 @@ code, pre, .mono {
   height: 100%;
   display: block;
   object-fit: cover;
-  background: #f3f3f0;
+  background: #ffffff;
 }
 
 .hero-video-play {
