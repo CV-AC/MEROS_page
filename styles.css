@@ -22,8 +22,8 @@
 
   /* Ink */
   --ink: #15171e;
-  --ink-2: #4b5563;
-  --ink-3: #646d7a;
+  --ink-2: #3b4453;
+  --ink-3: #525c6a;
   --ink-inverse: #f8fafc;
   --ink-inverse-muted: #94a3b8;
 
@@ -3843,13 +3843,13 @@ html.has-reveal .rv.is-in {
   background: linear-gradient(180deg, transparent 0%, rgba(255, 255, 255, 0.46) 50%, transparent 100%);
 }
 
-/* 6. Lumine-2 Glowing Kicker Dot + Two-Tone Editorial Headlines */
+/* 6. Glowing Kicker Dot + High-Contrast Two-Tone Editorial Headlines */
 .section-kicker {
   gap: 9px;
   font-size: 11.5px;
   font-weight: 600;
   letter-spacing: 0.06em;
-  color: var(--ink-3);
+  color: var(--ink-2);
   margin-bottom: 10px;
 }
 
@@ -3878,12 +3878,13 @@ html.has-reveal .rv.is-in {
 }
 
 .section-title .title-muted {
-  color: var(--ink-3);
-  font-weight: 500;
+  color: #1b5280;
+  font-weight: 600;
 }
 
 .section--dark .section-title .title-muted {
-  color: #94a3b8;
+  color: #7cc4fa;
+  font-weight: 600;
 }
 
 /* 7. Segmented Pill Controls with True Animated Sliding Thumb */
