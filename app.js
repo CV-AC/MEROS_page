@@ -1576,7 +1576,7 @@
       } else if (labState.r > 1 && !labState.weightOn) {
         footEl.innerHTML = `<strong>Weight &times;${labState.r} omitted:</strong> Estimated far-field attention mass drops to <strong>${(ratio * 100).toFixed(1)}%</strong> of exact. At $r=8$ on this 2K cow photo, omitting the unbiased Horvitz&ndash;Thompson weight raises median cosine distance <strong>17${MUL_SUF}</strong> (0.0058 &rarr; <strong>0.0987</strong>).`;
       } else {
-        footEl.innerHTML = `Live draw recovers <strong>${(ratio * 100).toFixed(1)}%</strong> of exact far-field attention mass across 1,008 distant $4\\times 4$ cells (unbiased mean 100%). On this 2K cow photo, $r=8$ median cosine distance is <strong>1&minus;cos = 0.0058</strong> vs. <strong>0.0987</strong> without the &times;8 far-field weight.`;
+        footEl.innerHTML = `Live draw recovers <strong>${(ratio * 100).toFixed(1)}%</strong> of exact far-field mass across 1,008 distant $4\\times 4$ cells (unbiased mean 100%). On this 2K image, $r=8$ median cosine distance is <strong>0.0058</strong> vs. <strong>0.0987</strong> without weight &times;8.`;
       }
       if (typeof window.renderMathInElement === "function") {
         window.renderMathInElement(footEl, {
@@ -2105,7 +2105,7 @@
 
       const pairsPerCell = 8 / labState.r;
       if (labState.geom === "meros") {
-        explainer = `<strong>Reflected pairs + Horvitz&ndash;Thompson weight &times;${labState.r}:</strong> Each of the ${((N - L) / 16).toLocaleString()} distant 4&times;4 patch cells keeps <strong>${pairsPerCell}</strong> opposite pair${pairsPerCell > 1 ? "s" : ""} weighted by &times;${labState.r} via a $+\\log ${labState.r} = ${logVal}$ logit bias, cancelling linear gradients while the exact 16&times;16 (256-key) local tile anchors the normalization.`;
+        explainer = `<strong>Reflected pairs + weight &times;${labState.r}:</strong> Each of the ${((N - L) / 16).toLocaleString()} distant 4&times;4 cells keeps <strong>${pairsPerCell}</strong> opposite key pair${pairsPerCell > 1 ? "s" : ""} with a $+\\log ${labState.r} = ${logVal}$ logit bias, cancelling linear gradients while the exact 256-key local tile anchors softmax normalization.`;
       } else {
         explainer = `<strong>Simple random sampling (weight &times;${labState.r}, no reflection):</strong> Keeps ${16 / labState.r} independent keys per distant 4&times;4 cell with weight $r=${labState.r}$. Still unbiased, but leaves linear spatial gradients uncancelled inside each cell, increasing variance.`;
       }
@@ -2601,7 +2601,7 @@
       rTitle: "MEROS r=8 · Native 6K",
       rSub: "1.54 s (5.0× faster) · SAD 4.6",
       pill: "5.0× faster than Chunked Exact · Zero OOM",
-      meta: "<strong>Transparent-460 Spiderweb (6000×4000, ViTMatte-B):</strong> Original ViTMatte-B runs out of memory (OOM) on a 288 GB NVIDIA B300; downscaling to 2048 px blurs fine silk threads (SAD vs. exact attention = 346.9). MEROS r=8 runs natively in <strong>1.54 s</strong> vs. 7.72 s for query-chunked exact attention (<strong>5.0× faster</strong>), within <strong>4.6 SAD</strong> of exact attention.",
+      meta: "<strong>Transparent-460 Spiderweb (6000×4000, ViTMatte-B):</strong> Original ViTMatte-B runs out of memory (OOM) on a 288 GB NVIDIA B300, and downscaling to 2048 px blurs fine silk threads (SAD vs. exact = 346.9). MEROS r=8 runs natively in <strong>1.54 s</strong> vs. 7.72 s query-chunked exact (<strong>5.0× faster</strong>, within <strong>4.6 SAD</strong>).",
       lefts: {
         exact_down2048: { img: "assets/sliders/matting/web_exact_down2048.jpg", title: "Exact Attention (Downscaled 2048 px)", sub: "0.18 s · SAD vs. Exact: 346.9" },
         exact_sdpa:     { img: "assets/sliders/matting/web_exact_sdpa.jpg",     title: "Chunked Exact Attention · Native", sub: "7.72 s (Original ViTMatte-B OOM)" },
@@ -2898,7 +2898,7 @@ def meros_attention(q, k, v, rows, cols, r, idx, g):
         allRv.forEach((el) => {
           if (el.classList.contains("is-in")) return;
           const r = el.getBoundingClientRect();
-          if (r.height > 0 && r.top < vh * 0.98) {
+          if (r.height > 0 && r.top < vh * 1.06) {
             el.classList.add("is-in");
           }
         });
@@ -2913,7 +2913,7 @@ def meros_attention(q, k, v, rows, cols, r, idx, g):
             }
           });
         },
-        { threshold: 0.05, rootMargin: "0px 0px -4% 0px" }
+        { threshold: 0.01, rootMargin: "0px 0px 8% 0px" }
       );
 
       allRv.forEach((el) => rvObserver.observe(el));
