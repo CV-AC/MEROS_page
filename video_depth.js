@@ -4,6 +4,7 @@
   "use strict";
 
   const DIR = "assets/videos/depth_pro_2/";
+  const VER = "?v=20261211t11";      // bump when the clips are re-rendered (same file names)
   const CLIPS = [
     { id: "plaza", name: "Plaza", gpu: "H200", meros: "706 ms", fa2: "4.60 s", speed: "6.5" },
     { id: "subway", name: "Subway", gpu: "B300", meros: "554 ms", fa2: "4.07 s", speed: "7.3" },
@@ -23,7 +24,7 @@
   const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   // phones and narrow windows get the 1920-wide 30 fps copy; wider screens the native-resolution 60 fps one
   const light = window.matchMedia("(max-width: 900px)").matches;
-  const src = (c) => DIR + "depth_pro_2_" + c.id + (light ? "_sd" : "") + ".mp4";
+  const src = (c) => DIR + "depth_pro_2_" + c.id + (light ? "_sd" : "") + ".mp4" + VER;
   const mul = '<span class="mul">&times;</span>';
   const set = (id, html) => { const el = document.getElementById(id); if (el) el.innerHTML = html; };
 
@@ -63,7 +64,7 @@
       b.setAttribute("aria-selected", String(j === i));
     });
     pauseQuietly();
-    video.poster = DIR + "depth_pro_2_" + c.id + ".jpg";
+    video.poster = DIR + "depth_pro_2_" + c.id + ".jpg" + VER;
     video.src = src(c);
     video.setAttribute("aria-label", `${c.name}: input video and MEROS vs. official Depth Pro 2 depth, ${c.speed}x faster per frame on NVIDIA ${c.gpu}`);
     set("vdepthClip", `${c.name} &middot; <span class="nowrap">Depth Pro 2-H+</span> (BF16)`);
