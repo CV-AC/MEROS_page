@@ -252,6 +252,7 @@
   /* ==================== 0. HERO HALF-COLUMN OPERATOR SPEEDUP CHART ==================== */
   const HERO_OP_DATA = {
     labels: ["1K", "2K", "4K", "6K", "8K"],
+    pixels: ["1024²", "2048²", "4096²", "6144²", "8192²"],
     fa2: {
       8: [4.04, 11.0, 21.0, 23.5, 24.8],
       4: [3.42, 7.89, 11.7, 12.5, 12.5],
@@ -300,7 +301,7 @@
       }
     }
 
-    const W = 540, H = 312;
+    const W = 540, H = 342;
     const padL = 66, padR = 10;
     const barTop = 26, barBottom = 224;
     const barAreaH = barBottom - barTop;
@@ -350,6 +351,11 @@
           <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
         </filter>
       </defs>`;
+
+    // Y-axis title: what the bars measure
+    const baseName = base === "vanilla" ? "Vanilla Attention" : base === "fa4" ? "FlashAttention-4" : "FlashAttention-2";
+    const yMid = (barTop + barBottom) / 2;
+    s += `<text x="12" y="${yMid}" transform="rotate(-90 12 ${yMid})" text-anchor="middle" fill="#94a3b8" font-size="10" font-weight="600" font-family="Inter, sans-serif">Speedup over ${baseName}</text>`;
 
     // Horizontal gridlines
     ticks.forEach((t) => {
@@ -401,13 +407,14 @@
       // Resolution label below baseline
       const hiLabel = (base === "vanilla" ? i === 1 : i === 4);
       s += `<text x="${cx.toFixed(1)}" y="${barBottom + 18}" text-anchor="middle" fill="${hiLabel ? "#ffffff" : "#cbd5e1"}" font-size="11.5" font-weight="${hiLabel ? "700" : "600"}" font-family="JetBrains Mono, monospace">${HERO_OP_DATA.labels[i]}</text>`;
+      s += `<text x="${cx.toFixed(1)}" y="${barBottom + 31}" text-anchor="middle" fill="#64748b" font-size="9" font-weight="500" font-family="JetBrains Mono, monospace">${HERO_OP_DATA.pixels[i]}</text>`;
     });
 
-    // Resolution axis label on the left of 1K..8K
-    s += `<text x="${padL - 9}" y="${barBottom + 18}" text-anchor="end" fill="#94a3b8" font-size="9.5" font-weight="600" font-family="Inter, sans-serif">Resolution</text>`;
+    // X-axis title, centred under the resolution labels
+    s += `<text x="${(padL + plotW / 2).toFixed(1)}" y="${barBottom + 47}" text-anchor="middle" fill="#94a3b8" font-size="10" font-weight="600" font-family="Inter, sans-serif">Input resolution (pixels)</text>`;
 
     // Clean, minimal Relative Error Sub-Track (left axis label, zero clutter inside box)
-    const trackY = 258;
+    const trackY = 288;
     const trackH = 48;
     s += `<text x="${padL - 9}" y="${trackY + 21}" text-anchor="end" fill="#5eead4" font-size="9.5" font-weight="600" font-family="JetBrains Mono, monospace">Relative<tspan x="${padL - 9}" dy="12.5">Error</tspan></text>`;
     s += `<rect x="${padL}" y="${trackY}" width="${plotW}" height="${trackH}" rx="10" fill="rgba(15, 23, 42, 0.58)" stroke="rgba(45, 212, 191, 0.22)" stroke-width="1"/>`;
