@@ -22,8 +22,8 @@
       document.documentElement.classList.add("has-reveal");
     }
   </script>
-  <link rel="stylesheet" href="styles.css?v=20261211e" />
-  <link rel="stylesheet" href="video_depth.css?v=20261211f" />
+  <link rel="stylesheet" href="styles.css?v=20261211f" />
+  <link rel="stylesheet" href="video_depth.css?v=20261211g" />
 </head>
 <body>
   <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
@@ -453,17 +453,17 @@
           <div class="telemetry-cell">
             <div class="telemetry-label" id="telTimeLabel">Matched Forward Latency</div>
             <div class="telemetry-val telemetry-val--accent" id="telTime">355 ms &rarr; 353 ms</div>
-            <div class="telemetry-sub" id="telTimeSub">MEROS matches latency on NVIDIA H200 (BF16)</div>
+            <div class="telemetry-sub" id="telTimeSub">Same latency on NVIDIA H200</div>
           </div>
           <div class="telemetry-cell">
-            <div class="telemetry-label" id="telQualLabel">High-Resolution Fidelity vs. Exact</div>
+            <div class="telemetry-label" id="telQualLabel">Fidelity vs. Exact Attention</div>
             <div class="telemetry-val" id="telQual">cos 0.995</div>
-            <div class="telemetry-sub" id="telQualSub">Patch cosine vs. Exact FlashAttention-2 @ 7680&times;5120</div>
+            <div class="telemetry-sub" id="telQualSub">Patch cosine vs. FlashAttention-2</div>
           </div>
           <div class="telemetry-cell">
-            <div class="telemetry-label" id="telRefLabel">Same-Resolution FlashAttention-2 @ 7680&times;5120</div>
+            <div class="telemetry-label" id="telRefLabel">At the Same Resolution</div>
             <div class="telemetry-val" id="telRef">8.09<span class="mul">&times;</span> faster</div>
-            <div class="telemetry-sub" id="telRefSub">2.85 s FlashAttention-2 &rarr; 353 ms MEROS &middot; Vanilla Attention OOM</div>
+            <div class="telemetry-sub" id="telRefSub">FlashAttention-2 2.85 s &rarr; 353 ms</div>
           </div>
         </div>
 
@@ -486,7 +486,7 @@
           <div class="section-kicker">Video Depth &middot; Depth Pro 2-H+ &middot; 8 Clips at 4096&times;2304 &middot; NVIDIA H200 &amp; B300 (BF16)</div>
           <h2 class="section-title">High-Resolution Video Depth: <span class="title-muted">Visually Lossless, up to 7.4<span class="mul-suf">&times;</span> Faster</span></h2>
           <p class="section-lead">
-            We plug <strong class="nowrap">MEROS ($r=8$)</strong> into Depth Pro 2-H+ without retraining and run it frame by frame on high-resolution video. A frame takes about <strong>700&nbsp;ms on one NVIDIA H200</strong> vs. 4.6&nbsp;s for the official model with FlashAttention-2, and about <strong>555&nbsp;ms on one B300</strong> vs. 4.1&nbsp;s. In each clip, the input plays on the left; on the right, a moving handle splits the depth map into MEROS (left of the handle) and the official model (right).
+            <strong class="nowrap">MEROS ($r=8$)</strong> makes Depth Pro 2-H+ <strong>6.5&ndash;7.4<span class="mul-suf">&times;</span> faster</strong> on high-resolution video, with no retraining. On one NVIDIA H200, Depth Pro 2 with MEROS attention takes about <strong>700&nbsp;ms per frame</strong>, while the official setting (FlashAttention-2) takes about 4,600&nbsp;ms. On one NVIDIA B300, the times are about <strong>555&nbsp;ms</strong> and 4,075&nbsp;ms per frame.
           </p>
         </div>
 
@@ -513,17 +513,17 @@
             <div class="telemetry-cell">
               <div class="telemetry-label">Input Video</div>
               <div class="telemetry-val">4096<span class="mul">&times;</span>2304</div>
-              <div class="telemetry-sub" id="vdepthClip">Plaza &middot; <span class="nowrap">Depth Pro 2-H+</span> (BF16)</div>
+              <div class="telemetry-sub" id="vdepthClip">Plaza &middot; <span class="nowrap">Depth Pro 2-H+</span></div>
             </div>
             <div class="telemetry-cell">
               <div class="telemetry-label">MEROS <span class="vdepth-nocase">($r=8$)</span></div>
               <div class="telemetry-val telemetry-val--accent" id="vdepthMeros">706 ms <span class="vdepth-unit">/ frame</span></div>
-              <div class="telemetry-sub" id="vdepthMerosSub">Clip average on one NVIDIA H200</div>
+              <div class="telemetry-sub" id="vdepthMerosSub">Clip average &middot; NVIDIA H200</div>
             </div>
             <div class="telemetry-cell">
-              <div class="telemetry-label">Official &middot; <span class="nowrap">FlashAttention-2</span></div>
+              <div class="telemetry-label">FlashAttention-2</div>
               <div class="telemetry-val" id="vdepthFa2">4.60 s <span class="vdepth-unit">/ frame</span></div>
-              <div class="telemetry-sub" id="vdepthFa2Sub">Same frames on the same H200</div>
+              <div class="telemetry-sub" id="vdepthFa2Sub">Clip average &middot; NVIDIA H200</div>
             </div>
             <div class="telemetry-cell">
               <div class="telemetry-label">Per-Frame <span class="nowrap">Speed-Up</span></div>
@@ -1441,8 +1441,8 @@
   <!-- ===================== TOAST FEEDBACK ===================== -->
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-  <script src="assets/showcase/showcase_data.js?v=20261211c"></script>
+  <script src="assets/showcase/showcase_data.js?v=20261211e"></script>
   <script src="app.js?v=20261211e"></script>
-  <script src="video_depth.js?v=20261211c"></script>
+  <script src="video_depth.js?v=20261211e"></script>
 </body>
 </html>

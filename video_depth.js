@@ -67,11 +67,11 @@
     video.poster = DIR + "depth_pro_2_" + c.id + ".jpg" + VER;
     video.src = src(c);
     video.setAttribute("aria-label", `${c.name}: input video and MEROS vs. official Depth Pro 2 depth, ${c.speed}x faster per frame on NVIDIA ${c.gpu}`);
-    set("vdepthClip", `${c.name} &middot; <span class="nowrap">Depth Pro 2-H+</span> (BF16)`);
+    set("vdepthClip", `${c.name} &middot; <span class="nowrap">Depth Pro 2-H+</span>`);
     set("vdepthMeros", `${c.meros} <span class="vdepth-unit">/ frame</span>`);
-    set("vdepthMerosSub", `Clip average on one NVIDIA ${c.gpu}`);
+    set("vdepthMerosSub", `Clip average &middot; NVIDIA ${c.gpu}`);
     set("vdepthFa2", `${c.fa2} <span class="vdepth-unit">/ frame</span>`);
-    set("vdepthFa2Sub", `Same frames on the same ${c.gpu}`);
+    set("vdepthFa2Sub", `Clip average &middot; NVIDIA ${c.gpu}`);
     set("vdepthSpeed", `${c.speed}${mul} faster`);
     if (fromClick) userPaused = false;
     if (fromClick || visible) tryPlay();

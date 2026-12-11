@@ -85,10 +85,6 @@
   .showcase-thumb-grid.vdepth-thumbs { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 }
 
-@media (max-width: 720px) {
-  .vdepth-theater .telemetry-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-}
-
 @media (max-width: 560px) {
   .vdepth-theater { padding: 12px; gap: 12px; }
   /* phones: one swipeable row of clip cards so the video stays near the top */
