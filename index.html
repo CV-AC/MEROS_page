@@ -50,8 +50,8 @@
       <nav class="nav-links" aria-label="Page sections">
         <span class="nav-slider-thumb" id="navSliderThumb" aria-hidden="true"></span>
         <a href="#overview">Overview</a>
-        <a href="#seattle">Iso-Latency</a>
         <a href="#video-depth">Video Depth</a>
+        <a href="#seattle">Iso-Latency</a>
         <a href="#lab">Lab</a>
         <a href="#method">Method</a>
         <a href="#results">Benchmarks</a>
@@ -343,6 +343,62 @@
       </div>
     </section>
 
+    <!-- ===================== DEPTH PRO 2 HIGH-RESOLUTION VIDEO DEPTH (video_depth.css / video_depth.js) ===================== -->
+    <section class="section" id="video-depth">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-kicker">Video Depth &middot; Depth Pro 2-H+ &middot; 8 Clips at 4096&times;2304 &middot; NVIDIA H200 &amp; B300 (BF16)</div>
+          <h2 class="section-title">High-Resolution Video Depth: <span class="title-muted">Visually Lossless, up to 7.4<span class="mul-suf">&times;</span> Faster</span></h2>
+          <p class="section-lead">
+            <strong>MEROS</strong> makes Depth Pro 2-H+ <strong>6.5&ndash;7.4<span class="mul-suf">&times;</span> faster</strong> on 4K videos, with no retraining. On one NVIDIA H200, Depth Pro 2 with MEROS attention takes about <strong>700&nbsp;ms per frame</strong>, while the official setting (FlashAttention-2) takes about 4,600&nbsp;ms. On one NVIDIA B300, the speed-up is higher, <strong>up to 7.4<span class="mul-suf">&times;</span></strong>.
+          </p>
+        </div>
+
+        <div class="showcase-theater vdepth-theater" id="vdepthTheater">
+          <div class="showcase-thumb-grid vdepth-thumbs" id="vdepthThumbs" role="tablist" aria-label="Video clip selector"></div>
+
+          <div class="vdepth-stage">
+            <video id="vdepthVideo" muted loop playsinline preload="none" poster="assets/videos/depth_pro_2/depth_pro_2_plaza.jpg?v=20261211t11" src="assets/videos/depth_pro_2/depth_pro_2_plaza.mp4?v=20261211t11"></video>
+          </div>
+
+          <div class="vdepth-controls">
+            <input class="vdepth-seek" id="vdepthSeek" type="range" min="0" max="1000" step="1" value="0" aria-label="Seek within the clip" />
+            <div class="race-actions">
+              <div class="race-clock" aria-live="off">
+                <span class="rc-dot"></span>
+                <span class="rc-val" id="vdepthClock">0:00 / 0:00</span>
+              </div>
+              <button class="race-ctrl-btn" id="vdepthPauseBtn" type="button">Pause</button>
+              <button class="race-ctrl-btn" id="vdepthFullBtn" type="button">Full screen</button>
+            </div>
+          </div>
+
+          <div class="telemetry-strip" id="vdepthTelemetry">
+            <div class="telemetry-cell">
+              <div class="telemetry-label">Input Video</div>
+              <div class="telemetry-val">4096<span class="mul">&times;</span>2304</div>
+              <div class="telemetry-sub" id="vdepthClip">Plaza &middot; <span class="nowrap">Depth Pro 2-H+</span></div>
+            </div>
+            <div class="telemetry-cell">
+              <div class="telemetry-label">MEROS <span class="vdepth-nocase">($r=8$)</span></div>
+              <div class="telemetry-val telemetry-val--accent" id="vdepthMeros">706 ms <span class="vdepth-unit">/ frame</span></div>
+              <div class="telemetry-sub" id="vdepthMerosSub">Clip average &middot; NVIDIA H200</div>
+            </div>
+            <div class="telemetry-cell">
+              <div class="telemetry-label">FlashAttention-2</div>
+              <div class="telemetry-val" id="vdepthFa2">4.60 s <span class="vdepth-unit">/ frame</span></div>
+              <div class="telemetry-sub" id="vdepthFa2Sub">Clip average &middot; NVIDIA H200</div>
+            </div>
+            <div class="telemetry-cell">
+              <div class="telemetry-label">Per-Frame <span class="nowrap">Speed-Up</span></div>
+              <div class="telemetry-val" id="vdepthSpeed">6.5<span class="mul">&times;</span> faster</div>
+              <div class="telemetry-sub">Visually lossless depth</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <!-- ===================== EQUAL-TIME-BUDGET MULTI-TASK DRAG-TO-COMPARE ===================== -->
     <section class="section section--showcase" id="seattle">
       <div class="container">
@@ -475,62 +531,6 @@
           </div>
           <div class="fg-triptych-grid" id="showcaseHighlights"></div>
         </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ===================== DEPTH PRO 2 HIGH-RESOLUTION VIDEO DEPTH (video_depth.css / video_depth.js) ===================== -->
-    <section class="section section--alt" id="video-depth">
-      <div class="container">
-        <div class="section-header">
-          <div class="section-kicker">Video Depth &middot; Depth Pro 2-H+ &middot; 8 Clips at 4096&times;2304 &middot; NVIDIA H200 &amp; B300 (BF16)</div>
-          <h2 class="section-title">High-Resolution Video Depth: <span class="title-muted">Visually Lossless, up to 7.4<span class="mul-suf">&times;</span> Faster</span></h2>
-          <p class="section-lead">
-            <strong>MEROS</strong> makes Depth Pro 2-H+ <strong>6.5&ndash;7.4<span class="mul-suf">&times;</span> faster</strong> on 4K videos, with no retraining. On one NVIDIA H200, Depth Pro 2 with MEROS attention takes about <strong>700&nbsp;ms per frame</strong>, while the official setting (FlashAttention-2) takes about 4,600&nbsp;ms. On one NVIDIA B300, the speed-up is higher, <strong>up to 7.4<span class="mul-suf">&times;</span></strong>.
-          </p>
-        </div>
-
-        <div class="showcase-theater vdepth-theater" id="vdepthTheater">
-          <div class="showcase-thumb-grid vdepth-thumbs" id="vdepthThumbs" role="tablist" aria-label="Video clip selector"></div>
-
-          <div class="vdepth-stage">
-            <video id="vdepthVideo" muted loop playsinline preload="none" poster="assets/videos/depth_pro_2/depth_pro_2_plaza.jpg?v=20261211t11" src="assets/videos/depth_pro_2/depth_pro_2_plaza.mp4?v=20261211t11"></video>
-          </div>
-
-          <div class="vdepth-controls">
-            <input class="vdepth-seek" id="vdepthSeek" type="range" min="0" max="1000" step="1" value="0" aria-label="Seek within the clip" />
-            <div class="race-actions">
-              <div class="race-clock" aria-live="off">
-                <span class="rc-dot"></span>
-                <span class="rc-val" id="vdepthClock">0:00 / 0:00</span>
-              </div>
-              <button class="race-ctrl-btn" id="vdepthPauseBtn" type="button">Pause</button>
-              <button class="race-ctrl-btn" id="vdepthFullBtn" type="button">Full screen</button>
-            </div>
-          </div>
-
-          <div class="telemetry-strip" id="vdepthTelemetry">
-            <div class="telemetry-cell">
-              <div class="telemetry-label">Input Video</div>
-              <div class="telemetry-val">4096<span class="mul">&times;</span>2304</div>
-              <div class="telemetry-sub" id="vdepthClip">Plaza &middot; <span class="nowrap">Depth Pro 2-H+</span></div>
-            </div>
-            <div class="telemetry-cell">
-              <div class="telemetry-label">MEROS <span class="vdepth-nocase">($r=8$)</span></div>
-              <div class="telemetry-val telemetry-val--accent" id="vdepthMeros">706 ms <span class="vdepth-unit">/ frame</span></div>
-              <div class="telemetry-sub" id="vdepthMerosSub">Clip average &middot; NVIDIA H200</div>
-            </div>
-            <div class="telemetry-cell">
-              <div class="telemetry-label">FlashAttention-2</div>
-              <div class="telemetry-val" id="vdepthFa2">4.60 s <span class="vdepth-unit">/ frame</span></div>
-              <div class="telemetry-sub" id="vdepthFa2Sub">Clip average &middot; NVIDIA H200</div>
-            </div>
-            <div class="telemetry-cell">
-              <div class="telemetry-label">Per-Frame <span class="nowrap">Speed-Up</span></div>
-              <div class="telemetry-val" id="vdepthSpeed">6.5<span class="mul">&times;</span> faster</div>
-              <div class="telemetry-sub">Visually lossless depth</div>
-            </div>
-          </div>
         </div>
       </div>
     </section>
@@ -1410,8 +1410,8 @@
         <div class="footer-link-col">
           <div class="footer-col-head">On This Page</div>
           <a href="#intro-video">Overview Video</a>
-          <a href="#seattle">Iso-Latency Comparisons</a>
           <a href="#video-depth">Video Depth</a>
+          <a href="#seattle">Iso-Latency Comparisons</a>
           <a href="#lab">Interactive Lab</a>
           <a href="#method">Method &amp; Theory</a>
           <a href="#results">Benchmarks</a>
