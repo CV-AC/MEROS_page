@@ -36,6 +36,13 @@
   margin: 0;
 }
 
+/* larger row of cell titles (INPUT VIDEO, MEROS, OFFICIAL, SPEED-UP) in this section only */
+.vdepth-theater .telemetry-label {
+  font-size: 12.5px;
+  letter-spacing: 0.05em;
+  margin-bottom: 5px;
+}
+
 /* playback row under the video (native controls would cover the per-frame cost labels inside the clip) */
 .vdepth-controls {
   display: flex;
@@ -98,6 +105,7 @@
   .vdepth-seek { flex-basis: 100%; }
   .vdepth-controls .race-actions { width: 100%; justify-content: space-between; }
   .vdepth-theater .telemetry-cell { padding: 11px 12px; }
+  .vdepth-theater .telemetry-label { font-size: 11px; letter-spacing: 0.04em; }
 }
 
 /* the extra nav item only fits beside the partner logos on wide screens (the nav is hidden below 1025 px) */
