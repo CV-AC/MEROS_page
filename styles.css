@@ -4306,6 +4306,15 @@ html.has-reveal .rv.is-in {
 }
 
 /* ---------- Acknowledgements Section ---------- */
+#bibtex {
+  padding-bottom: 36px;
+}
+
+#acknowledgements {
+  padding-top: 36px;
+  padding-bottom: 44px;
+}
+
 .ack-card {
   position: relative;
   overflow: hidden;
