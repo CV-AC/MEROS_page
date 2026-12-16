@@ -22,7 +22,7 @@
       document.documentElement.classList.add("has-reveal");
     }
   </script>
-  <link rel="stylesheet" href="styles.css?v=20261211f" />
+  <link rel="stylesheet" href="styles.css?v=20261216a" />
   <link rel="stylesheet" href="video_depth.css?v=20261211g" />
 </head>
 <body>
@@ -1363,7 +1363,7 @@
     </section>
 
     <!-- ===================== BIBTEX CITATION ===================== -->
-    <section class="section" id="bibtex" style="border-bottom:none;">
+    <section class="section" id="bibtex">
       <div class="container">
         <div class="section-header">
           <div class="section-kicker">Citation</div>
@@ -1385,6 +1385,43 @@
       primaryClass={cs.CV},
       url={https://arxiv.org/abs/2611.40234}, 
 }</pre>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== ACKNOWLEDGEMENTS ===================== -->
+    <section class="section section--alt" id="acknowledgements" style="border-bottom:none;">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-kicker">Acknowledgements</div>
+          <h2 class="section-title">Acknowledgements <span class="title-muted">&amp; Research Support</span></h2>
+        </div>
+
+        <div class="ack-card">
+          <div class="ack-body">
+            <p>
+              This work is a joint collaboration between <strong>MHUG</strong> (University of Trento), <strong>ELLIS Institute Finland</strong>, and <strong>CMVS</strong> (University of Oulu).
+            </p>
+            <p class="ack-highlight">
+              We are especially grateful to <strong>Prof. Nicu Sebe</strong> for his steady support throughout this project. His generous help with research resources, encouragement, and the open, collaborative environment he built for the team made this work possible.
+            </p>
+          </div>
+
+          <div class="ack-partners" aria-label="Collaborating Research Groups">
+            <div class="ack-partner">
+              <img src="assets/logos/mhug-logo.svg" alt="MHUG" class="ack-logo ack-logo--mhug" />
+              <span class="ack-mhug-label">MHUG</span>
+              <img src="assets/logos/unitn-logo.png" alt="University of Trento" class="ack-logo ack-logo--unitn" />
+            </div>
+            <span class="ack-partner-sep" aria-hidden="true"></span>
+            <div class="ack-partner">
+              <img src="assets/logos/ellis-logo.png?v=20261211b" alt="ELLIS Institute Finland" class="ack-logo ack-logo--ellis" />
+            </div>
+            <span class="ack-partner-sep" aria-hidden="true"></span>
+            <div class="ack-partner">
+              <img src="assets/logos/unioulu-logo.png?v=20261211b" alt="CMVS, University of Oulu" class="ack-logo ack-logo--oulu" />
+            </div>
+          </div>
         </div>
       </div>
     </section>
@@ -1416,6 +1453,7 @@
           <a href="#method">Method &amp; Theory</a>
           <a href="#results">Benchmarks</a>
           <a href="#gallery">Visual Gallery</a>
+          <a href="#acknowledgements">Acknowledgements</a>
         </div>
       </div>
       <div class="footer-bottom-bar">
