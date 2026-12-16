@@ -4351,6 +4351,8 @@ html.has-reveal .rv.is-in {
   font-size: 15.8px;
   line-height: 1.72;
   color: var(--ink-2);
+  text-align: justify;
+  text-align-last: left;
 }
 
 .ack-body p.ack-highlight {
